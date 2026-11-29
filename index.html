@@ -355,7 +355,7 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
 </div>
 <details class="sw-sec" id="swFold">
   <summary><h2 id="swTitle">Inside the push-pull pot</h2><span class="fold-hint">How the switch and the coil split are wired</span></summary>
-  <p>A push-pull pot is two parts in one: an ordinary pot and a separate switch underneath it. They only work together if you wire them that way. Many push-pull pots, CTS among them, carry a small switch board labeled C1, 1, 2 and C2, 3, 4. C1 and C2 are the commons; each one connects to one of its two neighbors depending on the knob position.</p>
+  <p>A push-pull pot is two parts in one: an ordinary pot and a separate switch underneath it. They only work together if you wire them that way. Many push-pull pots carry a small switch board labeled C1, 1, 2 and C2, 3, 4. C1 and C2 are the commons; each one connects to one of its two neighbors depending on the knob position.</p>
   <div class="sw-bar">
     <div class="seg" id="knob" role="group" aria-label="Knob position">
       <button type="button" data-p="down">Pushed down</button>
@@ -381,9 +381,9 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     <label for="wireCode" class="lbl" style="margin:0">Wire labels</label>
     <select id="wireCode" style="width:auto">
       <option value="fn" selected>By function</option>
-      <option value="sd">Seymour Duncan colors</option>
-      <option value="dm">DiMarzio colors</option>
-      <option value="bk">Bare Knuckle colors</option>
+      <option value="sd">Black hot, green ground</option>
+      <option value="dm">Red hot, green ground</option>
+      <option value="bk">Red hot, black ground</option>
     </select>
   </div>
   <p class="sw-note"><b>Note:</b> The pot works like any standard pot. The switch board isn't connected to it; it's just the contacts for two switches that flip together when you push or pull the knob.</p>
@@ -414,16 +414,16 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
       <h2>A separate switch works the same way</h2>
       <p>A DPDT mini toggle has the same six connections: two rows of three, with the commons in the middle row. Wire it exactly like C1, 1, 2 and your pot stays an ordinary pot.</p>
       <p>The push-pull simply puts the switch under a knob so there are no new holes in the guitar. The trade-offs: a mini toggle shows its position at a glance, while a push-pull is invisible and easy to bump.</p>
-      <h2 style="margin-top:12px">Wire colors by maker</h2>
+      <h2 style="margin-top:12px">Common wire color codes</h2>
       <p class="hint" style="margin-top:0">A 4-conductor humbucker has a hot wire, two wires joined as the series link, and a ground wire beside the bare shield. Common codes:</p>
       <div class="ledger-wrap"><table class="ledger">
-        <thead><tr><th>Maker</th><th>Hot</th><th>Series link</th><th>Ground</th></tr></thead>
+        <thead><tr><th>Code</th><th>Hot</th><th>Series link</th><th>Ground</th></tr></thead>
         <tbody>
-          <tr><td>Seymour Duncan</td><td>black</td><td>red + white</td><td>green + bare</td></tr>
-          <tr><td>DiMarzio</td><td>red</td><td>black + white</td><td>green + bare</td></tr>
-          <tr><td>Bare Knuckle</td><td>red</td><td>white + green</td><td>black + bare</td></tr>
+          <tr><td>Black hot</td><td>black</td><td>red + white</td><td>green + bare</td></tr>
+          <tr><td>Red hot, green ground</td><td>red</td><td>black + white</td><td>green + bare</td></tr>
+          <tr><td>Red hot, black ground</td><td>red</td><td>white + green</td><td>black + bare</td></tr>
         </tbody></table></div>
-      <p class="hint">Codes can change between models and years, so check your pickup's own diagram. Pick a maker above the drawings to show its colors there.</p>
+      <p class="hint">Each maker uses its own code, and codes can change between models and years, so check your pickup's own diagram. Pick the matching code above the drawings to show its colors there.</p>
     </div>
   </div>
 </details>
@@ -458,7 +458,7 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     <p>Eddy currents in the magnet, pole pieces and baseplate lower a pickup's inductance and add resistance as frequency rises, which softens its resonances. The model treats them as a lossy "shorted turn" fitted to LCR readings at 100 Hz and 1 kHz on three humbuckers: it matched all ten readings with a corner near 1.9 kHz, and its strength (0.35 here) varies by pickup, from about 0.3 to 0.45. Values marked as estimates should be replaced with measured ones. The main simulator now uses the same measured values; a breadboard check comes next.</p>
   </details>
 </div>
-<footer>© 2026 G$ Luthier Services. All rights reserved. · Coil Split Lab preview, build 2026.11.29-3<br>CTS, Seymour Duncan, DiMarzio and Bare Knuckle are trademarks of their respective owners. G$ Luthier Services is not affiliated with or endorsed by any of them.</footer>
+<footer>© 2026 G$ Luthier Services. All rights reserved. · Coil Split Lab preview, build 2026.11.30-1</footer>
 </div>
 <script>
 /* Guitar Tone Filter Simulator. (c) 2026 G$ Luthier Services. All rights reserved. Unauthorized copying or redistribution is prohibited. */
