@@ -267,13 +267,11 @@ details.fs:not([open]) { padding-bottom: 6px; }
 .z-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .z-bar .z-board { grid-column: 1 / -1; justify-content: center; }
 .z-hint { margin: 0; text-align: center; }
-/* Short screens (phone sideways): the enlarged view scrolls instead of squeezing the drawing */
-@media (max-height: 600px) {
-  .zoom { display: block; }
-  .zoom > * + * { margin-top: 8px; }
-  .z-body { display: block; }
-  .z-body svg { max-height: none; }
-}
+/* The enlarged view never squeezes the drawing: it keeps its full box, and the view scrolls when there isn't room */
+.zoom > * { flex: none; }
+.z-body { display: block; }
+.z-body svg { max-height: 70vh; margin: 0 auto; }
+@media (max-height: 600px) { .z-body svg { max-height: none; } }
 .z-wires { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); padding: 6px 10px; }
 .z-wires .zw-t { margin: 0 0 4px; font-size: 0.85rem; color: var(--ink2); }
 .z-wires .ledger-wrap { margin: 0; }
@@ -687,7 +685,7 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
   <div class="z-bar"><button type="button" class="btn knob-tog" id="zKnob">Knob: pulled up ⇅</button><button type="button" class="btn ghost" id="zSwap">Pot ›</button><button type="button" class="why-btn z-board" id="zBoard"><span class="why-i" aria-hidden="true">ⓘ</span> Reading the board <span aria-hidden="true">›</span></button></div>
   <p class="hint z-hint">Tap the drawing to go back. Pinch or turn the phone sideways to see it bigger.</p>
 </div>
-<footer>© 2026 G$ Luthier Services. All rights reserved. · Coil Split Lab preview, build 2026.11.30-16</footer>
+<footer>© 2026 G$ Luthier Services. All rights reserved. · Coil Split Lab preview, build 2026.11.30-17</footer>
 </div>
 <script>
 /* Guitar Tone Filter Simulator. (c) 2026 G$ Luthier Services. All rights reserved. Unauthorized copying or redistribution is prohibited. */
