@@ -267,6 +267,19 @@ details.fs:not([open]) { padding-bottom: 6px; }
 .z-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .z-bar .z-board { grid-column: 1 / -1; justify-content: center; }
 .z-hint { margin: 0; text-align: center; }
+/* Short screens (phone sideways): the enlarged view scrolls instead of squeezing the drawing */
+@media (max-height: 600px) {
+  .zoom { display: block; }
+  .zoom > * + * { margin-top: 8px; }
+  .z-body { display: block; }
+  .z-body svg { max-height: none; }
+}
+.z-wires { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); padding: 6px 10px; }
+.z-wires .zw-t { margin: 0 0 4px; font-size: 0.85rem; color: var(--ink2); }
+.z-wires .ledger-wrap { margin: 0; }
+.z-wires .ledger { font-size: 0.82rem; }
+.z-wires .ledger th, .z-wires .ledger td { padding: 3px 6px; white-space: normal; }
+.z-wires .hint { font-size: 0.75rem; }
 body.no-scroll { overflow: hidden; }
 #graphWrap { position: relative; }
 #graphWrap > .zoom-mark { position: absolute; top: 4px; left: 6px; right: auto; width: auto; z-index: 2; }
@@ -411,7 +424,7 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
   <p class="help-lead">Compare the ways to split a humbucker: a hard short, a resistor, a capacitor, or both. See how each one changes the tone curve, the output, and how much 60 Hz hum the pickup still cancels.</p>
   <ul>
     <li><b>Pick a split.</b> Open <b>Setup</b> and use its <b>Split</b> tab: six methods, plus the resistor or capacitor value. On a phone or an iPad held upright, the wiring drawing takes the graph's place at the top while Setup is open, and the tiles keep showing the numbers; tap <b>Done</b> to bring the graph back. On a phone you can also flip methods with the <b>Split</b> dropdown pinned under the graph.</li>
-    <li><b>See how it's wired.</b> While Setup is open (on a computer, under Setup), you see the schematic and the back of the push-pull pot, with the signal path and the split part lit up. The <b>Knob</b> button flips between pulled up and pushed down; picking a split pulls it up for you. Tap either drawing to fill the screen with it (the ⤢ mark), and tap it again to go back. <b>Reading the board</b> (above the drawings, and in the enlarged view) covers the switch pads, a meter check and wire color codes. <b>How it works</b>, at the top of Setup's Split tab, explains the split you picked. Both open over the page; <b>Close</b> brings you back.</li>
+    <li><b>See how it's wired.</b> While Setup is open (on a computer, under Setup), you see the schematic and the back of the push-pull pot, with the signal path and the split part lit up. The <b>Knob</b> button flips between pulled up and pushed down; picking a split pulls it up for you. Tap either drawing to fill the screen with it (the ⤢ mark), and tap it again to go back. <b>Reading the board</b> (above the drawings, and in the enlarged view) covers the switch pads and a meter check. The wire color table sits under each enlarged drawing: tap your pickup's code to label the drawing with its colors. <b>How it works</b>, at the top of Setup's Split tab, explains the split you picked. Both open over the page; <b>Close</b> brings you back.</li>
     <li><b>Set up your pickup and guitar.</b> The <b>Pickup</b> tab has the pickup type, the coil values and which coil stays on; <b>Height</b> moves the string signal but not the hum; <b>Guitar &amp; cable</b> has the pots, tone cap, cable and shielding.</li>
     <li><b>Read the tiles and the graph.</b> Output at 1 kHz is the level against the full humbucker. The resonant peak is where the pickup sings loudest. Hum vs. one coil is the hum as you hear it, against a single coil (0 dB). Signal to hum is how far the hum sits below the string. The dashed line is the full humbucker and the dotted line a hard split, for reference.</li>
     <li><b>Press Play</b> to hear the setting. <b>Sound options</b> turns the magnetic hum on or off, moves you from the room to next to the amp, mutes the strings to hear just the hum, and matches levels so you hear tone, not volume. On iPhone, turn off silent mode.</li>
@@ -636,15 +649,6 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
             <li><b>Check before you solder:</b> knob pulled up, a meter shows continuity from the link wires to ground; pushed down, none. A common mistake is ground on pad 3: it belongs to C2, so it never splits.</li>
             <li><b>The other side</b> (C2, 3, 4) is free for a second pickup, a phase flip or series/parallel. A DPDT mini toggle wires the same way (middle row = commons).</li>
           </ul>
-          <p style="margin:8px 0 4px"><b>Wire colors.</b> Tap your pickup's code to show its colors on the drawings; tap it again to go back to labels by job (hot, link, ground).</p>
-          <div class="ledger-wrap"><table class="ledger wire-table" id="wireTable">
-        <thead><tr><th>Code</th><th>Hot</th><th>Series link</th><th>Ground</th></tr></thead>
-        <tbody>
-          <tr data-w="sd"><td>Black hot</td><td>black</td><td>red + white</td><td>green + bare</td></tr>
-          <tr data-w="dm"><td>Red hot, green ground</td><td>red</td><td>black + white</td><td>green + bare</td></tr>
-          <tr data-w="bk"><td>Red hot, black ground</td><td>red</td><td>white + green</td><td>black + bare</td></tr>
-        </tbody></table></div>
-          <p class="hint" style="margin:4px 0 0">Makers use different codes, and they change between models, so check your pickup's diagram.</p>
         </div>
 </div>
 <div class="cz" id="cz" role="dialog" aria-modal="true" aria-label="Compare" hidden>
@@ -669,10 +673,21 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
   <div class="z-head"><h3 id="zTitle"></h3><button type="button" class="btn ls-close" id="zClose" aria-label="Close">✕</button></div>
   <div class="z-body" id="zBody"></div>
   <p class="sw-status z-status" id="zStatus" aria-live="polite"></p>
+  <div class="z-wires" id="zWires">
+          <p class="zw-t"><b>Wire colors:</b> tap your pickup's code to label the drawing with its colors; tap it again for labels by job.</p>
+          <div class="ledger-wrap"><table class="ledger wire-table" id="wireTable">
+        <thead><tr><th>Code</th><th>Hot</th><th>Series link</th><th>Ground</th></tr></thead>
+        <tbody>
+          <tr data-w="sd"><td>Black hot</td><td>black</td><td>red + white</td><td>green + bare</td></tr>
+          <tr data-w="dm"><td>Red hot, green ground</td><td>red</td><td>black + white</td><td>green + bare</td></tr>
+          <tr data-w="bk"><td>Red hot, black ground</td><td>red</td><td>white + green</td><td>black + bare</td></tr>
+        </tbody></table></div>
+          <p class="hint" style="margin:4px 0 0">Makers use different codes, and they change between models, so check your pickup's diagram.</p>
+  </div>
   <div class="z-bar"><button type="button" class="btn knob-tog" id="zKnob">Knob: pulled up ⇅</button><button type="button" class="btn ghost" id="zSwap">Pot ›</button><button type="button" class="why-btn z-board" id="zBoard"><span class="why-i" aria-hidden="true">ⓘ</span> Reading the board <span aria-hidden="true">›</span></button></div>
   <p class="hint z-hint">Tap the drawing to go back. Pinch or turn the phone sideways to see it bigger.</p>
 </div>
-<footer>© 2026 G$ Luthier Services. All rights reserved. · Coil Split Lab preview, build 2026.11.30-15</footer>
+<footer>© 2026 G$ Luthier Services. All rights reserved. · Coil Split Lab preview, build 2026.11.30-16</footer>
 </div>
 <script>
 /* Guitar Tone Filter Simulator. (c) 2026 G$ Luthier Services. All rights reserved. Unauthorized copying or redistribution is prohibited. */
