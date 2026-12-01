@@ -427,6 +427,10 @@ button.zoom-mark { background: transparent; border: none; padding: 2px 4px; font
 .z-link { font: inherit; background: none; border: none; padding: 0; color: var(--accent); text-decoration: underline; cursor: pointer; }
 /* Main page: one line inviting a closer look, instead of the explanation */
 #swStatus { cursor: zoom-in; }
+/* Phones: the pinned table keeps Setting, Peak and Hum; the expanded view has every column */
+@media (max-width: 700px) {
+  .pin-top .ledger th:nth-child(2), .pin-top .ledger td:nth-child(2), .pin-top .ledger th:nth-child(6), .pin-top .ledger td:nth-child(6), .pin-top .ledger .c60 { display: none !important; }
+}
 /* Big monitors: the enlarged drawing keeps a comfortable width, centered, and the tabs a readable line length */
 @media (min-width: 1500px) { .zoom { padding-left: calc((100vw - 1440px) / 2); padding-right: calc((100vw - 1440px) / 2); } .z-side { max-width: 68ch; } }
 /* Phones held upright: the tabs get about a third of the screen and scroll inside it, so the drawing keeps its size */
@@ -516,23 +520,18 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
 </header>
 <div class="help-panel" id="helpPanel" hidden>
   <p class="help-lead">Compare the ways to split a humbucker: a hard short, a resistor, a capacitor, or both. See how each one changes the tone curve, the output, and how much 60 Hz hum the pickup still cancels.</p>
-  <ul>
-    <li><b>Pick a split.</b> Open <b>Setup</b> and use its <b>Split</b> tab: six methods, plus the resistor or capacitor value. On a phone or an iPad held upright, the wiring drawing takes the graph's place at the top while Setup is open, and the tiles keep showing the numbers; tap <b>Done</b> to bring the graph back.</li>
-    <li><b>See how it's wired.</b> While Setup is open (on a computer, under Setup), you see the schematic and the back of the push-pull pot, with the signal path and the split part lit up. The <b>Knob</b> button flips between pulled up and pushed down; picking a split pulls it up for you. Tap either drawing to fill the screen with it (the ⤢ mark), and tap it again to go back. <b>Reading the board</b> (above the drawings, and in the enlarged view) covers the switch pads. The enlarged view has four tabs beside the drawing: <b>How it works</b>; <b>Wire it</b>, a checklist for the split you picked; <b>Check it</b>, what your meter should read at the jack, worked out from your pickup; and <b>Wire colors</b>, where tapping your pickup's code labels the drawing with its colors. <b>How it works</b>, at the top of Setup's Split tab, explains the split you picked. Both open over the page; <b>Close</b> brings you back.</li>
-    <li><b>Set up your pickup and guitar.</b> The <b>Pickup</b> tab has the pickup type, the coil values and which coil stays on; <b>Height</b> moves the string signal but not the hum; <b>Guitar &amp; cable</b> has the pots, tone cap, cable length and type (low-cap, typical or high-cap, as in the tone simulator) and shielding.</li>
-    <li><b>Read the tiles and the graph.</b> Output at 1 kHz is the level against the full humbucker. The resonant peak is where the pickup sings loudest. Hum vs. one coil is the hum as you hear it, against a single coil (0 dB). Signal to hum is how far the hum sits below the string. The dashed line is the full humbucker and the dotted line a hard split, for reference.</li>
-    <li><b>Press Play</b> to hear the setting. <b>Sound options</b> turns the magnetic hum on or off, moves you from the room to next to the amp, mutes the strings to hear just the hum, and matches levels so you hear tone, not volume. On iPhone, turn off silent mode.</li>
-    <li><b>Listen on headphones or a small Bluetooth speaker.</b> A phone's own speaker can't play 60 Hz, so the hum and much of the bass are lost on it.</li>
-  </ul>
-  <p class="help-sub"><b>Compare settings, step by step</b></p>
   <ol>
-    <li>The lab starts with the full <b>Humbucker</b> on the graph and in the table, so every split you add is compared against it. Until you add a split, the Humbucker row follows whatever pickup, height and guitar you set in Setup.</li>
-    <li>Open <b>Setup</b>, pick a split (for example, a hard short) and tap <b>＋ Add to comparison</b>. The note under the button says what went in.</li>
-    <li>Change one thing (for example, a 2.2k resistor, then a 22 nF cap) and tap <b>＋ Add to comparison</b> again. You can have four curves on the graph, the Humbucker included. Tap <b>Done</b> to see them.</li>
-    <li>Each curve has its own color and line style. On a phone or an iPad held upright, the graph shows only the curves you added, and the graph and table stay pinned at the top. On a computer or a sideways iPad, Setup sits beside the graph, so a solid <b>Preview</b> curve shows Setup's current setting as you change it, before you add it.</li>
-    <li>Tap the graph or the table's ⤢ to expand them: a big graph, the full table and the Split controls fill the screen (turn the phone sideways for the graph beside the table). Tap the graph to go back. In the expanded view, the selected row decides which sliders show (Preview's, or a saved row's own), and the sound picker sits next to <b>Play</b>. Tapping a saved row gives you that curve's own slider: slide it and the saved curve changes, and <b>Play</b> lets you hear it as you go. On a computer, tap <b>Preview</b> to go back to Setup's current setting.</li>
-    <li>Tap a row to select it. The tiles show its numbers, the other curves dim, the 60 Hz dot shows its hum, and <b>Play</b> plays it. <b>×</b> removes a row, and <b>Clear comparison</b> starts over with the Humbucker alone.</li>
+    <li><b>Pick a split.</b> Open <b>Setup</b>, choose a split on the <b>Split</b> tab and tap <b>＋ Add to comparison</b>. The full <b>Humbucker</b> is already on the graph to compare against.</li>
+    <li><b>Add more.</b> Change one thing (a 2.2k resistor, a 22 nF cap) and add again: up to four curves. Tap <b>Done</b> to see them.</li>
+    <li><b>Tap a row</b> to see its numbers in the tiles and hear it with <b>Play</b>; the other curves dim.</li>
+    <li><b>Look closer.</b> Tap ⤢ on the graph for a big graph, every column and each curve's own slider. Tap the wiring drawing to enlarge it: how it works, how to wire it, and what your meter should read.</li>
+    <li><b>Match your guitar</b> in Setup's other tabs: pickup and coil values, height, pots, cap, cable and shielding.</li>
+    <li><b>Listen</b> on headphones or a small Bluetooth speaker; a phone's own speaker can't play 60 Hz hum. On iPhone, turn off silent mode.</li>
   </ol>
+  <div class="help-sec">
+    <h3>What the numbers mean</h3>
+    <p><b>Output at 1 kHz</b> is the level against the full humbucker. The <b>resonant peak</b> is where the pickup sings loudest. <b>Hum</b> is the hum as you hear it, against a single coil (0 dB). <b>Signal to hum</b> is how far the hum sits below the string. <b>Sound options</b> (under Play) can mute the strings to hear just the hum, or match levels so you hear tone, not volume.</p>
+  </div>
   <div class="help-sec">
     <h3>Getting rid of 60 Hz hum</h3>
     <p>A humbucker's two coils pick up the string in phase but pick up hum out of phase, so the hum cancels. Any split that takes one coil out at 60 Hz brings the hum back.</p>
@@ -809,7 +808,7 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
   <p class="hint z-hint">Switch drawings with the dots, the arrows or the Pot button, or swipe. Tap the drawing to go back. Pinch to see it bigger.</p>
   </div>
 </div>
-<footer>© 2026 G$ Luthier Services. All rights reserved. · Coil Split Lab preview, build 2026.12.01-1</footer>
+<footer>© 2026 G$ Luthier Services. All rights reserved. · Coil Split Lab preview, build 2026.12.01-2</footer>
 </div>
 <script>
 /* Guitar Tone Filter Simulator. (c) 2026 G$ Luthier Services. All rights reserved. Unauthorized copying or redistribution is prohibited. */
