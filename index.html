@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Preview: keep search engines out. Remove this line at launch. -->
 <meta name="robots" content="noindex, nofollow">
 <title>Coil Split Lab</title>
 <style>
@@ -532,6 +533,7 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     <h3>What the numbers mean</h3>
     <p><b>Output at 1 kHz</b> is the level against the full humbucker. The <b>resonant peak</b> is where the pickup sings loudest. <b>Hum</b> is the hum as you hear it, against a single coil (0 dB). <b>Signal to hum</b> is how far the hum sits below the string. <b>Sound options</b> (under Play) can mute the strings to hear just the hum, or match levels so you hear tone, not volume.</p>
   </div>
+
   <div class="help-sec">
     <h3>Getting rid of 60 Hz hum</h3>
     <p>A humbucker's two coils pick up the string in phase but pick up hum out of phase, so the hum cancels. Any split that takes one coil out at 60 Hz brings the hum back.</p>
@@ -557,13 +559,16 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
   </div>
   <details class="help-sec help-model">
     <summary>How this model works</summary>
-    <p>Each coil is a resistance and an inductance, and the two coils are magnetically coupled (coupling factor 0.17, from measurements of three humbuckers that came out at 0.15 to 0.19). The split part sits across the coil that turns off. The load is the volume and tone pots, the tone cap, the cable, a 1 MΩ amp input and about 50 pF of pickup capacitance (measured at 35 to 38 pF, plus the lead wire). Shielding adds about 30 pF for cavity foil and about 150 pF with shielded wire runs (estimates; an LCR meter from hot to the shield, pickups disconnected, gives the real number).</p>
+    <p>Each coil is a resistance and an inductance, and the two coils are magnetically coupled (coupling factor 0.17, from measurements of three humbuckers that came out at 0.15 to 0.19). The split part sits across the coil that turns off. The load is the volume and tone pots, the tone cap, the cable, a 1 MΩ amp input and about 36 pF of pickup capacitance (fitted to generator sweeps of two humbuckers, lead wire included). Shielding adds about 30 pF for cavity foil and about 150 pF with shielded wire runs (estimates; an LCR meter from hot to the shield, pickups disconnected, gives the real number).</p>
     <p>Hum is modeled as an equal outside field through both coils, cancelling to within 1% on a matched pair (a real matched humbucker measured at least 40 dB of cancelling). Mismatched coils, as in a hybrid, cancel less. Coil turns are estimated from resistance. The hum's harmonics and its level against a played note come from recordings of a real single coil, split and humbucker, 3 ft from the amp and right next to it.</p>
-    <p>Eddy currents in the magnet, pole pieces and baseplate lower a pickup's inductance and add resistance as frequency rises, which softens its resonances. The model treats them as a lossy "shorted turn" fitted to LCR readings at 100 Hz and 1 kHz on three humbuckers: it matched all ten readings with a corner near 1.9 kHz, and its strength (0.35 here) varies by pickup, from about 0.3 to 0.45. Values marked as estimates should be replaced with measured ones. The main simulator now uses the same measured values; a breadboard check comes next.</p>
+    <p>Eddy currents in the magnet, pole pieces and baseplate lower a pickup's inductance and add resistance as frequency rises, which softens its resonances. The model treats them as a lossy "shorted turn" (strength 0.29, acting above about 7 kHz) plus a small extra loss resistance, fitted to generator sweeps of two humbuckers on the bench. Checked against swapping the cable and the pots, the predicted change came within about half a dB. Values marked as estimates should be replaced with measured ones. The tone simulator uses the same values.</p>
   </details>
+
 </div>
+
 <div class="layout">
 <div class="controls">
+  <!-- Quick controls (phones): the split method and its value, like the tone simulator's knobs. Setup's Split tab has the full version -->
   <div class="quick o-quick" id="quick">
     <div class="q-row"><label for="qMethod">Split</label><select id="qMethod"><option value="off">Humbucker (no split)</option>
 <option value="short">Hard short</option>
@@ -574,6 +579,7 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     <div class="q-row" id="qRBox"><label for="qR">Resistor <span class="val" id="qRVal"></span></label><input type="range" id="qR" min="0" max="0" step="1"></div>
     <div class="q-row" id="qCBox"><label for="qC">Capacitor <span class="val" id="qCVal"></span></label><input type="range" id="qC" min="0" max="0" step="1"></div>
   </div>
+
   <details class="fs setup-fold o-setup" id="setupFold">
     <summary><span class="fs-t">Setup</span><span class="fs-s" id="setupHint">Tap to change the split, pickup, height, guitar and cable</span></summary>
     <div class="tab-bar" role="tablist" aria-label="Setup sections">
@@ -670,6 +676,7 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
       <div class="sch-bar">
         <button type="button" class="btn knob-tog" id="knobTog" aria-pressed="true">Knob: pulled up ⇅</button>
       <button type="button" class="why-btn" id="boardBtn" data-sheet="board"><span class="why-i" aria-hidden="true">ⓘ</span> Reading the board <span aria-hidden="true">›</span></button>
+
       </div>
       <div class="dv-seg" id="dvSeg" role="group" aria-label="Drawing"><button type="button" data-dv="sch" aria-pressed="true">Schematic</button><button type="button" data-dv="pot" aria-pressed="false">Pot</button></div>
       <div class="sch-grid" id="schGrid">
@@ -681,6 +688,7 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     </div>
   </details>
 </div>
+
 <div class="results">
   <div class="pin-top o-pin" id="pinTop">
   <div class="tiles o-tiles" aria-live="polite">
@@ -690,6 +698,7 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     <div class="tile"><div class="k">Signal to hum</div><div class="v" id="tSnr">–</div><div class="n">vs. humbucker, mid height</div></div>
   </div>
   <p class="hint tiles-note" id="tilesNote" hidden></p>
+
   <div class="graph-wrap o-graph" id="graphWrap"><button type="button" class="zoom-mark cz-open" data-cz="1" aria-label="Expand the graph and the comparison">⤢</button>
     <div class="graph-title"><span id="gTitle">Tone curve <label class="hc-tog"><input type="checkbox" id="humCurveTog"> Show hum curve</label></span>
       <span class="legend" id="legend"></span></div>
@@ -698,17 +707,20 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     <canvas id="g" role="img" aria-label="Frequency response of the current split setting compared with the full humbucker and a hard split"></canvas>
   </div>
   </div>
+
   <div class="actions o-actions">
-    <button class="btn" id="pin" type="button" hidden>Add to comparison</button>
+    <button class="btn" id="pin" type="button" hidden>Add to comparison</button><!-- adding happens in Setup; this stays as the action it calls -->
     <button class="btn ghost" id="clear" type="button">Clear comparison</button>
     <span class="hint" id="pinHint">Pin up to four settings to compare them on the graph.</span>
   </div>
+
   <div class="ledger-wrap o-ledger">
     <table class="ledger" id="ledger">
       <thead><tr><th><button type="button" class="zoom-mark cz-open th-z" data-cz="1" aria-label="Expand the graph and the comparison">⤢</button>Setting <span class="hint hfull">(tap a row to show and hear it)</span></th><th>1 kHz</th><th>Peak</th><th>Hum<span class="hfull"> as heard</span></th><th class="c60">At 60 Hz</th><th>Signal<span class="hfull"> to hum</span><span class="hshort">/hum</span></th><th></th></tr></thead>
       <tbody></tbody>
     </table>
   </div>
+
   <div class="listen o-listen" role="group" aria-label="Listen">
     <button class="btn play" id="play" type="button" aria-pressed="false">Play</button>
     <div class="grp"><span class="lbl">Sound</span>
@@ -739,8 +751,13 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
       </div></div>
     </div>
     <p class="hint" style="margin:6px 0 0">Use headphones or a small Bluetooth speaker. A phone's own speaker can't play 60 Hz, so the hum and much of the bass are lost on it. The hum levels come from recordings of a real guitar. In a room (3 ft from the amp), a single coil's hum sits about 50 dB below a played note: faint, and plain only when you mute the strings and listen closely. Next to the amp it's about 33 dB below, so you hear it between notes, and the difference between splits is clear. Each harmonic of the hum is cancelled (or not) as the model predicts for the split. Match levels sets every setting to the same overall loudness (averaged from 80 Hz to 5 kHz) so you hear tone, not volume; the graph shifts to match, and the hum rises too, as it would on your amp. On phone and tablet speakers the hum can sound louder than on headphones or an amp: they can't play 60 Hz itself, but its buzzy upper harmonics land right where those speakers are loudest.</p></details>
+
 </div>
+
+
 </div>
+
+<!-- Explanations open over the page (like the tone simulator's "How ..." sheet), so nothing below moves -->
 <div class="ov-back" id="sheetBack" hidden></div>
 <div class="lab-sheet" id="labSheet" role="dialog" aria-modal="true" aria-labelledby="lsTitle" hidden>
   <div class="ls-head"><h3 id="lsTitle"></h3><button type="button" class="btn ls-close" id="lsClose">Close</button></div>
@@ -755,8 +772,10 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
             <li><b>Meter checks</b> for the split you picked are in the enlarged drawing's <b>Check it</b> tab.</li>
             <li><b>The other side</b> (C2, 3, 4) is free for a second pickup, a phase flip or series/parallel. A DPDT mini toggle wires the same way (middle row = commons).</li>
           </ul>
+
         </div>
 </div>
+<!-- Tap the graph or the table: one full-screen view with the graph, the full table and the split controls -->
 <div class="cz" id="cz" role="dialog" aria-modal="true" aria-label="Compare" hidden>
   <div class="z-head"><h3>Compare</h3><button type="button" class="btn ls-close" id="czClose" aria-label="Close">✕</button></div>
   <div class="cz-body">
@@ -764,7 +783,9 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     <div class="cz-side"><div id="czTable"></div>
       <div class="cz-play"><button class="btn play" id="czPlay" type="button" aria-pressed="false">Play</button><select id="czSound" aria-label="Sound"><option value="note">Single note</option><option value="power">Power chord</option><option value="chord">Open chord</option></select></div>
       <p class="hint cz-what" id="czWhat">Plays Live</p>
+      <!-- The selected row decides which sliders show: Live uses the live controls, a saved row its own -->
       <div id="czCtl"><p class="cz-edit-t" id="czLiveT"></p><p class="hint" id="czLiveNone" style="margin:0">Nothing to adjust on this one.</p></div>
+      <!-- A saved row is selected: its own controls, which change that saved curve -->
       <div class="quick cz-edit" id="czEdit" hidden>
         <p class="cz-edit-t" id="czEditT"></p>
         <div class="q-row" id="eRBox"><label for="eR">Resistor <span class="val" id="eRVal"></span></label><input type="range" id="eR" min="0" max="0" step="1"></div>
@@ -775,6 +796,7 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
   </div>
   <p class="hint z-hint">Tap a row to select it. Tap the graph to go back.</p>
 </div>
+<!-- Tap a drawing: it fills the screen; tap it again to go back -->
 <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-labelledby="zTitle" hidden>
   <div class="z-head"><h3 id="zTitle"></h3><button type="button" class="btn ls-close" id="zClose" aria-label="Close">✕</button></div>
   <div class="z-body" id="zBody"><button type="button" class="z-arrow z-prev" aria-label="Show the schematic">‹</button><button type="button" class="z-arrow z-next" aria-label="Show the pot">›</button></div>
@@ -808,11 +830,1064 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
   <p class="hint z-hint">Switch drawings with the dots, the arrows or the Pot button, or swipe. Tap the drawing to go back. Pinch to see it bigger.</p>
   </div>
 </div>
-<footer>© 2026 G$ Luthier Services. All rights reserved. · Coil Split Lab preview, build 2026.12.01-2</footer>
+<footer>© 2026 G$ Luthier Services. All rights reserved. · Coil Split Lab preview, build 2026.12.03-1</footer>
 </div>
+
 <script>
-/* Guitar Tone Filter Simulator. (c) 2026 G$ Luthier Services. All rights reserved. Unauthorized copying or redistribution is prohibited. */
-(function(){"use strict";function _a(_b,_c){return{re:_b,im:_c||0};}function _d(_e,_f){return _a(_e.re+_f.re,_e.im+_f.im);}function _g(_e,_f){return _a(_e.re-_f.re,_e.im-_f.im);}function _h(_e,_f){return _a(_e.re*_f.re-_e.im*_f.im,_e.re*_f.im+_e.im*_f.re);}function _i(_e,_f){var _j=_f.re*_f.re+_f.im*_f.im;return _a((_e.re*_f.re+_e.im*_f.im)/_j,(_e.im*_f.re-_e.re*_f.im)/_j);}function _k(_e){return _i(_a(1),_e);}function _l(_e){return Math.hypot(_e.re,_e.im);}var _m={paf:{rA:4.1,rB:4.1,L:4.5,est:"Typical values for this type. For your own pickup, type in its spec sheet or measured values."},med:{rA:6.5,rB:6.5,L:6.0,est:"Typical values for this type. For your own pickup, type in its spec sheet or measured values."},hot:{rA:8.3,rB:8.3,L:8.0,est:"Typical values for this type. For your own pickup, type in its spec sheet or measured values."},hyb:{rA:4.1,rB:7.1,L:5.0,est:"Typical values for a hybrid with one vintage coil and one hotter coil. For your own pickup, type in its values."},custom:{rA:4.1,rB:4.1,L:4.5,est:"Spec sheets usually list total resistance only: split it evenly unless the coils differ. Measured inductance is best; if you don't have it, keep the typical value."}};var _p=[100,150,220,330,470,680,1000,1500,2200,3300,4700,6800,10000,15000,22000];var _q=[1e-9,1.5e-9,2.2e-9,3.3e-9,4.7e-9,6.8e-9,10e-9,15e-9,22e-9,33e-9,47e-9,68e-9,100e-9,150e-9,220e-9,330e-9,470e-9];var _r={low:0.5,mid:1.0,high:1.6};var _t={20:"low-cap cable",30:"typical cable",50:"high-cap cable"};var _u={none:0,foil:30e-12,wire:150e-12},_v={none:"no shielding",foil:"cavity foil",wire:"foil + shielded wire"};var _w=0.17,_x=0.99,_y=50e-12,_z=1e6,_A=53e-12,_B=0.35,_C=1900;var _D=40,_E=[0,1,0.15,1,0.06,0.33,0.008,0.01,0.003,0.008,0.004,0.006,0.002];for(var _F=13;_F<=_D;_F++)_E[_F]=0.002*Math.pow(12/_F,1.5);function _G(_H){var _I=_H/_C,_j=1+_I*_I;return _a(1-_B*_I*_I/_j,-_B*_I/_j);}var _J=[];for(var _K=0;_K<240;_K++)_J.push(20*Math.pow(1000,_K/239));var _L="Screw coil",_M="Slug coil";var _N={cablePf:30,shield:"foil",preset:"hot",method:"r",keep:"A",h:"mid",rIdx:8,cIdx:8,pins:[]};function _R(_S){var _T=_N.keep==="A"?_S.rA:_S.rB,_U=_N.keep==="A"?_S.rB:_S.rA;var _V=Math.sqrt(_T),_W=Math.sqrt(_U);var _X=_S.L/(_V*_V+_W*_W+2*_w*_V*_W);var _Y=_X*_V*_V,_Z=_X*_W*_W;return{R1:_T*1e3,R2:_U*1e3,L1:_Y,L2:_Z,M:_w*Math.sqrt(_Y*_Z),n1:_V,n2:_W};}function _ba(_ca,_da){var _ea=_a(1/_da.pot+1/_z,_ca*(_y+_da.cable+(_da.shield||0)));_ea=_d(_ea,_k(_a(_da.pot,-1/(_ca*_da.tcap))));return _ea;}function _ga(_ca,_O,_ha,_ia){switch(_O){case"off":return null;case"short":return _a(1e6);case"r":return _a(1/_ha);case"c":return _a(0,_ca*_ia);case"rc":return _k(_a(_ha,-1/(_ca*_ia)));case"rpc":return _a(1/_ha,_ca*_ia);}}function _ja(_H,_ka,_da,_O,_ha,_ia,_la,_ma){var _ca=2*Math.PI*_H;var _na=_G(_H);var _oa=_d(_a(_ka.R1),_h(_a(0,_ca*_ka.L1),_na)),_pa=_d(_a(_ka.R2),_h(_a(0,_ca*_ka.L2),_na)),_qa=_h(_a(0,_ca*_ka.M),_na),_ra=_ba(_ca,_da);var _sa=_ga(_ca,_O,_ha,_ia);if(!_sa)return _i(_a(_la+_ma),_d(_a(1),_h(_d(_d(_oa,_pa),_h(_a(2),_qa)),_ra)));var _ta=_d(_a(1),_h(_pa,_sa));var _e=_i(_a(_ma),_ta),_f=_i(_h(_d(_pa,_qa),_ra),_ta),_ua=_g(_a(1),_h(_qa,_sa));var _va=_d(_a(_la),_h(_ua,_e));var _wa=_d(_d(_a(1),_h(_d(_oa,_qa),_ra)),_h(_ua,_f));return _i(_va,_wa);}var _xa=_J.filter(function(_H){return _H>=80&&_H<=5000;});function _ya(_za){var _ka=_za.pk,_da=_za.g,_Q=_r[_za.h],_Aa=0,_Ba=0;_xa.forEach(function(_H){var _e=_l(_ja(_H,_ka,_da,_za.method,_za.R,_za.Cv,_Q*_ka.n1,_Q*_ka.n2)),_f=_l(_ja(_H,_ka,_da,"off",0,0,_ka.n1,_ka.n2));_Aa+=_e*_e;_Ba+=_f*_f;});return Math.sqrt(_Ba/_Aa);}var _Ca=0.5;function _Da(_X){var _Ea=[],_Fa=_X.length;for(var _K=1;_K<_Fa-1;_K++){if(_J[_K]<200||!(_X[_K]>_X[_K-1]&&_X[_K]>=_X[_K+1]))continue;var _Ga=_X[_K],_Ha=_K-1;while(_Ha>=0&&_X[_Ha]<=_X[_K]){_Ga=Math.min(_Ga,_X[_Ha]);_Ha--;}var _Ia=_X[_K],_Ja=_K+1;while(_Ja<_Fa&&_X[_Ja]<=_X[_K]){_Ia=Math.min(_Ia,_X[_Ja]);_Ja++;}var _Ka=_X[_K]-Math.max(_Ha<0?-Infinity:_Ga,_Ja>=_Fa?-Infinity:_Ia);if(!isFinite(_Ka))_Ka=_X[_K]-Math.max(_Ga,_Ia);if(_Ka>=_Ca)_Ea.push({i:_K,prom:_Ka});}return _Ea;}function _La(_H){var _Ma=_H*_H;return(12194*12194*_Ma*_Ma)/((_Ma+20.6*20.6)*Math.sqrt((_Ma+107.7*107.7)*(_Ma+737.9*737.9))*(_Ma+12194*12194));}function _Na(_za,_O){var _ka=_za.pk,_Oa=0;for(var _Ja=1;_Ja<=40;_Ja++){var _e=_E[_Ja]*_l(_ja(60*_Ja,_ka,_za.g,_O,_za.R,_za.Cv,_ka.n1,-_x*_ka.n2))*_La(60*_Ja);_Oa+=_e*_e;}return Math.sqrt(_Oa);}function _Pa(_za){var _ka=_za.pk,_da=_za.g,_Qa=_r[_za.h];var _Ra=function(_H,_Sa,_Q){return _l(_ja(_H,_ka,_da,_Sa,_za.R,_za.Cv,_Q*_ka.n1,_Q*_ka.n2));};var _Ta=function(_Sa){return _l(_ja(60,_ka,_da,_Sa,_za.R,_za.Cv,_ka.n1,-_x*_ka.n2));};var _Ua=_Ra(100,"off",1);var _Va=_J.map(function(_H){return 20*Math.log10(_Ra(_H,_za.method,_Qa)/_Ua);});var _Wa=20*Math.log10(_Ra(1000,_za.method,_Qa)/_Ua);var _Xa=_Da(_Va);var _Ya=_Xa.length?_Xa[_Xa.length-1]:null,_Za=_Xa.slice(0,-1).sort(function(_e,_f){return _f.prom-_e.prom;});var _ab=_Ya?_Ya.i:-1,_bb=_Ya?_Va[_ab]:0,_cb=!!_Ya;var _db=_Za.length&&_Za[0].prom>=2?_J[_Za[0].i]:null;var _eb=_Ta(_za.method),_fb=_Ta("short");var _gb=20*Math.log10(_Na(_za,_za.method)/_Na(_za,"short"));var _hb=20*Math.log10(_eb/_fb);var _ib=20*Math.log10(_Ra(1000,_za.method,_Qa)/_eb);var _jb=20*Math.log10(_Ra(1000,"off",1)/_Ta("off"));var _kb=function(_H){return _l(_ja(_H,_ka,_da,_za.method,_za.R,_za.Cv,_ka.n1,-_x*_ka.n2))/_Ua;};var _lb=_J.map(function(_H){return 20*Math.log10(_kb(_H));});var _mb=20*Math.log10(_kb(60)),_nb=20*Math.log10(_Ra(60,_za.method,_Qa)/_Ua);return{matchDb:20*Math.log10(_ya(_za)),curve:_Va,out1k:_Wa,peakF:_cb?_J[_ab]:null,peakDb:_cb?_bb-_Wa:null,peakProm:_cb?_Ya.prom:null,peak2F:_db,humDb:_hb,heardDb:_gb,snr:_ib-_jb,hum60:_mb,sig60:_nb,humCurve:_lb};}window.__coilModel={findPeaks:_Da,vout:_ja,analyze:_Pa,pickup:_R,PRESETS:_m,st:_N,FREQS:_J,HEIGHT:_r};function _ob(_pb){return _pb>=1000?(_pb/1000).toString().replace(/\.0 _qb/,"")+"k":_pb+" Ω";}function _rb(_X){return _X>=1e-6?(_X*1e6)+" µF":(_X>=1e-9?+(_X*1e9).toFixed(1)+" nF":(_X*1e12)+" pF");}function _sb(_tb){return(_tb>=0?"+":"−")+Math.abs(_tb).toFixed(1)+" dB";}function _ub(_H){return _H>=1000?(_H/1000).toFixed(_H>=10000?0:1)+" kHz":Math.round(_H)+" Hz";}var _qb=function(_vb){return document.getElementById(_vb);};var _wb={rA:_qb("rA"),rB:_qb("rB"),lT:_qb("lT"),rSl:_qb("rSl"),cSl:_qb("cSl")};_wb.rSl.max=_p.length-1;_wb.cSl.max=_q.length-1;_qb("qR").max=_p.length-1;_qb("qC").max=_q.length-1;var _xb={off:["Full humbucker","Both coils in series. The most output, the thickest mids and the lowest resonant peak, with the hum cancelled. This is the reference every other setting is compared to."],short:["Hard short to ground","One coil is shorted out, so you hear a true single coil: less output, a higher and brighter resonant peak, and the full single-coil hum. The shorted coil still sits next to the one that is on, so it shifts the sound slightly compared with a real single coil."],r:["Resistor to ground (partial split)","The resistor only partly shorts the second coil, so some of it still contributes. Low values sound close to a hard short; high values sound close to the humbucker. You keep some output and some hum cancelling, and the jump in volume when you pull the knob is smaller. Common values run from about 1k to 4.7k."],c:["Capacitor to ground","The cap acts as an open circuit at low frequencies and a short at high frequencies. At 60 Hz both coils still work, so the hum stays cancelled and the lows stay full; the top end opens up like a single coil. A smaller cap starts the split at a higher frequency. Buzz harmonics above the split point are not cancelled. Watch for a bump in the curve: the cap and the switched-off coil form their own resonance, which the model shows clearly. A real pickup's losses should soften it, and the breadboard will tell us how much."],rc:["Resistor and capacitor in series","The cap keeps the hum cancelling at 60 Hz, and the resistor limits how far the split goes at high frequencies. The result is a gentle, frequency-dependent partial split: a little more sparkle and clarity without losing the humbucker's body or its hum rejection."],rpc:["Resistor in parallel with a capacitor","The resistor gives a partial split at every frequency, including 60 Hz, and the cap makes the split complete at high frequencies. The lows sound like a partial split, the highs like a full single coil."]};function _yb(){var _j=_m[_N.preset];var _S={rA:+_wb.rA.value||_j.rA,rB:+_wb.rB.value||_j.rB,L:+_wb.lT.value||_j.L};var _da={pot:(+_qb("pot").value)*1e3,tcap:(+_qb("tcap").value)*1e-6,cable:Math.max(0,+_qb("cable").value||0)*_N.cablePf*1e-12,shield:_u[_N.shield],shieldKey:_N.shield};return{pk:_R(_S),g:_da,method:_N.method,h:_N.h,R:_p[_N.rIdx],Cv:_q[_N.cIdx]};}function _zb(){var _Ab=_N.keep==="A"?_L:_M;var _Sa=_N.method,_Bb={off:"Humbucker",short:"Hard short",r:"Resistor ("+_ob(_p[_N.rIdx])+")",c:"Capacitor ("+_rb(_q[_N.cIdx])+")",rc:"Series R + C ("+_ob(_p[_N.rIdx])+" + "+_rb(_q[_N.cIdx])+")",rpc:"Parallel R ∥ C ("+_ob(_p[_N.rIdx])+" ∥ "+_rb(_q[_N.cIdx])+")"}[_Sa];var _Cb=_Sa==="off"?"":", "+_Ab+" on";var _Db={paf:"Vintage",med:"Medium",hot:"High output",hyb:"Hybrid",custom:"My pickup"}[_N.preset];return _Db+": "+_Bb+_Cb+(_N.h!=="mid"?", "+_N.h+" height":"")+(_N.shield!=="foil"?", "+_v[_N.shield]:"")+(_N.cablePf!==30?", "+_t[_N.cablePf]:"");}function _Eb(){var _Fb=_m[_N.preset];_qb("rAlbl").textContent=_L+" (kΩ)";_qb("rBlbl").textContent=_M+" (kΩ)";_qb("keepA").textContent=_L;_qb("keepB").textContent=_M;_qb("estNote").textContent=_Fb.est;[].forEach.call(document.querySelectorAll("#method button"),function(_f){_f.setAttribute("aria-pressed",_f.dataset.m===_N.method);});[].forEach.call(document.querySelectorAll("#keep button"),function(_f){_f.setAttribute("aria-pressed",_f.dataset.k===_N.keep);});[].forEach.call(document.querySelectorAll("#height button"),function(_f){_f.setAttribute("aria-pressed",_f.dataset.h===_N.h);});[].forEach.call(document.querySelectorAll("#shieldSw button"),function(_f){_f.setAttribute("aria-pressed",_f.dataset.v===_N.shield);});[].forEach.call(document.querySelectorAll("#cableSw button"),function(_f){_f.setAttribute("aria-pressed",+_f.dataset.pf===_N.cablePf);});var _Gb=Math.max(0,+_qb("cable").value||0);_qb("cableVal").textContent=_Gb+" ft · "+Math.round(_Gb*_N.cablePf)+" pF";var _Hb={paf:"Vintage",med:"Medium output",hot:"High output",hyb:"Hybrid",custom:"My pickup"}[_N.preset];_qb("sumPickup").textContent=_Hb+", "+(+_wb.rA.value)+"k + "+(+_wb.rB.value)+"k, "+(+_wb.lT.value)+" H";_qb("sumGuitar").textContent=(_qb("pot").value==="1000"?"1M":_qb("pot").value+"k")+" pots, "+_qb("tcap").selectedOptions[0].text+", "+(_qb("cable").value||0)+" ft "+(_N.cablePf===30?"cable":_t[_N.cablePf])+", "+_v[_N.shield];_qb("keepBox").classList.toggle("hidden",_N.method==="off");_qb("rBox").classList.toggle("hidden",["r","rc","rpc"].indexOf(_N.method)<0);_qb("cBox").classList.toggle("hidden",["c","rc","rpc"].indexOf(_N.method)<0);_wb.rSl.value=_N.rIdx;_wb.cSl.value=_N.cIdx;_qb("rVal").textContent=_ob(_p[_N.rIdx]);_qb("cVal").textContent=_rb(_q[_N.cIdx]);_qb("qMethod").value=_N.method;_qb("qR").value=_N.rIdx;_qb("qC").value=_N.cIdx;_qb("qRVal").textContent=_ob(_p[_N.rIdx]);_qb("qCVal").textContent=_rb(_q[_N.cIdx]);_qb("qRBox").classList.toggle("hidden",["r","rc","rpc"].indexOf(_N.method)<0);_qb("qCBox").classList.toggle("hidden",["c","rc","rpc"].indexOf(_N.method)<0);_qb("mTitle").textContent=_xb[_N.method][0];_qb("mText").innerHTML="<p style='max-width:65ch;margin:4px 0 0'>"+_xb[_N.method][1]+"</p>";}var _Jb=null;function _Kb(){_Eb();var _za=_yb();var _e=_Pa(_za);var _Lb=_Pa(Object.assign({},_za,{method:"off",h:"mid"}));var _Mb=_Pa(Object.assign({},_za,{method:"short",h:"mid"}));_Jb={a:_e,label:_zb()};if(_N.method!==_Nb){_N.pulled=_N.method!=="off";_Nb=_N.method;}var _Ra=JSON.stringify(_za);if(_N.listen&&_Ob!==null&&_Ra!==_Ob)_N.listen=null;_Ob=_Ra;_Pb(_za);if(_Qb()&&!_Rb()&&!_N.listen&&_N.pins.length)_N.listen=_N.pins[_N.pins.length-1];_Sb(_N.listen?_N.listen.a:_e);_qb("tilesNote").hidden=!_N.listen;if(_N.listen){var _Tb=_N.pins.map(function(_S){return _S.label;}).concat([_Jb.label]);_qb("tilesNote").textContent="Showing: "+_Ub(_N.listen.label,_Tb)+(_Qb()?".":". Tap Preview to see Setup"+_Vb+"s current setting.");}if(_N.shield==="none")_qb("shieldCost").textContent="No added capacitance. Blocks no room buzz.";else{var _Wb=Object.assign({},_za.g,{shield:0}),_Q=_r[_za.h];var _Xb=function(_Yb){return _l(_ja(5000,_za.pk,_Yb,_za.method,_za.R,_za.Cv,_Q*_za.pk.n1,_Q*_za.pk.n2));};_qb("shieldCost").textContent="Adds about "+Math.round(_u[_N.shield]*1e12)+" pF (estimate). Tone cost: "+_sb(20*Math.log10(_Xb(_za.g)/_Xb(_Wb)))+" at 5 kHz.";}_qb("matchNote").hidden=!_N.match;_ac(_e,_Lb,_Mb);if(_N.pins.length)_bc();_cc();if(typeof _dc!=="undefined"&&!_N.listen)_dc.refresh();}var _Ob=null,_Nb=null,_Vb="'";function _Qb(){return!!(typeof _fc!=="undefined"&&_fc&&_fc.matches);}function _Rb(){var _H=document.getElementById("setupFold");return!!(_H&&_H.open);}function _hc(){return{preset:_N.preset,method:_N.method,keep:_N.keep,h:_N.h,shield:_N.shield,cablePf:_N.cablePf,rIdx:_N.rIdx,cIdx:_N.cIdx};}function _Pb(_za){_N.pins.forEach(function(_S){if(!_S.auto)return;_S.snap=Object.assign(_hc(),{method:"off"});_S.cfg=Object.assign({},_za,{method:"off"});_S.a=_Pa(_S.cfg);_S.label=_ic(_S);});}function _jc(){_N.pins.push({auto:true,color:"--c1",snap:{},cfg:{},a:null,label:""});_Pb(_yb());}function _Sb(_e){_qb("tOut").textContent=_sb(_e.out1k);_qb("tPk").textContent=_e.peakF?_ub(_e.peakF):"none";_qb("tPkN").textContent=_e.peakF?_sb(_e.peakDb)+" vs. 1 kHz level"+(_e.peak2F?" · also "+_ub(_e.peak2F):""):"curve rolls off smoothly";var _lc=_mc(_e.heardDb);_qb("tHum").innerHTML=_sb(_e.heardDb)+" <span class='pill "+_lc+"'>"+{good:"quiet",ok:"some hum",bad:"hum"}[_lc]+"</span>";_qb("tHumN").textContent="as heard · at 60 Hz "+_sb(_e.humDb);_qb("tSnr").textContent=_sb(_e.snr);}function _mc(_nc){return _nc<=-15?"good":(_nc<=-6?"ok":"bad");}_N.humCurve=false;var _oc=_qb("g"),_pc=_oc.getContext("2d");function _qc(_Fa){return getComputedStyle(document.documentElement).getPropertyValue(_Fa).trim();}var _rc=false,_sc={top:null,bot:null};document.addEventListener("input",function(_vc){if(_vc.target&&_vc.target.type==="range")_rc=true;},true);document.addEventListener("change",function(_vc){if(_vc.target&&_vc.target.type==="range"){_rc=false;_Kb();}},true);function _ac(_e,_xc,_yc){var _zc=window.devicePixelRatio||1,_Ac=_oc.clientWidth,_Bc=_oc.clientHeight;_oc.width=_Ac*_zc;_oc.height=_Bc*_zc;_pc.setTransform(_zc,0,0,_zc,0,0);_pc.clearRect(0,0,_Ac,_Bc);var _Cc=44,_Dc=10,_Ec=10,_Fc=26,_Gc=_Cc,_Hc=_Ac-_Dc,_Ic=_Ec,_Jc=_Bc-_Fc;var _Kc=function(_X,_Lc){if(!_N.match)return _X;var _j=_Lc.matchDb;return _X.map(function(_tb){return _tb+_j;});};var _Mc=_Kc(_e.curve,_e),_Nc=_Kc(_xc.curve,_xc),_Oc=_Kc(_yc.curve,_yc),_Pc=_Kc(_e.humCurve,_e);var _Qc=_N.match?_e.matchDb:0,_mb=_e.hum60+_Qc,_nb=_e.sig60+_Qc;var _Rc=_N.listen,_Sc=_Rc?0.28:1;if(_Rc){var _Tc=_N.match?_Rc.a.matchDb:0;_mb=_Rc.a.hum60+_Tc;_nb=_Rc.a.sig60+_Tc;}var _Uc=(_Rc?[]:_Mc).concat(_Nc,_Oc,[_mb]);if(_N.humCurve&&!_Rc)_Uc=_Uc.concat(_Pc);_N.pins.forEach(function(_S){_Uc=_Uc.concat(_Kc(_S.a.curve,_S.a));});var _Vc=Math.max.apply(null,_Uc),_Xc=Math.min.apply(null,_Uc);var _tc=Math.ceil(_Vc/6)*6+0,_uc=Math.max(-48,Math.floor(_Xc/6)*6);if(_tc-_uc<24)_uc=_tc-24;if(_Yc){_uc=-60;_tc=Math.max(12,_tc);}if(_rc&&_sc.top!=null){if(_Vc<=_sc.top&&_Xc>=_sc.bot-0.5){_tc=_sc.top;_uc=_sc.bot;}else{_tc=Math.max(_sc.top,_tc);_uc=Math.min(_sc.bot,_uc);}}_sc.top=_tc;_sc.bot=_uc;var _Zc=function(_H){return _Gc+(_Hc-_Gc)*Math.log(_H/20)/Math.log(1000);};var _ad=function(_j){return _Ic+(_Jc-_Ic)*(_tc-_j)/(_tc-_uc);};_pc.font="12px "+_qc("--body");_pc.fillStyle=_qc("--ink2");_pc.strokeStyle=_qc("--grid");_pc.lineWidth=1;[20,50,100,200,500,1000,2000,5000,10000,20000].forEach(function(_H){var _I=_Zc(_H);_pc.beginPath();_pc.moveTo(_I,_Ic);_pc.lineTo(_I,_Jc);_pc.stroke();_pc.textAlign=_H===20?"left":(_H===20000?"right":"center");_pc.fillText(_H>=1000?_H/1000+"k":_H,_I,_Bc-8);});_pc.textAlign="right";var _bd=(_Jc-_Ic)/((_tc-_uc)/6)<18?12:6;for(var _j=_uc;_j<=_tc;_j+=_bd){var _ea=_ad(_j);_pc.beginPath();_pc.moveTo(_Gc,_ea);_pc.lineTo(_Hc,_ea);_pc.stroke();_pc.fillText(_j+" dB",_Gc-5,_ea+4);}_pc.save();_pc.strokeStyle=_qc("--warn");_pc.setLineDash([2,3]);var _cd=_Zc(60);_pc.beginPath();_pc.moveTo(_cd,_Ic);_pc.lineTo(_cd,_Jc);_pc.stroke();_pc.restore();_pc.fillStyle=_qc("--warn");_pc.textAlign="left";_pc.fillText("60 Hz hum",_cd+4,_Ic+12);function _dd(_X,_kc,_ca,_ed,_fd){_pc.save();_pc.globalAlpha=_fd==null?1:_fd;_pc.strokeStyle=_kc;_pc.lineWidth=_ca;_pc.setLineDash(_ed||[]);_pc.beginPath();_X.forEach(function(_tb,_K){var _I=_Zc(_J[_K]),_ea=_ad(Math.max(_uc,_tb));_K?_pc.lineTo(_I,_ea):_pc.moveTo(_I,_ea);});_pc.stroke();_pc.restore();}var _gd=_N.pins.some(function(_S){return _S.snap.method==="off";});if(!_gd)_dd(_Nc,_qc("--ink3"),1.5,[7,4],_Sc);_dd(_Oc,_qc("--ink3"),1.5,[1.5,3],_Sc);_N.pins.forEach(function(_S){if(_S!==_Rc)_dd(_Kc(_S.a.curve,_S.a),_qc(_S.color),2.5,_hd(_S),_Sc);});if(_Rc)_dd(_Kc(_Rc.a.curve,_Rc.a),_qc(_Rc.color),3.5,_hd(_Rc));var _id=_Rc?_Rc.a.heardDb:_e.heardDb;var _jd=_qc("--"+_mc(_id));if(_N.humCurve&&!_Rc)_dd(_Pc,_jd,1.5,[2,3]);if(!_Rc)_dd(_Mc,_qc("--accent"),3);{var _kd=_Zc(60),_ld=_ad(Math.max(_uc,_nb)),_md=_ad(Math.max(_uc,_mb));_pc.save();_pc.strokeStyle=_jd;_pc.lineWidth=1.5;_pc.setLineDash([]);if(_md-_ld>8){_pc.beginPath();_pc.moveTo(_kd,_ld+4);_pc.lineTo(_kd,_md-7);_pc.stroke();}_pc.beginPath();_pc.arc(_kd,_md,6,0,2*Math.PI);_pc.fillStyle=_jd;_pc.fill();_pc.lineWidth=2;_pc.strokeStyle=_qc("--page");_pc.stroke();_pc.restore();_pc.fillStyle=_jd;_pc.textAlign="left";_pc.font="600 12px "+_qc("--body");var _nd=_md-_ld<14?_md-12:Math.min(_Jc-4,_md+4);if(_nd<_Ic+28)_nd=Math.min(_Jc-4,_md+18);_pc.fillText("hum as heard "+_sb(_id),_kd+10,_nd);}var _od=(_Rc?"":"<span style='--sw:"+_qc("--accent")+"'>"+(_N.pins.length?"Preview":"Current")+"</span>")+"<span class='pt' style='--sw:"+_jd+"'>60 Hz hum</span>"+(_N.humCurve&&!_Rc?"<span class='dot' style='--sw:"+_jd+"'>Hum curve</span>":"")+(_gd?"":"<span class='dash' style='--sw:"+_qc("--ink3")+"'>Humbucker</span>")+"<span class='dot style='--sw:"+_qc("--ink3")+"'>Hard split</span>";var _Tb=_N.pins.map(function(_S){return _S.label;}).concat([_Jb?_Jb.label:""]);_N.pins.forEach(function(_S){_od+="<span class='pin'>"+_pd(_S)+_Ub(_S.label,_Tb)+"</span>";});_qb("legend").innerHTML=_od;var _qd=_N.pins.some(function(_S){return _S.snap.method!=="off";});_qb("gHint").hidden=_qd;_qb("gHintTail").hidden=!_gd;}var _fc=window.matchMedia?window.matchMedia("(max-width: 919px) and (min-height: 560px)"):null;var _rd=null,_sd=null;function _td(){if(typeof _Yc!=="undefined"&&_Yc)return;if(!_rd){_rd=document.querySelector(".o-ledger");_sd=document.createComment("ledger");_rd.parentNode.insertBefore(_sd,_rd);}var _ud=document.getElementById("pinTop");if(_fc&&_fc.matches&&_N.pins.length){if(_rd.parentNode!==_ud)_ud.appendChild(_rd);}else if(_rd.parentNode!==_sd.parentNode)_sd.parentNode.insertBefore(_rd,_sd.nextSibling);}if(_fc){var _vd=function(){_td();};if(_fc.addEventListener)_fc.addEventListener("change",_vd);else if(_fc.addListener)_fc.addListener(_vd);}var _wd=["--c1","--c2","--c3","--c4"];var _xd=[[9,4],[3,3],[10,3,2,3],[5,2,1.5,2]];function _hd(_S){return _xd[_wd.indexOf(_S.color)];}function _pd(_S){return"<svg class='sw' width='22' height='6' aria-hidden='true'><line x1='0' y1='3' x2='22' y2='3' stroke-width='2.5' stroke-dasharray='"+_hd(_S).join(" ")+"' stroke='"+_qc(_S.color)+"'/></svg>";}function _yd(_zd){var _K=_zd.indexOf(": ");return[_zd.slice(0,_K)].concat(_zd.slice(_K+2).split(", "));}function _Ad(_Bd){var _Ja=_Bd.indexOf(" (");return _Ja<0?_Bd:_Bd.slice(0,_Ja);}function _Ub(_zd,_Uc){var _Cd=_yd(_zd);var _Dd=function(_Ed){return _Ed.slice(-8)===" coil on";};var _P=_Cd.filter(function(_Ed){return _Uc.some(function(_Fd){var _Gd=_yd(_Fd);return _Gd.indexOf(_Ed)<0&&!(_Dd(_Ed)&&_Gd[1]==="Humbucker");});});if(_P.indexOf(_Cd[1])<0)_P.unshift(_Cd[1]);return _P.map(function(_Ed){if(_Ed!==_Cd[1])return _Ed;var _Hd=_Ad(_Ed);var _Id=_Uc.some(function(_Fd){var _Gd=_yd(_Fd)[1];return _Fd!==_zd&&_Gd!==_Ed&&_Ad(_Gd)===_Hd;});return _Id?_Ed:_Hd;}).join(", ");}function _bc(){var _Jd=document.querySelector("#ledger tbody");_Jd.innerHTML="";document.body.classList.toggle("comparing",_N.pins.length>0);document.querySelector(".o-ledger").hidden=!_N.pins.length;_qb("clear").hidden=!_N.pins.some(function(_S){return!_S.auto;});document.body.classList.toggle("no-live",_Qb());_td();var _Tb=_N.pins.map(function(_S){return _S.label;}).concat([_Jb?_Jb.label:""]);if(_N.pins.length&&_Jb){var _Kd=_Jb.a,_Ld=document.createElement("tr");_Ld.className="live";_Ld.dataset.sel="live";_Ld.innerHTML="<td class='what'><svg class='sw' width='22' height='6' aria-hidden='true'><line x1='0' y1='3' x2='22' y2='3' stroke-width='3' stroke='"+_qc("--accent")+"'/></svg><span class='lab-full'>Preview (Setup now, not saved)</span><span class='lab-short'>Preview</span></td><td>"+_sb(_Kd.out1k)+"</td><td>"+(_Kd.peakF?_ub(_Kd.peakF):"none")+"</td><td>"+_sb(_Kd.heardDb)+"</td><td class='c60'>"+_sb(_Kd.humDb)+"</td><td>"+_sb(_Kd.snr)+"</td><td></td>";_Jd.appendChild(_Ld);}_N.pins.forEach(function(_S,_K){var _Md=document.createElement("tr");_Md.dataset.p=_K;_Md.dataset.sel=_K;_Md.innerHTML="<td class='what'>"+_pd(_S)+"<span class='lab-full'>"+_S.label+"</span><span class='lab-short'>"+_Ub(_S.label,_Tb)+"</span></td><td>"+_sb(_S.a.out1k)+"</td><td>"+(_S.a.peakF?_ub(_S.a.peakF):"none")+"</td><td>"+_sb(_S.a.heardDb)+"</td><td class='c60'>"+_sb(_S.a.humDb)+"</td><td>"+_sb(_S.a.snr)+"</td><td><button class='x' type='button' aria-label='Remove "+_S.label+"' data-i='"+_K+"'>×</button></td>";_Jd.appendChild(_Md);});if(typeof _dc!=="undefined")_Nd();_qb("pin").disabled=_N.pins.length>=4;_qb("setupAdd").disabled=_N.pins.length>=4;var _Od=_Pd&&_N.pins.indexOf(_Pd)>=0&&_Jb&&_Jb.label===_Pd.label;if(_Od)_qb("setupAddNote").textContent="Added: "+_Ub(_Pd.label,_N.pins.map(function(_S){return _S.label;}))+" ("+_N.pins.length+" of 4)."+(_N.pins.length<4?" Change something and add again.":"");else _qb("setupAddNote").textContent=_N.pins.length>=4?"Four on the graph. Remove one to add another.":"Pick a split, add it, change something, add again. "+_N.pins.length+" of 4 on the graph.";_qb("pinHint").textContent=_N.pins.length>=4?"Four on the graph. Remove one to add another.":"Tap a row to see its numbers up top and hear it.";}var _Pd=null;_qb("pin").addEventListener("click",function(){if(_N.pins.length>=4||!_Jb)return;_N.pins.forEach(function(_S){_S.auto=false;});var _Qd=_N.pins.map(function(_S){return _S.color;});var _kc=_wd.filter(function(_X){return _Qd.indexOf(_X)<0;})[0];var _Rd={a:_Jb.a,label:_Jb.label,color:_kc,cfg:_yb(),snap:_hc()};_N.pins.push(_Rd);_N.listen=null;_Pd=_Rd;_bc();_Kb();_Nd();});_qb("clear").addEventListener("click",function(){_N.pins=[];_N.listen=null;_jc();_bc();_Kb();_Nd();});document.querySelector("#ledger tbody").addEventListener("click",function(_vc){var _f=_vc.target.closest("button[data-i]");if(_f){if(_N.listen===_N.pins[+_f.dataset.i])_N.listen=null;_N.pins.splice(+_f.dataset.i,1);_bc();_Kb();_Nd();return;}var _pb=_vc.target.closest("tr[data-sel]");if(!_pb)return;_N.listen=_pb.dataset.sel==="live"?null:_N.pins[+_pb.dataset.sel];_Kb();if(_dc.isPlaying())_dc.refresh();_Nd();_Sd();});var _Td="http://www.w3.org/2000/svg";function _Ud(_Vd,_Wd,_Xd,_Ib){var _vc=document.createElementNS(_Td,_Wd);for(var _Ja in _Xd)_vc.setAttribute(_Ja,_Xd[_Ja]);if(_Ib!=null)_vc.textContent=_Ib;_Vd.appendChild(_vc);return _vc;}function _Yd(_Vd,_I,_ea,_Zd){_Ud(_Vd,"path",{d:"M"+_I+" "+_ea+"v6 M"+(_I-10)+" "+(_ea+6)+"h20 M"+(_I-6)+" "+(_ea+10)+"h12 M"+(_I-2)+" "+(_ea+14)+"h4","class":"w "+(_Zd||"")});}function _ae(_Sa,_I,_Jc,_be){var _s=(_Jc+_be)/2,_j="";var _ce=function(_e){var _S="M"+_I+" "+_e+"v6";for(var _K=0;_K<6;_K++)_S+="l"+(_K%2?-8:8)+" 4";return _S+"l0 0 v6";};var _de=function(_e){return"M"+_I+" "+_e+"v8 M"+(_I-10)+" "+(_e+8)+"h20 M"+(_I-10)+" "+(_e+14)+"h20 M"+_I+" "+(_e+14)+"v8";};if(_Sa==="short")return"M"+_I+" "+_Jc+"V"+_be;if(_Sa==="r")return"M"+_I+" "+_Jc+"V"+(_s-18)+_ce(_s-18).slice(("M"+_I+" "+(_s-18)).length)+"V"+_be;if(_Sa==="c")return"M"+_I+" "+_Jc+"V"+(_s-11)+" "+_de(_s-11)+" M"+_I+" "+(_s+11)+"V"+_be;if(_Sa==="rc")return"M"+_I+" "+_Jc+"V"+(_s-30)+_ce(_s-30).slice(("M"+_I+" "+(_s-30)).length)+" "+_de(_s+2)+" M"+_I+" "+(_s+24)+"V"+_be;if(_Sa==="rpc"){var _e=_s-18;return"M"+_I+" "+_Jc+"V"+(_e-6)+" M"+(_I-16)+" "+(_e-6)+"h32 M"+(_I-16)+" "+(_e-6)+"v6"+_ce(_e).slice(("M"+_I+" "+_e).length)+"V"+(_e+42)+" M"+(_I+16)+" "+(_e-6)+"V"+(_s-4)+" M"+(_I+6)+" "+(_s-4)+"h20 M"+(_I+6)+" "+(_s+2)+"h20 M"+(_I+16)+" "+(_s+2)+"V"+(_e+42)+" M"+(_I-16)+" "+(_e+42)+"h32 M"+_I+" "+(_e+42)+"V"+_be;}return"M"+_I+" "+_Jc+"V"+_be;}function _ee(_Sa){var _pb=_ob(_p[_N.rIdx]),_X=_rb(_q[_N.cIdx]);return{short:"plain jumper",r:_pb,c:_X,rc:_pb+" + "+_X+" (series)",rpc:_pb+" ∥ "+_X+" (parallel)"}[_Sa];}function _fe(_Sa){return{short:"a plain wire (hard short)",r:"a "+_ob(_p[_N.rIdx])+" resistor",c:"a "+_rb(_q[_N.cIdx])+" cap",rc:"a "+_ob(_p[_N.rIdx])+" resistor and "+_rb(_q[_N.cIdx])+" cap in series",rpc:"a "+_ob(_p[_N.rIdx])+" resistor with a "+_rb(_q[_N.cIdx])+" cap across it"}[_Sa];}function _ge(_I,_he,_ie){var _Fa=5,_Q=(_ie-_he-16)/_Fa,_j="M"+_I+" "+_he+"v8";for(var _K=0;_K<_Fa;_K++)_j+="a"+(_Q/2)+" "+(_Q/2)+" 0 0 1 0 "+_Q;return _j+"v8";}_N.pulled=true;_N.wires="fn";var _je={sd:{hot:"black",link:"red + white",gnd:"green + bare"},dm:{hot:"red",link:"black + white",gnd:"green + bare"},bk:{hot:"red",link:"white + green",gnd:"black + bare"}};function _ke(_Hd){var _le={hot:"hot",link:"series link",gnd:"ground"}[_Hd];return _N.wires==="fn"?_le:_le+" ("+_je[_N.wires][_Hd]+")";}function _me(_ne,_oe,_Sa,_pe){_ne.innerHTML="";var _Zc=120,_qe=50,_re=165,_ie=285;var _se=_oe?(_Sa==="short"?" off":" part"):" on";_Ud(_ne,"path",{d:"M"+_Zc+" "+_qe+"H330V70","class":"w on"});_Ud(_ne,"path",{d:_ge(_Zc,_qe+12,_re),"class":"w on"});_Ud(_ne,"path",{d:"M"+_Zc+" "+_qe+"v12","class":"w on"});_Ud(_ne,"path",{d:_ge(_Zc,_re,_ie-12),"class":"w"+(_oe?(_Sa==="short"?" off":""):" on")});_Ud(_ne,"path",{d:"M"+_Zc+" "+(_ie-12)+"V"+_ie,"class":"w"+(_oe?(_Sa==="short"?" off":""):" on")});_Yd(_ne,_Zc,_ie,_oe&&_Sa==="short"?"":"on");_Ud(_ne,"circle",{cx:_Zc,cy:_re,r:4,"class":"dot on"});_Ud(_ne,"text",{x:_Zc-22,y:(_qe+_re)/2,"text-anchor":"end","class":"t-strong"},"Coil 1");_Ud(_ne,"text",{x:_Zc-22,y:(_qe+_re)/2+15,"text-anchor":"end","class":"t-small"},"stays on");_Ud(_ne,"text",{x:_Zc-22,y:(_re+_ie)/2,"text-anchor":"end","class":"t-strong"},"Coil 2");_Ud(_ne,"text",{x:_Zc-22,y:(_re+_ie)/2+15,"text-anchor":"end","class":"t-small"},_oe?(_Sa==="short"?"shorted out":(_Sa==="r"?"partly shorted":(_Sa==="c"?"shorted at highs":"partly shorted"))):"working");_Ud(_ne,"text",{x:_Zc+8,y:_qe-8,"class":"t-small"},_ke("hot"));_Ud(_ne,"text",{x:_Zc+8,y:_re-8,"class":"t-small"},_ke("link"));_Ud(_ne,"text",{x:_Zc+14,y:_ie+4,"class":"t-small"},_ke("gnd"));var _te={x:200,y:_re},_ue={x:250,y:_re+30},_ve={x:250,y:_re-30};_Ud(_ne,"path",{d:"M"+_Zc+" "+_re+"H"+_te.x,"class":"w"+(_oe?" on":"")});_Ud(_ne,"circle",{cx:_ue.x,cy:_ue.y,r:4,"class":"dot"+(_oe?" on":"")});_Ud(_ne,"circle",{cx:_ve.x,cy:_ve.y,r:4,"class":"dot"});_Ud(_ne,"circle",{cx:_te.x,cy:_te.y,r:4,"class":"dot"+(_oe?" on":"")});var _we=_oe?_ue:_ve;_Ud(_ne,"path",{d:"M"+_te.x+" "+_te.y+"L"+(_we.x+4)+" "+_we.y,"class":"w"+(_oe?" on":"")});_Ud(_ne,"text",{x:_ue.x+10,y:_ue.y+4,"class":"t-strong"},"1");_Ud(_ne,"text",{x:_ve.x+10,y:_ve.y+4,"class":"t-strong"},"2");_Ud(_ne,"text",{x:_ve.x+22,y:_ve.y+4,"class":"t-small"},"(empty)");_Ud(_ne,"text",{x:_te.x,y:_te.y+20,"text-anchor":"middle","class":"t-strong"},"C1");_Ud(_ne,"path",{d:_ae(_Sa,_ue.x,_ue.y,_ie),"class":"w"+(_oe?" on":"")});_Yd(_ne,_ue.x,_ie,_oe?"on":"");var _xe=330;_Ud(_ne,"path",{d:"M"+_xe+" 70v10"+"l10 5l-20 10l20 10l-20 10l20 10l-20 10l20 10l-10 5v10","class":"w on"});_Ud(_ne,"path",{d:"M"+_xe+" 160V"+_ie,"class":"w"});_Yd(_ne,_xe,_ie);_Ud(_ne,"path",{d:"M"+(_xe+40)+" 115H"+(_xe+14)+" M"+(_xe+22)+" 110l-8 5l8 5","class":"w on"});_Ud(_ne,"path",{d:"M"+(_xe+40)+" 115H420","class":"w on"});_Ud(_ne,"text",{x:_xe+18,y:72,"class":"t-strong"},"Volume pot");_Ud(_ne,"text",{x:420,y:106,"text-anchor":"end","class":"t-small"},"to jack");_Ud(_ne,"text",{x:_ue.x-(_Sa==="rpc"?24:14),y:_ie-40,"text-anchor":"end","class":"t-small"},_Sa==="short"?"":_ee(_Sa).replace(/\((series|parallel)\)_qb/,""));_Ud(_ne,"text",{x:20,y:316,"class":"t-small cap"},_pe?(_oe?"Highlighted: the signal path with the split on.":"Highlighted: the signal path as a full humbucker."):(_oe?"Highlighted: where the signal goes with the knob pulled up.":"Highlighted: where the signal goes with the knob pushed down."));}function _cc(){var _oe=_N.pulled,_Sa=_N.method==="off"?"short":_N.method;var _ye=_qb("svgPot");_ye.innerHTML="";_Ud(_ye,"circle",{cx:110,cy:105,r:70,"class":"body"});_Ud(_ye,"text",{x:110,y:100,"text-anchor":"middle","class":"t-strong"},"Pot");_Ud(_ye,"text",{x:110,y:117,"text-anchor":"middle","class":"t-small"},"back view");var _ze=[70,110,150],_Ae=["in","out","gnd"];_ze.forEach(function(_I,_K){_Ud(_ye,"rect",{x:_I-6,y:180,width:12,height:22,rx:2,"class":"pad on"});_Ud(_ye,"text",{x:_I,y:218,"text-anchor":"middle","class":"t-small"},_Ae[_K]);});_Ud(_ye,"path",{d:"M70 180V176","class":"w on"});_Ud(_ye,"text",{x:70,y:236,"text-anchor":"middle","class":"t-small"},_N.wires==="fn"?"hot":_je[_N.wires].hot);_Ud(_ye,"text",{x:110,y:236,"text-anchor":"middle","class":"t-small"},"to jack");_Ud(_ye,"path",{d:"M150 202v6h28V268","class":"w"});_Yd(_ye,178,268);_Ud(_ye,"text",{x:110,y:254,"text-anchor":"middle","class":"t-small"},"Pot lugs: a normal pot");_Ud(_ye,"rect",{x:280,y:30,width:140,height:230,rx:6,"class":"pcb"});_Ud(_ye,"text",{x:350,y:52,"text-anchor":"middle","class":"t-strong"},"Switch board");var _Be=[{x:315,pads:["1","C1","2"],live:true},{x:385,pads:["3","C2","4"],live:false}];var _Ce=[90,160,230];_Be.forEach(function(_X){var _De=_oe?_Ce[0]-12:_Ce[1]-12;var _Ee=_Ud(_ye,"rect",{x:_X.x-9,y:_Ce[0]-12,width:18,height:94,rx:9,"class":"slider"+(_X.live?"":" idle")});_Ee.style.transform="translateY("+(_De-(_Ce[0]-12))+"px)";_X.pads.forEach(function(_S,_K){var _Fe=_X.live&&((_oe&&_K<2)||(!_oe&&_K>0));_Ud(_ye,"circle",{cx:_X.x,cy:_Ce[_K],r:9,"class":"pad"+(_Fe?" on":"")});_Ud(_ye,"text",{x:_X.x+15,y:_Ce[_K]+4,"text-anchor":"start","class":_Fe?"t-strong":""},_S);});});_Ud(_ye,"text",{x:385,y:252,"text-anchor":"middle","class":"t-small"},"unused");var _Ge=_oe?" on":"";_Ud(_ye,"path",{d:"M306 160H232V300","class":"w"+_Ge});_Ud(_ye,"text",{x:224,y:300,"text-anchor":"end","class":"t-small"},_ke("link"));_Ud(_ye,"text",{x:224,y:313,"text-anchor":"end","class":"t-small"},"to C1");_Ud(_ye,"path",{d:"M306 90H272","class":"w"+_Ge});var _He=_Ud(_ye,"g",{transform:"rotate(90 272 90)"});_Ud(_He,"path",{d:_ae(_Sa,272,90,178),"class":"w"+_Ge});_Ud(_ye,"circle",{cx:182,cy:90,r:4,"class":"dot"+_Ge});_Ud(_ye,"text",{x:228,y:56,"text-anchor":"middle","class":"t-small"},"pad 1 to casing (ground)");_Ud(_ye,"text",{x:228,y:132,"text-anchor":"middle","class":"t-small"},_ee(_Sa));_Ud(_ye,"text",{x:315,y:286,"text-anchor":"middle","class":"t-small"},_oe?"Pulled: C1 ↔ 1":"Pushed: C1 ↔ 2");_Ud(_ye,"text",{x:385,y:286,"text-anchor":"middle","class":"t-small"},_oe?"C2 ↔ 3":"C2 ↔ 4");_Ud(_ye,"text",{x:220,y:340,"text-anchor":"middle","class":"t-small cap"},_N.wires==="fn"?"The pickup's ground wires go to ground; its hot wire goes to the pot's input lug.":"The "+_je[_N.wires].gnd+" wires go to ground; "+_je[_N.wires].hot+" goes to the pot's input lug.");_me(_qb("svgSch"),_oe,_Sa,false);["knobTog","zKnob"].forEach(function(_vb){_qb(_vb).textContent=_oe?"Knob: pulled up ⇅":"Knob: pushed down ⇅";_qb(_vb).setAttribute("aria-pressed",_oe);});var _Ie;if(!_oe)_Ie="Pushed down: C1 connects to pad 2, which goes nowhere. The series link wires on C1 are left floating, so both coils work in series as a normal humbucker.";else if(_Sa==="short")_Ie="Pulled up: C1 connects to pad 1, which is jumpered to ground. The series link wires on C1 now go straight to ground, which shorts out coil 2. Only coil 1 is left: a single coil.";else _Ie="Pulled up: C1 connects to pad 1, which goes to ground through "+_fe(_Sa)+". Coil 2 is only partly shorted; how much depends on the part, which is exactly what the graph above compares.";_qb("zStatus").textContent=_Ie;_qb("swStatus").textContent="⤢ Tap the drawing to enlarge it: how it works, how to wire it, and how to check it.";_Je(_oe,_Sa);}function _Ke(){[].forEach.call(document.querySelectorAll("#wireTable tr[data-w]"),function(_Md){var _Fe=_Md.dataset.w===_N.wires;_Md.classList.toggle("listening",_Fe);_Md.setAttribute("aria-pressed",_Fe);});}_qb("wireTable").addEventListener("click",function(_vc){var _Md=_vc.target.closest("tr[data-w]");if(!_Md)return;_N.wires=_N.wires===_Md.dataset.w?"fn":_Md.dataset.w;_Ke();_cc();});_Ke();_qb("knobTog").addEventListener("click",function(){_N.pulled=!_N.pulled;_cc();});_qb("zKnob").addEventListener("click",function(){_N.pulled=!_N.pulled;_cc();});var _Le=null;function _Me(_Ne){var _Oe=_Ne==="how"?_qb("howContent"):_qb("boardContent");_qb("lsTitle").textContent=_Ne==="how"?"How it works: "+_qb("mTitle").textContent:"Reading the board";_qb("lsBody").appendChild(_Oe);_Le=_Ne;_qb("labSheet").hidden=false;_qb("sheetBack").hidden=false;document.body.classList.add("no-scroll");_qb("lsClose").focus();}function _Pe(){if(!_Le)return;var _Oe=_qb("lsBody").firstElementChild;if(_Oe)_qb("sheetHold").appendChild(_Oe);_qb("labSheet").hidden=true;_qb("sheetBack").hidden=true;document.body.classList.remove("no-scroll");try{_qb(_Le==="how"?"whyBtn":(_Qe?"zBoard":"boardBtn")).focus();}catch(_Re){}_Le=null;}_qb("whyBtn").addEventListener("click",function(){_Me("how");});_qb("boardBtn").addEventListener("click",function(){_Me("board");});_qb("zBoard").addEventListener("click",function(){_Me("board");});_qb("lsClose").addEventListener("click",_Pe);_qb("sheetBack").addEventListener("click",_Pe);var _Yc=false,_Se=_qb("graphWrap"),_Te=document.createComment("graph"),_Ue=document.querySelector(".o-ledger"),_Ve=_qb("quick");_Se.parentNode.insertBefore(_Te,_Se);_qb("eR").max=_p.length-1;_qb("eC").max=_q.length-1;function _ic(_S){var _We={preset:_N.preset,method:_N.method,keep:_N.keep,h:_N.h,shield:_N.shield,cablePf:_N.cablePf,rIdx:_N.rIdx,cIdx:_N.cIdx};Object.assign(_N,_S.snap);var _zd=_zb();Object.assign(_N,_We);return _zd;}function _Sd(){var _S=_Yc&&_N.listen;_qb("cz").classList.toggle("editing",!!_S);_qb("czEdit").hidden=!_S;var _Xe=_N.method,_Ye={off:"Humbucker",short:"Hard short",r:"Resistor",c:"Capacitor",rc:"Series R + C",rpc:"Parallel R ∥ C"}[_Xe];_qb("czLiveT").innerHTML="Changing <b>Preview</b>: "+_Ye+". To change its type, use Setup.";_qb("czLiveNone").hidden=!(_Xe==="off"||_Xe==="short");_qb("quick").classList.toggle("q-none",_Xe==="off"||_Xe==="short");if(!_S)return;var _Sa=_S.snap.method,_Ze=["r","rc","rpc"].indexOf(_Sa)>=0,_af=["c","rc","rpc"].indexOf(_Sa)>=0;var _Tb=_N.pins.map(function(_bf){return _bf.label;}).concat([_Jb?_Jb.label:""]);_qb("czEditT").innerHTML="Changing the saved curve: <b>"+_Ub(_S.label,_Tb)+"</b>."+(_Qb()?"":" Tap Preview to go back to Setup"+_Vb+"s current setting.");_qb("eRBox").classList.toggle("hidden",!_Ze);_qb("eCBox").classList.toggle("hidden",!_af);_qb("eNone").hidden=_Ze||_af;_qb("eR").value=_S.snap.rIdx;_qb("eC").value=_S.snap.cIdx;_qb("eRVal").textContent=_ob(_p[_S.snap.rIdx]);_qb("eCVal").textContent=_rb(_q[_S.snap.cIdx]);}function _cf(_df,_tb){var _S=_N.listen;if(!_S)return;_S.snap[_df]=_tb;_S.cfg=Object.assign({},_S.cfg,{R:_p[_S.snap.rIdx],Cv:_q[_S.snap.cIdx]});_S.a=_Pa(_S.cfg);_S.label=_ic(_S);_Kb();_Sd();if(_dc.isPlaying())_dc.refresh();}_qb("eR").addEventListener("input",function(){_cf("rIdx",+this.value);});_qb("eC").addEventListener("input",function(){_cf("cIdx",+this.value);});_qb("czPlay").addEventListener("click",function(){_qb("play").click();});_qb("czSound").addEventListener("change",function(){_N.sound=this.value;_Nd();if(_dc.isPlaying())_dc.refresh();});function _ff(){if(_Yc)return;_Yc=true;_qb("czGraph").appendChild(_Se);_qb("czTable").appendChild(_Ue);_qb("czCtl").appendChild(_Ve);_qb("cz").hidden=false;document.body.classList.add("no-scroll");_Kb();_Sd();_Nd();}function _gf(){if(!_Yc)return;_Yc=false;_Te.parentNode.insertBefore(_Se,_Te.nextSibling);_qb("cz").hidden=true;document.body.classList.remove("no-scroll");_Sd();_hf();_Kb();}[].forEach.call(document.querySelectorAll(".cz-open"),function(_f){_f.addEventListener("click",function(_vc){_vc.stopPropagation();_ff();});});_oc.addEventListener("click",function(){if(_Yc)_gf();else _ff();});_qb("czClose").addEventListener("click",_gf);document.addEventListener("keydown",function(_vc){if(_vc.key==="Escape")_gf();});var _Qe=null,_if={sch:document.querySelector(".p-sch"),pot:document.querySelector(".p-pot")},_jf={};Object.keys(_if).forEach(function(_Ja){_jf[_Ja]=document.createComment("panel-"+_Ja);_if[_Ja].parentNode.insertBefore(_jf[_Ja],_if[_Ja]);});function _kf(_Ja){_jf[_Ja].parentNode.insertBefore(_if[_Ja],_jf[_Ja].nextSibling);}function _lf(_Ja){if(_Qe)_kf(_Qe);_Qe=_Ja;_qb("zBody").appendChild(_if[_Ja]);_qb("zTitle").textContent=_Ja==="sch"?"What it means electrically":"What you see in the cavity";_qb("zSwap").textContent=_Ja==="sch"?"Pot ›":"‹ Schematic";_qb("zDots").dataset.at=_Ja;_qb("zoom").dataset.at=_Ja;_qb("zoom").hidden=false;document.body.classList.add("no-scroll");}function _mf(){if(!_Qe)return;var _Ja=_Qe;_kf(_Ja);_Qe=null;_nf(_Ja);_qb("zoom").hidden=true;document.body.classList.remove("no-scroll");try{_if[_Ja].focus({preventScroll:true});}catch(_Re){}}Object.keys(_if).forEach(function(_Ja){_if[_Ja].addEventListener("click",function(){if(_of){_of=false;return;}if(_Qe===_Ja)_mf();else _lf(_Ja);});_if[_Ja].addEventListener("keydown",function(_vc){if(_vc.key==="Enter"||_vc.key===" "){_vc.preventDefault();if(_Qe===_Ja)_mf();else _lf(_Ja);}});});_qb("zClose").addEventListener("click",_mf);function _pf(_qf){if(!_Qe||_qf===_Qe)return;var _rf=_qb("zBody");_rf.classList.remove("in-l","in-r");void _rf.offsetWidth;_lf(_qf);_rf.classList.add(_qf==="pot"?"in-r":"in-l");}_qb("zSwap").addEventListener("click",function(){_pf(_Qe==="sch"?"pot":"sch");});_qb("zDots").addEventListener("click",function(_vc){var _f=_vc.target.closest("button[data-dv]");if(_f)_pf(_f.dataset.dv);});[].forEach.call(document.querySelectorAll(".z-arrow"),function(_f){_f.addEventListener("click",function(_vc){_vc.stopPropagation();_pf(_f.classList.contains("z-next")?"pot":"sch");});});var _of=false,_sf=null,_tf=0;_qb("zBody").addEventListener("touchstart",function(_vc){if(_vc.touches.length!==1){_sf=null;return;}_sf=_vc.touches[0].clientX;_tf=_vc.touches[0].clientY;},{passive:true});_qb("zBody").addEventListener("touchend",function(_vc){if(_sf===null||!_vc.changedTouches.length)return;var _kd=_vc.changedTouches[0].clientX-_sf,_md=_vc.changedTouches[0].clientY-_tf;_sf=null;if(Math.abs(_kd)>50&&Math.abs(_kd)>1.5*Math.abs(_md)&&(!window.visualViewport||window.visualViewport.scale<=1.05)){_of=true;setTimeout(function(){_of=false;},450);_pf(_kd<0?(_Qe==="sch"?"pot":"sch"):(_Qe==="pot"?"sch":"pot"));}},{passive:true});document.addEventListener("keydown",function(_vc){if(!_Qe||_Le)return;if(_vc.key==="ArrowRight")_pf("pot");else if(_vc.key==="ArrowLeft")_pf("sch");});document.addEventListener("keydown",function(_vc){if(_vc.key==="Escape"){if(_Le)_Pe();else _mf();}});var _uf="how";function _vf(_Ja){_uf=_Ja;[].forEach.call(_qb("zTabs").children,function(_f){_f.setAttribute("aria-selected",_f.dataset.zt===_Ja?"true":"false");});[].forEach.call(document.querySelectorAll(".z-pan"),function(_wf){_wf.hidden=_wf.dataset.zp!==_Ja;});}_qb("zTabs").addEventListener("click",function(_vc){var _f=_vc.target.closest("button[data-zt]");if(_f)_vf(_f.dataset.zt);});_qb("zWire").addEventListener("click",function(_vc){var _f=_vc.target.closest("[data-goto-zt]");if(_f)_vf(_f.dataset.gotoZt);});_qb("swStatus").addEventListener("click",function(){_lf(_xf()?_yf:"sch");});var _zf={},_Af="";_qb("zWire").addEventListener("change",function(_vc){if(_vc.target.dataset.i!=null)_zf[_vc.target.dataset.i]=_vc.target.checked;});function _Je(_oe,_Sa){var _Bf=function(_Ja){return _N.wires==="fn"?"":" ("+_je[_N.wires][_Ja]+")";};var _pb=_ob(_p[_N.rIdx]),_X=_rb(_q[_N.cIdx]);var _Ra=_Sa+"|"+_N.rIdx+"|"+_N.cIdx;if(_Ra!==_Af){_zf={};_Af=_Ra;}if(_Sa==="off")_qb("zWire").innerHTML="<p class='zw-note'>The Humbucker setting has nothing to wire. Pick a split in Setup and the steps for it show here.</p>";else{var _Bd={short:"A short <b>jumper wire</b> from pad <b>1</b> to the pot casing.",r:"A <b>"+_pb+" resistor</b> from pad <b>1</b> to the pot casing.",c:"A <b>"+_X+" cap</b> from pad <b>1</b> to the pot casing.",rc:"A <b>"+_pb+" resistor</b> and a <b>"+_X+" cap</b> in a chain (either order), from pad <b>1</b> to the pot casing.",rpc:"A <b>"+_pb+" resistor</b> and a <b>"+_X+" cap</b> side by side, both from pad <b>1</b> to the pot casing."}[_Sa];var _Cf=["Hot wire"+_Bf("hot")+" to the pot's <b>input lug</b>.","Ground wires"+_Bf("gnd")+" to the <b>pot casing</b>.","Series link wires"+_Bf("link")+": twist them together and solder them to switch pad <b>C1</b>.",_Bd,"Leave pads <b>2</b>, <b>3</b>, <b>4</b> and <b>C2</b> empty. C2's side is free for another mod.","Then <button type='button' class='z-link' data-goto-zt='check'>check it with a meter</button> before you close the cavity."];_qb("zWire").innerHTML="<p class='zw-note'>For a "+{short:"hard short",r:_pb+" resistor split",c:_X+" cap split",rc:"series R + C split",rpc:"parallel R ∥ C split"}[_Sa]+". Tick each step as you go.</p><ol>"+_Cf.map(function(_Df,_K){return"<li><label><input type='checkbox' data-i='"+_K+"'"+(_zf[_K]?" checked":"")+"><span>"+_Df+"</span></label></li>";}).join("")+"</ol>";}var _j=_m[_N.preset],_n=+_wb.rA.value||_j.rA,_o=+_wb.rB.value||_j.rB;var _Ab=_N.keep==="A"?_n:_o,_Ef=_N.keep==="A"?_o:_n,_fa=+_qb("pot").value,_Ff=_p[_N.rIdx]/1000;var _Gf=function(_e,_f){return _e*_f/(_e+_f);},_Hf=function(_tb){return _tb.toFixed(1)+" kΩ";};var _If={off:_n+_o,short:_Ab,r:_Ab+_Gf(_Ef,_Ff),c:_n+_o,rc:_n+_o,rpc:_Ab+_Gf(_Ef,_Ff)}[_Sa];var _Jf={off:"no split picked",short:"hard short",r:_pb+" resistor",c:_X+" cap",rc:"R + C in series",rpc:"R ∥ C"}[_Sa];var _Q="<p class='zc-t'>Meter on ohms, probes on the jack's tip and sleeve, guitar unplugged, volume on 10.</p>"+"<table class='zc'><tr"+(_oe?"":" class='on'")+"><td>Knob pushed down (humbucker)</td><td>"+_Hf(_Gf(_n+_o,_fa))+"</td></tr>"+"<tr"+(_oe?" class='on'":"")+"><td>Knob pulled up ("+_Jf+")</td><td>"+_Hf(_Gf(_If,_fa))+"</td></tr></table>";if(_Sa==="c"||_Sa==="rc")_Q+="<p class='zc-ok'>The same both ways is right for this split: the cap blocks DC, so a meter can't see it. Listen instead: pulled up should sound thinner on top, like a single coil.</p>";else if(_Sa==="off")_Q+="<p class='zc-ok'>Pick a split in Setup to see what knob up should read.</p>";else _Q+="<p class='zc-ok'>Knob up should read lower. The same both ways? The jumper from pad 1 isn't reaching the casing, or the link wires aren't on C1.</p>";_Q+="<ul class='zc-list'><li><b>Near 0 Ω:</b> hot is shorted to ground. Check the input lug and for stray solder.</li>"+"<li><b>Open (OL):</b> a broken hot or ground connection, or a broken pickup lead.</li>"+"<li><b>Before you solder:</b> knob up, the link wires read the split part to ground (0 Ω for a hard short, open for a cap); knob down, open. Ground on pad 3 is a common mistake: it belongs to C2, so it never splits.</li>"+"<li>Worked out from the coil values and the "+(_fa===1000?"1M":_fa+"k")+" pot in Setup. Real coils vary a few hundred ohms from spec.</li></ul>";_qb("zCheck").innerHTML=_Q;}var _yf="sch";try{if(localStorage.getItem("csl-dv")==="pot")_yf="pot";}catch(_Re){}function _nf(_Ja,_Kf){var _da=_qb("schGrid");if(_Kf&&_Ja!==_yf){_da.classList.remove("in-l","in-r");void _da.offsetWidth;_da.classList.add(_Ja==="pot"?"in-r":"in-l");}_yf=_Ja;_qb("schWrap").dataset.dv=_Ja;_qb("dvDots").dataset.at=_Ja;[].forEach.call(_qb("dvSeg").children,function(_f){_f.setAttribute("aria-pressed",_f.dataset.dv===_Ja?"true":"false");});try{localStorage.setItem("csl-dv",_Ja);}catch(_Re){}}_qb("dvSeg").addEventListener("click",function(_vc){var _f=_vc.target.closest("button[data-dv]");if(_f)_nf(_f.dataset.dv,true);});_qb("dvDots").addEventListener("click",function(_vc){var _f=_vc.target.closest("button[data-dv]");if(_f)_nf(_f.dataset.dv,true);});var _Lf=null,_Mf=0;_qb("schGrid").addEventListener("touchstart",function(_vc){if(!_xf()||_vc.touches.length!==1){_Lf=null;return;}_Lf=_vc.touches[0].clientX;_Mf=_vc.touches[0].clientY;},{passive:true});_qb("schGrid").addEventListener("touchend",function(_vc){if(_Lf===null||!_vc.changedTouches.length)return;var _kd=_vc.changedTouches[0].clientX-_Lf,_md=_vc.changedTouches[0].clientY-_Mf;_Lf=null;if(Math.abs(_kd)>50&&Math.abs(_kd)>1.5*Math.abs(_md)){_of=true;setTimeout(function(){_of=false;},450);_nf(_yf==="sch"?"pot":"sch",true);}},{passive:true});_nf(_yf);_N.room="room";_N.mute=false;_N.buzz=false;_N.sound="note";_N.hum=true;_N.match=false;_N.listen=null;var _Nf={note:{notes:[110.0],period:2.4,spread:0,sustain:20,level:0.35},power:{notes:[82.41,123.47,164.81],period:3.6,spread:0.012,sustain:20,level:0.6},chord:{notes:[82.41,123.47,164.81,207.65,246.94,329.63],period:4.0,spread:0.018,sustain:18,level:0.35}};var _Qf=0.000933,_Rf={room:1,amp:7.5};var _Tf=[];(function(){var _Uf=7;for(var _Ja=1;_Ja<=_D;_Ja++){_Uf=(_Uf*9301+49297)%233280;_Tf[_Ja]=2*Math.PI*_Uf/233280;}})();function _Vf(_za){var _ka=_za.pk,_da=_za.g,_Q=_r[_za.h];var _Ua=_l(_ja(100,_ka,_da,"off",0,0,_ka.n1,_ka.n2));var _Ra=function(_H){return _ja(_H,_ka,_da,_za.method,_za.R,_za.Cv,_Q*_ka.n1,_Q*_ka.n2);};var _Zb=1;if(_N.match)_Zb=_ya(_za);return{match:_Zb,sig:function(_H){var _tb=_Ra(_H);return _a(_tb.re/_Ua*_Zb,_tb.im/_Ua*_Zb);},hum:function(_H){var _tb=_ja(_H,_ka,_da,_za.method,_za.R,_za.Cv,_ka.n1,-_x*_ka.n2);return _a(_tb.re/_Ua*_Zb,_tb.im/_Ua*_Zb);}};}function _Wf(_za){var _I=_Vf(_za),_Ea=[];for(var _Ja=1;_Ja<=_D;_Ja++){var _Bc=_I.hum(60*_Ja);_Ea.push({f:60*_Ja,a:_Qf*_Rf[_N.room]*_E[_Ja]*_l(_Bc),ph:_Tf[_Ja]+Math.atan2(_Bc.im,_Bc.re)});}return _Ea;}var _Xf=0.000318,_Yf={none:1,foil:0.1,wire:0.05};function _Zf(_za){var _I=_Vf(_za),_ag=_Yf[_za.g.shieldKey||"none"],_Ea=[],_Uf=11;for(var _Ja=1;_Ja<=60;_Ja++){_Uf=(_Uf*9301+49297)%233280;_Ea.push({f:60*_Ja,a:_Xf*_Rf[_N.room]*_ag*_I.match*(_Ja===1?0.3:1)/Math.pow(_Ja,0.35),ph:2*Math.PI*_Uf/233280});}return _Ea;}window.__coilModel.buzzSpectrum=_Zf;window.__coilModel.humSpectrum=_Wf;window.__coilModel.audioXfer=_Vf;var _dc=(function(){var _pc=null,_bg=false,_cg=null,_dg=0,_eg=0;var _fg=null,_gg=null,_hg=null,_ig=null,_Ea=null,_jg={},_kg=null,_lg=null;var _mg=false,_ng=0;function _og(_pg,_qg,_rg,_sg,_Sf,_Pf){var _Fa=Math.max(2,Math.round(_sg/_rg)),_tg=new Float32Array(_Fa),_ug=0,_K;for(_K=0;_K<_Fa;_K++){var _pb=Math.random()*2-1;_ug=0.6*_pb+0.4*_ug;_tg[_K]=_ug;}var _vg=Math.pow(10,-3/(_Pf*_rg)),_wg=0;for(_K=_qg;_K<_pg.length;_K++){var _xg=(_wg+1)%_Fa,_tb=_tg[_wg];_pg[_K]+=_tb*_Sf;_tg[_wg]=_vg*(0.85*_tb+0.15*_tg[_xg]);_wg=_xg;}}function _yg(_ef,_oe){var _Bb=_Nf[_ef],_sg=_pc.sampleRate,_zg=0.3,_Ag=Math.round(_sg*(_Bb.period+_zg));var _f=_pc.createBuffer(1,_Ag,_sg),_j=_f.getChannelData(0),_Of=_Bb.notes.slice(),_K,_Ha;if(_oe)_Of.reverse();_Of.forEach(function(_H,_Ja){_og(_j,Math.round(_Ja*_Bb.spread*_sg),_H,_sg,1,_Bb.sustain);});var _Bg=Math.round(_sg*0.05),_Cg=Math.round(_Bg/2),_Dg=[];for(_Ha=0;_Ha+_Bg<=_Ag;_Ha+=_Cg){var _vc=0;for(_K=_Ha;_K<_Ha+_Bg;_K++)_vc+=_j[_K]*_j[_K];_Dg.push(Math.sqrt(_vc/_Bg));}var _Eg=Math.round(0.25*_sg/_Cg),_wc=_Dg[Math.min(_Eg,_Dg.length-1)]||1e-9;var _Fg=_Dg.map(function(_tb,_Ja){return _Ja<_Eg?1:Math.min(6,_wc/Math.max(_tb,1e-9));});for(_K=0;_K<_Ag;_K++){var _Gg=_K/_Cg,_Hg=Math.min(_Fg.length-1,Math.floor(_Gg)),_Ig=Math.min(_Fg.length-1,_Hg+1),_Df=Math.min(1,_Gg-_Hg);_j[_K]*=_Fg[_Hg]*(1-_Df)+_Fg[_Ig]*_Df;}var _Jg=0;for(_K=0;_K<_Ag;_K++)_Jg=Math.max(_Jg,Math.abs(_j[_K]));for(_K=0;_K<_Ag;_K++)_j[_K]*=_Bb.level/_Jg;var _Kg=Math.round(_sg*_zg);for(_K=0;_K<_Kg;_K++)_j[_Ag-1-_K]*=_K/_Kg;return _f;}function _Lg(_b,_c,_Mg){var _Fa=_b.length,_K,_Ha,_Ja,_Ag;for(_K=1,_Ha=0;_K<_Fa;_K++){var _Ng=_Fa>>1;for(;_Ha&_Ng;_Ng>>=1)_Ha^=_Ng;_Ha^=_Ng;if(_K<_Ha){var _Df=_b[_K];_b[_K]=_b[_Ha];_b[_Ha]=_Df;_Df=_c[_K];_c[_K]=_c[_Ha];_c[_Ha]=_Df;}}for(_Ag=2;_Ag<=_Fa;_Ag<<=1){var _Og=2*Math.PI/_Ag*(_Mg?1:-1),_Pg=Math.cos(_Og),_Qg=Math.sin(_Og);for(_K=0;_K<_Fa;_K+=_Ag){var _Rg=1,_Sg=0;for(_Ja=0;_Ja<_Ag/2;_Ja++){var _Tg=_b[_K+_Ja],_Ug=_c[_K+_Ja];var _Vg=_b[_K+_Ja+_Ag/2]*_Rg-_c[_K+_Ja+_Ag/2]*_Sg,_Wg=_b[_K+_Ja+_Ag/2]*_Sg+_c[_K+_Ja+_Ag/2]*_Rg;_b[_K+_Ja]=_Tg+_Vg;_c[_K+_Ja]=_Ug+_Wg;_b[_K+_Ja+_Ag/2]=_Tg-_Vg;_c[_K+_Ja+_Ag/2]=_Ug-_Wg;var _Xg=_Rg*_Pg-_Sg*_Qg;_Sg=_Rg*_Qg+_Sg*_Pg;_Rg=_Xg;}}}}function _Yg(_I,_sg){var _Zg=8192,_b=new Float64Array(_Zg),_c=new Float64Array(_Zg),_Ja;for(_Ja=0;_Ja<=_Zg/2;_Ja++){var _Bc=_I.sig(Math.max(1,_Ja*_sg/_Zg));_b[_Ja]=_Bc.re;_c[_Ja]=_Bc.im;if(_Ja>0&&_Ja<_Zg/2){_b[_Zg-_Ja]=_Bc.re;_c[_Zg-_Ja]=-_Bc.im;}}_c[_Zg/2]=0;_Lg(_b,_c,true);var _aa=4096,_f=_pc.createBuffer(1,_aa,_sg),_j=_f.getChannelData(0),_Kg=1024;for(_Ja=0;_Ja<_aa;_Ja++){var _ca=_Ja<_aa-_Kg?1:0.5*(1+Math.cos(Math.PI*(_Ja-(_aa-_Kg))/_Kg));_j[_Ja]=_b[_Ja]/_Zg*_ca;}return _f;}function _ah(_za,_sg){var _bh=(_N.hum?_Wf(_za):[]).concat(_N.buzz?_Zf(_za):[]),_Ag=_sg,_f=_pc.createBuffer(1,_Ag,_sg),_j=_f.getChannelData(0);_bh.forEach(function(_Q){if(_Q.f>_sg/2)return;var _ca=2*Math.PI*_Q.f/_sg;for(var _K=0;_K<_Ag;_K++)_j[_K]+=_Q.a*Math.cos(_ca*_K+_Q.ph);});return _f;}function _Wc(){_mg=false;_ng=Date.now();if(!_pc)return;var _za=_N.listen?_N.listen.cfg:_yb(),_I=_Vf(_za),_Df=_pc.currentTime;var _ch=_pc.createConvolver(),_dh=_pc.createGain();_ch.normalize=false;_ch.buffer=_Yg(_I,_pc.sampleRate);_dh.gain.setValueAtTime(0,_Df);_dh.gain.linearRampToValueAtTime(1,_Df+0.05);_fg.connect(_ch);_ch.connect(_dh);_dh.connect(_Ea.input);if(_hg){var _eh=_hg,_fh=_ig;_fh.gain.setValueAtTime(_fh.gain.value,_Df);_fh.gain.linearRampToValueAtTime(0,_Df+0.05);setTimeout(function(){try{_fg.disconnect(_eh);_eh.disconnect();_fh.disconnect();}catch(_vc){}},150);}_hg=_ch;_ig=_dh;if(_kg){var _gh=_kg,_hh=_lg;_hh.gain.setValueAtTime(_hh.gain.value,_Df);_hh.gain.linearRampToValueAtTime(0,_Df+0.06);setTimeout(function(){try{_gh.stop();_gh.disconnect();_hh.disconnect();}catch(_vc){}},150);_kg=null;}if(_N.hum||_N.buzz){var _jh=_pc.createBufferSource(),_kh=_pc.createGain();_jh.buffer=_ah(_za,_pc.sampleRate);_jh.loop=true;_kh.gain.setValueAtTime(0,_Df);_kh.gain.linearRampToValueAtTime(1,_Df+0.06);_jh.connect(_kh);_kh.connect(_Ea.input);_jh.start(_Df);_kg=_jh;_lg=_kh;}}function _ec(){if(!_pc||!_bg||_mg)return;_mg=true;setTimeout(_Wc,Math.max(0,50-(Date.now()-_ng)));}function _lh(){var _mh=_pc.createWaveShaper(),_Fa=2048,_Va=new Float32Array(_Fa),_w=2;for(var _K=0;_K<_Fa;_K++){var _I=_K/(_Fa-1)*2-1;_Va[_K]=Math.tanh(_w*(_I+0.08*_I*_I))/Math.tanh(_w);}_mh.curve=_Va;_mh.oversample="4x";var _nh=_pc.createBiquadFilter();_nh.type="highpass";_nh.frequency.value=40;_nh.Q.value=0.7;var _oh=_pc.createBiquadFilter();_oh.type="lowpass";_oh.frequency.value=7000;_oh.Q.value=0.6;var _ph=_pc.createGain();_ph.gain.value=0.6;_mh.connect(_nh);_nh.connect(_oh);_oh.connect(_ph);return{input:_mh,master:_ph};}function _qh(){var _Bb=_Nf[_N.sound];while(_dg<_pc.currentTime+0.3){var _df=_N.sound+(_N.sound==="chord"&&_eg%2===1?"u":"d");if(!_jg[_df])_jg[_df]=_yg(_N.sound,_df.slice(-1)==="u");var _rh=_pc.createBufferSource();_rh.buffer=_jg[_df];_rh.connect(_gg);_rh.start(_dg);_eg++;_dg+=_Bb.period;}}function _qg(){if(!_pc){var _sh=window.AudioContext||window.webkitAudioContext;if(!_sh)return false;_pc=new _sh();_fg=_pc.createGain();_gg=_pc.createGain();_gg.gain.value=_N.mute?0:1;_gg.connect(_fg);_Ea=_lh();_Ea.master.connect(_pc.destination);}if(_pc.resume)_pc.resume();_bg=true;_Wc();_Ea.master.gain.cancelScheduledValues(_pc.currentTime);_Ea.master.gain.setValueAtTime(0.6,_pc.currentTime);_dg=_pc.currentTime+0.05;_eg=0;_qh();_cg=setInterval(_qh,100);return true;}function _ih(){if(!_bg)return;clearInterval(_cg);_cg=null;_bg=false;var _Df=_pc.currentTime;_Ea.master.gain.setValueAtTime(_Ea.master.gain.value,_Df);_Ea.master.gain.linearRampToValueAtTime(0,_Df+0.15);setTimeout(function(){if(!_bg){if(_kg){try{_kg.stop();}catch(_vc){}_kg=null;}if(_pc.suspend)_pc.suspend();}},250);}function _th(_Sa){if(!_gg)return;var _Df=_pc.currentTime;_gg.gain.cancelScheduledValues(_Df);_gg.gain.setValueAtTime(_gg.gain.value,_Df);_gg.gain.linearRampToValueAtTime(_Sa?0:1,_Df+0.08);}return{start:_qg,stop:_ih,refresh:_ec,setMute:_th,isPlaying:function(){return _bg;}};})();function _Nd(){_qb("play").textContent=_dc.isPlaying()?"Stop":"Play";_qb("czPlay").textContent=_dc.isPlaying()?"Stop":"Play";_qb("czPlay").setAttribute("aria-pressed",_dc.isPlaying());_qb("czWhat").textContent=_N.listen?"Plays the selected row":"Plays Live";_qb("czSound").value=_N.sound;if(typeof _Sd==="function"&&typeof _Yc!=="undefined")_Sd();_qb("play").setAttribute("aria-pressed",_dc.isPlaying());[].forEach.call(document.querySelectorAll("#sound button"),function(_f){_f.setAttribute("aria-pressed",_f.dataset.s===_N.sound);});[].forEach.call(document.querySelectorAll("#humSw button"),function(_f){_f.setAttribute("aria-pressed",(_f.dataset.v==="1")===_N.hum);});[].forEach.call(document.querySelectorAll("#roomSw button"),function(_f){_f.setAttribute("aria-pressed",_f.dataset.v===_N.room);});[].forEach.call(document.querySelectorAll("#muteSw button"),function(_f){_f.setAttribute("aria-pressed",(_f.dataset.v==="1")===_N.mute);});[].forEach.call(document.querySelectorAll("#matchSw button"),function(_f){_f.setAttribute("aria-pressed",(_f.dataset.v==="1")===_N.match);});_qb("listenWhat").textContent=_N.listen?"Listening to: "+_N.listen.label+".":"Listening to: Setup"+_Vb+"s current setting.";[].forEach.call(document.querySelectorAll("#ledger tbody tr"),function(_Md){var _Fe=_Md.dataset.sel==="live"?!_N.listen:(_N.listen&&_Md.dataset.p!=null&&_N.pins[+_Md.dataset.p]===_N.listen);_Md.classList.toggle("listening",!!_Fe);});}_qb("play").addEventListener("click",function(){if(_dc.isPlaying())_dc.stop();else if(!_dc.start()){_qb("listenWhat").textContent="This browser can't play sound.";return;}_Nd();});_qb("sound").addEventListener("click",function(_vc){var _f=_vc.target.closest("button");if(_f){_N.sound=_f.dataset.s;_Nd();}});_qb("humSw").addEventListener("click",function(_vc){var _f=_vc.target.closest("button");if(_f){_N.hum=_f.dataset.v==="1";_Nd();_dc.refresh();}});_qb("roomSw").addEventListener("click",function(_vc){var _f=_vc.target.closest("button");if(_f){_N.room=_f.dataset.v;_Nd();_dc.refresh();}});_qb("muteSw").addEventListener("click",function(_vc){var _f=_vc.target.closest("button");if(_f){_N.mute=_f.dataset.v==="1";_Nd();_dc.setMute(_N.mute);}});_qb("matchSw").addEventListener("click",function(_vc){var _f=_vc.target.closest("button");if(_f){_N.match=_f.dataset.v==="1";_Nd();_Kb();_dc.refresh();}});function _uh(){if(_N.preset==="custom")return;var _S=_m[_N.preset];_wb.rA.value=_S.rA;_wb.rB.value=_S.rB;_wb.lT.value=_S.L;}_qb("preset").addEventListener("change",function(){_N.preset=this.value;_uh();_Kb();});[_wb.rA,_wb.rB,_wb.lT].forEach(function(_K){_K.addEventListener("input",function(){if(_N.preset!=="custom"){_N.preset="custom";_qb("preset").value="custom";}_Kb();});});_qb("cable").addEventListener("input",_Kb);[_qb("pot"),_qb("tcap")].forEach(function(_K){_K.addEventListener("change",_Kb);});document.getElementById("method").addEventListener("click",function(_vc){var _f=_vc.target.closest("button");if(_f){_N.method=_f.dataset.m;_Kb();}});document.getElementById("keep").addEventListener("click",function(_vc){var _f=_vc.target.closest("button");if(_f){_N.keep=_f.dataset.k;_Kb();}});_qb("humCurveTog").addEventListener("change",function(){_N.humCurve=this.checked;_Kb();});_qb("cableSw").addEventListener("click",function(_vc){var _f=_vc.target.closest("button");if(_f){_N.cablePf=+_f.dataset.pf;_Kb();}});_qb("shieldSw").addEventListener("click",function(_vc){var _f=_vc.target.closest("button");if(_f){_N.shield=_f.dataset.v;_Kb();}});document.getElementById("height").addEventListener("click",function(_vc){var _f=_vc.target.closest("button");if(_f){_N.h=_f.dataset.h;_Kb();}});_wb.rSl.addEventListener("input",function(){_N.rIdx=+this.value;_Kb();});_wb.cSl.addEventListener("input",function(){_N.cIdx=+this.value;_Kb();});window.addEventListener("resize",_Kb);if(window.matchMedia){var _vh=window.matchMedia("(prefers-color-scheme: dark)");if(_vh.addEventListener)_vh.addEventListener("change",function(){_bc();_Kb();});}_qb("helpBtn").addEventListener("click",function(){var _gc=_qb("helpPanel").hidden;_qb("helpPanel").hidden=!_gc;this.setAttribute("aria-expanded",_gc);});_qb("qMethod").addEventListener("change",function(){_N.method=this.value;_Kb();});_qb("qR").addEventListener("input",function(){_N.rIdx=+this.value;_Kb();});_qb("qC").addEventListener("input",function(){_N.cIdx=+this.value;_Kb();});var _wh=_qb("setupFold");function _xh(_Df){[].forEach.call(_wh.querySelectorAll(".tab-bar button"),function(_f){_f.setAttribute("aria-selected",_f.dataset.tab===_Df);});[].forEach.call(_wh.querySelectorAll(".tab-panel"),function(_wf){_wf.hidden=_wf.dataset.panel!==_Df;});}_wh.querySelector(".tab-bar").addEventListener("click",function(_vc){var _f=_vc.target.closest("button[data-tab]");if(_f)_xh(_f.dataset.tab);});var _yh=window.matchMedia?window.matchMedia("(min-width: 920px)"):null;var _xf=function(){return!!(_yh&&_yh.matches);};_wh.querySelector("summary").addEventListener("click",function(_vc){if(_xf())_vc.preventDefault();});_qb("setupDone").addEventListener("click",function(){_wh.open=false;});_qb("gHint").addEventListener("click",function(_vc){_vc.stopPropagation();if(!_wh.open)_wh.open=true;else try{_wh.scrollIntoView({block:"start",behavior:"smooth"});}catch(_Re){}var _zh=_wh.querySelector('[data-tab="split"]');if(_zh)_zh.click();});_qb("setupAdd").addEventListener("click",function(){_qb("pin").click();});var _Ah=_qb("schWrap"),_Bh=document.createComment("schematic");_Ah.parentNode.insertBefore(_Bh,_Ah);var _Ch=_qb("quick"),_Dh=document.createComment("quick");_Ch.parentNode.insertBefore(_Dh,_Ch);var _Eh=document.querySelector(".o-actions"),_Fh=document.createComment("actions");_Eh.parentNode.insertBefore(_Fh,_Eh);function _hf(){var _ud=_qb("pinTop"),_Gh=!!(_fc&&_fc.matches);if(_Gh)_ud.appendChild(_Eh);else _Fh.parentNode.insertBefore(_Eh,_Fh.nextSibling);if(_Gh&&_wh.open)_ud.appendChild(_Ah);else if(_Ah.parentNode!==_Bh.parentNode)_Bh.parentNode.insertBefore(_Ah,_Bh.nextSibling);document.body.classList.toggle("setup-mode",_wh.open&&!_xf());_td();}_wh.addEventListener("toggle",function(){if(_xf()&&!_wh.open){_wh.open=true;return;}_hf();_Kb();if(_wh.open&&_fc&&_fc.matches){_wh.style.scrollMarginTop=(_qb("pinTop").offsetHeight+6)+"px";try{_wh.scrollIntoView({block:"start"});}catch(_Re){}}});function _Hh(){if(_xf())_wh.open=true;_hf();_Kb();}[_fc,_yh].forEach(function(_vh){if(_vh){if(_vh.addEventListener)_vh.addEventListener("change",_Hh);else if(_vh.addListener)_vh.addListener(_Hh);}});_wh.open=_xf();if(_fc&&_fc.matches)_qb("schFold").open=false;_hf();_uh();_jc();_bc();_Kb();_Nd();})();
+(function () {
+  "use strict";
+  // ---- complex helpers ----
+  function C(re, im) { return { re: re, im: im || 0 }; }
+  function add(a, b) { return C(a.re + b.re, a.im + b.im); }
+  function sub(a, b) { return C(a.re - b.re, a.im - b.im); }
+  function mul(a, b) { return C(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re); }
+  function div(a, b) { var d = b.re * b.re + b.im * b.im; return C((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); }
+  function inv(a) { return div(C(1), a); }
+  function mag(a) { return Math.hypot(a.re, a.im); }
+
+  var PRESETS = {
+    paf: { rA: 4.1, rB: 4.1, L: 4.5, est: "Typical values for this type. For your own pickup, type in its spec sheet or measured values." },
+    med: { rA: 6.5, rB: 6.5, L: 6.0, est: "Typical values for this type. For your own pickup, type in its spec sheet or measured values." },
+    hot: { rA: 8.3, rB: 8.3, L: 8.0, est: "Typical values for this type. For your own pickup, type in its spec sheet or measured values." },
+    hyb: { rA: 4.1, rB: 7.1, L: 5.0, est: "Typical values for a hybrid with one vintage coil and one hotter coil. For your own pickup, type in its values." },
+    custom: { rA: 4.1, rB: 4.1, L: 4.5, est: "Spec sheets usually list total resistance only: split it evenly unless the coils differ. Measured inductance is best; if you don't have it, keep the typical value." }
+  };
+  var RES = [100, 150, 220, 330, 470, 680, 1000, 1500, 2200, 3300, 4700, 6800, 10000, 15000, 22000];
+  var CAPS = [1e-9, 1.5e-9, 2.2e-9, 3.3e-9, 4.7e-9, 6.8e-9, 10e-9, 15e-9, 22e-9, 33e-9, 47e-9, 68e-9, 100e-9, 150e-9, 220e-9, 330e-9, 470e-9];
+  var HEIGHT = { low: 0.5, mid: 1.0, high: 1.6 };
+  var CABLE_NAME = { 20: "low-cap cable", 30: "typical cable", 50: "high-cap cable" };
+  var SHIELD = { none: 0, foil: 30e-12, wire: 150e-12 }, SHIELD_NAME = { none: "no shielding", foil: "cavity foil", wire: "foil + shielded wire" };
+  // Measured on real pickups (an import humbucker and two high-output humbuckers; LCR meter, Nov 2026):
+  // coil coupling 0.15-0.19. Self-capacitance and losses were refitted to generator sweeps of two humbuckers (Dec 2026,
+  // checked against cable and pot swaps to about 0.5 dB, the same values as the tone simulator): 36 pF across the pickup,
+  // eddy-current losses as a lossy "shorted turn", inductance x (1 - EDDY_K * jx/(1+jx)), x = f / EDDY_F,
+  // plus a fixed extra loss of RX_FRAC x each coil's DC resistance.
+  var K = 0.17, HUM_BAL = 0.99, CP = 36e-12, AMP = 1e6, PF_PER_FT = 53e-12, EDDY_K = 0.29, EDDY_F = 7076, RX_FRAC = 0.165;
+  // Hum spectrum (relative level of each harmonic of 60 Hz), from recordings of a single coil next to a tube amp (Nov 2026):
+  // a power transformer's stray field is led by the 3rd and 5th harmonics (180, 300 Hz). 60 Hz is set about equal to 180 Hz,
+  // allowing for how much the speaker and the phone's microphone weakened it in the recording. Above 720 Hz the harmonics fall off steadily.
+  // A matched humbucker measured at least 40 dB of cancelling, so the coils are taken to balance within 1% (HUM_BAL).
+  var HUM_HARM = 40, HUM_AMP = [0, 1, 0.15, 1, 0.06, 0.33, 0.008, 0.01, 0.003, 0.008, 0.004, 0.006, 0.002];
+  for (var hk = 13; hk <= HUM_HARM; hk++) HUM_AMP[hk] = 0.002 * Math.pow(12 / hk, 1.5);
+  function eddy(f) { var x = f / EDDY_F, d = 1 + x * x; return C(1 - EDDY_K * x * x / d, -EDDY_K * x / d); }   // 1 - k*jx/(1+jx)
+  var FREQS = []; for (var i = 0; i < 240; i++) FREQS.push(20 * Math.pow(1000, i / 239));
+
+  var NAME_A = "Screw coil", NAME_B = "Slug coil";
+  var st = { cablePf: 30, shield: "foil", preset: "hot", method: "r", keep: "A", h: "mid", rIdx: 8, cIdx: 8, pins: [] };
+
+  // ---- the model ----
+  function pickup(p) {
+    // keep = coil that stays on (top of the stack); the other coil gets the shunt
+    var rK = st.keep === "A" ? p.rA : p.rB, rS = st.keep === "A" ? p.rB : p.rA;
+    var nK = Math.sqrt(rK), nS = Math.sqrt(rS);           // turns estimated from resistance
+    var c = p.L / (nK * nK + nS * nS + 2 * K * nK * nS);
+    var L1 = c * nK * nK, L2 = c * nS * nS;
+    return { R1: rK * 1e3 * (1 + RX_FRAC), R2: rS * 1e3 * (1 + RX_FRAC), L1: L1, L2: L2, M: K * Math.sqrt(L1 * L2), n1: nK, n2: nS };   // R includes the extra loss
+  }
+  function loadY(w, g) {
+    var y = C(1 / g.pot + 1 / AMP, w * (CP + g.cable + (g.shield || 0)));
+    y = add(y, inv(C(g.pot, -1 / (w * g.tcap))));
+    return y;
+  }
+  function shuntY(w, method, R, Cv) {
+    switch (method) {
+      case "off": return null;
+      case "short": return C(1e6);
+      case "r": return C(1 / R);
+      case "c": return C(0, w * Cv);
+      case "rc": return inv(C(R, -1 / (w * Cv)));
+      case "rpc": return C(1 / R, w * Cv);
+    }
+  }
+  // Output voltage at the jack for coil EMFs e1 (kept coil) and e2 (shunted coil)
+  function vout(f, pk, g, method, R, Cv, e1, e2) {
+    var w = 2 * Math.PI * f;
+    var E = eddy(f);   // the losses act on every inductive term, the shared magnetic path included
+    var Z1 = add(C(pk.R1), mul(C(0, w * pk.L1), E)), Z2 = add(C(pk.R2), mul(C(0, w * pk.L2), E)), jM = mul(C(0, w * pk.M), E), YL = loadY(w, g);
+    var Ys = shuntY(w, method, R, Cv);
+    if (!Ys) return div(C(e1 + e2), add(C(1), mul(add(add(Z1, Z2), mul(C(2), jM)), YL)));
+    var D = add(C(1), mul(Z2, Ys));
+    var a = div(C(e2), D), b = div(mul(add(Z2, jM), YL), D), cc = sub(C(1), mul(jM, Ys));
+    var num = add(C(e1), mul(cc, a));
+    var den = add(add(C(1), mul(add(Z1, jM), YL)), mul(cc, b));
+    return div(num, den);
+  }
+  // Match levels: equal overall loudness, i.e. the same average power from 80 Hz to 5 kHz as the full humbucker at mid height.
+  // Matching at one frequency would let a notch or a peak there skew the whole setting.
+  var BAND = FREQS.filter(function (f) { return f >= 80 && f <= 5000; });
+  function matchGain(cfg) {
+    var pk = cfg.pk, g = cfg.g, h = HEIGHT[cfg.h], pOn = 0, pRef = 0;
+    BAND.forEach(function (f) {
+      var a = mag(vout(f, pk, g, cfg.method, cfg.R, cfg.Cv, h * pk.n1, h * pk.n2)), b = mag(vout(f, pk, g, "off", 0, 0, pk.n1, pk.n2));
+      pOn += a * a; pRef += b * b;
+    });
+    return Math.sqrt(pRef / pOn);
+  }
+  var PEAK_MIN = 0.5;   // dB: smaller bumps are not reported as peaks (same threshold as the main simulator)
+  function findPeaks(c) {
+    var out = [], n = c.length;
+    for (var i = 1; i < n - 1; i++) {
+      if (FREQS[i] < 200 || !(c[i] > c[i - 1] && c[i] >= c[i + 1])) continue;
+      var lMin = c[i], j = i - 1; while (j >= 0 && c[j] <= c[i]) { lMin = Math.min(lMin, c[j]); j--; }
+      var rMin = c[i], k = i + 1; while (k < n && c[k] <= c[i]) { rMin = Math.min(rMin, c[k]); k++; }
+      var prom = c[i] - Math.max(j < 0 ? -Infinity : lMin, k >= n ? -Infinity : rMin);
+      if (!isFinite(prom)) prom = c[i] - Math.max(lMin, rMin);
+      if (prom >= PEAK_MIN) out.push({ i: i, prom: prom });
+    }
+    return out;   // low to high frequency
+  }
+  // Hum as heard: every harmonic of the hum (60, 120, 180 Hz...), each passed or cancelled as the circuit predicts,
+  // weighted by the ear's sensitivity (standard A-weighting). Compared with a hard split, so 0 dB = one coil alone.
+  function aWeight(f) { var f2 = f * f; return (12194 * 12194 * f2 * f2) / ((f2 + 20.6 * 20.6) * Math.sqrt((f2 + 107.7 * 107.7) * (f2 + 737.9 * 737.9)) * (f2 + 12194 * 12194)); }
+  function heardHum(cfg, method) {
+    var pk = cfg.pk, sum = 0;
+    for (var k = 1; k <= 40; k++) {
+      var a = HUM_AMP[k] * mag(vout(60 * k, pk, cfg.g, method, cfg.R, cfg.Cv, pk.n1, -HUM_BAL * pk.n2)) * aWeight(60 * k);
+      sum += a * a;
+    }
+    return Math.sqrt(sum);
+  }
+  function analyze(cfg) {
+    var pk = cfg.pk, g = cfg.g, hgt = HEIGHT[cfg.h];
+    var sig = function (f, m, h) { return mag(vout(f, pk, g, m, cfg.R, cfg.Cv, h * pk.n1, h * pk.n2)); };
+    var hum = function (m) { return mag(vout(60, pk, g, m, cfg.R, cfg.Cv, pk.n1, -HUM_BAL * pk.n2)); };
+    var ref = sig(100, "off", 1);
+    var curve = FREQS.map(function (f) { return 20 * Math.log10(sig(f, cfg.method, hgt) / ref); });
+    var out1k = 20 * Math.log10(sig(1000, cfg.method, hgt) / ref);
+    // Resonant peaks: true local maxima above 200 Hz, ranked by prominence (how far each rises above the
+    // lower of the deepest dips separating it from higher ground on either side). A bump counts at 1 dB or more,
+    // so a peak sitting below the low-frequency level (as on many partial splits) is still found.
+    var peaks = findPeaks(curve);
+    // The resonant peak is the highest-frequency one (the pickup and cable resonance every setting has);
+    // a second, lower one (such as a cap split's low-mid resonance) is shown as "also", the most prominent if there are several.
+    var main = peaks.length ? peaks[peaks.length - 1] : null, rest = peaks.slice(0, -1).sort(function (a, b) { return b.prom - a.prom; });
+    var pkI = main ? main.i : -1, pkV = main ? curve[pkI] : 0, isPeak = !!main;
+    var pk2 = rest.length && rest[0].prom >= 2 ? FREQS[rest[0].i] : null;   // a second peak is mentioned only if it is clearly there
+    var hNow = hum(cfg.method), hSingle = hum("short");
+    var heardDb = 20 * Math.log10(heardHum(cfg, cfg.method) / heardHum(cfg, "short"));   // all harmonics, weighted as the ear hears them
+    var humDb = 20 * Math.log10(hNow / hSingle);
+    var snrNow = 20 * Math.log10(sig(1000, cfg.method, hgt) / hNow);
+    var snrRef = 20 * Math.log10(sig(1000, "off", 1) / hum("off"));
+    // Hum drawn on the signal's scale, as if the hum field were as strong as the string (mid height): a single coil's hum sits on its signal curve
+    var humAt = function (f) { return mag(vout(f, pk, g, cfg.method, cfg.R, cfg.Cv, pk.n1, -HUM_BAL * pk.n2)) / ref; };
+    var humCurve = FREQS.map(function (f) { return 20 * Math.log10(humAt(f)); });
+    var hum60 = 20 * Math.log10(humAt(60)), sig60 = 20 * Math.log10(sig(60, cfg.method, hgt) / ref);
+    return { matchDb: 20 * Math.log10(matchGain(cfg)), curve: curve, out1k: out1k, peakF: isPeak ? FREQS[pkI] : null, peakDb: isPeak ? pkV - out1k : null, peakProm: isPeak ? main.prom : null, peak2F: pk2, humDb: humDb, heardDb: heardDb, snr: snrNow - snrRef, hum60: hum60, sig60: sig60, humCurve: humCurve };
+  }
+  window.__coilModel = { findPeaks: findPeaks, vout: vout, analyze: analyze, pickup: pickup, PRESETS: PRESETS, st: st, FREQS: FREQS, HEIGHT: HEIGHT };
+
+  // ---- formatting ----
+  function fR(r) { return r >= 1000 ? (r / 1000).toString().replace(/\.0$/, "") + "k" : r + " Ω"; }
+  function fC(c) { return c >= 1e-6 ? (c * 1e6) + " µF" : (c >= 1e-9 ? +(c * 1e9).toFixed(1) + " nF" : (c * 1e12) + " pF"); }
+  function fdB(v) { return (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + " dB"; }
+  function fHz(f) { return f >= 1000 ? (f / 1000).toFixed(f >= 10000 ? 0 : 1) + " kHz" : Math.round(f) + " Hz"; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var el = { rA: $("rA"), rB: $("rB"), lT: $("lT"), rSl: $("rSl"), cSl: $("cSl") };
+  el.rSl.max = RES.length - 1; el.cSl.max = CAPS.length - 1;
+  $("qR").max = RES.length - 1; $("qC").max = CAPS.length - 1;
+
+  var TEXT = {
+    off: ["Full humbucker", "Both coils in series. The most output, the thickest mids and the lowest resonant peak, with the hum cancelled. This is the reference every other setting is compared to."],
+    short: ["Hard short to ground", "One coil is shorted out, so you hear a true single coil: less output, a higher and brighter resonant peak, and the full single-coil hum. The shorted coil still sits next to the one that is on, so it shifts the sound slightly compared with a real single coil."],
+    r: ["Resistor to ground (partial split)", "The resistor only partly shorts the second coil, so some of it still contributes. Low values sound close to a hard short; high values sound close to the humbucker. You keep some output and some hum cancelling, and the jump in volume when you pull the knob is smaller. Common values run from about 1k to 4.7k."],
+    c: ["Capacitor to ground", "The cap acts as an open circuit at low frequencies and a short at high frequencies. At 60 Hz both coils still work, so the hum stays cancelled and the lows stay full; the top end opens up like a single coil. A smaller cap starts the split at a higher frequency. Buzz harmonics above the split point are not cancelled. Watch for a bump in the curve: the cap and the switched-off coil form their own resonance, which the model shows clearly. A real pickup's losses should soften it, and the breadboard will tell us how much."],
+    rc: ["Resistor and capacitor in series", "The cap keeps the hum cancelling at 60 Hz, and the resistor limits how far the split goes at high frequencies. The result is a gentle, frequency-dependent partial split: a little more sparkle and clarity without losing the humbucker's body or its hum rejection."],
+    rpc: ["Resistor in parallel with a capacitor", "The resistor gives a partial split at every frequency, including 60 Hz, and the cap makes the split complete at high frequencies. The lows sound like a partial split, the highs like a full single coil."]
+  };
+
+  function cfgNow() {
+    var d = PRESETS[st.preset];
+    var p = { rA: +el.rA.value || d.rA, rB: +el.rB.value || d.rB, L: +el.lT.value || d.L };
+    // Volume and tone on 10: the volume pot shunts the output, the tone pot sits in series with the tone cap
+    var g = { pot: (+$("pot").value) * 1e3, tcap: (+$("tcap").value) * 1e-6, cable: Math.max(0, +$("cable").value || 0) * st.cablePf * 1e-12, shield: SHIELD[st.shield], shieldKey: st.shield };
+    return { pk: pickup(p), g: g, method: st.method, h: st.h, R: RES[st.rIdx], Cv: CAPS[st.cIdx] };
+  }
+  function label() {
+    var kept = st.keep === "A" ? NAME_A : NAME_B;
+    // The type of split first, its value in brackets: "Series R + C (2.2k + 22 nF)"
+    var m = st.method, s = { off: "Humbucker", short: "Hard short", r: "Resistor (" + fR(RES[st.rIdx]) + ")", c: "Capacitor (" + fC(CAPS[st.cIdx]) + ")", rc: "Series R + C (" + fR(RES[st.rIdx]) + " + " + fC(CAPS[st.cIdx]) + ")", rpc: "Parallel R ∥ C (" + fR(RES[st.rIdx]) + " ∥ " + fC(CAPS[st.cIdx]) + ")" }[m];
+    var tail = m === "off" ? "" : ", " + kept + " on";
+    var type = { paf: "Vintage", med: "Medium", hot: "High output", hyb: "Hybrid", custom: "My pickup" }[st.preset];
+    return type + ": " + s + tail + (st.h !== "mid" ? ", " + st.h + " height" : "") + (st.shield !== "foil" ? ", " + SHIELD_NAME[st.shield] : "") + (st.cablePf !== 30 ? ", " + CABLE_NAME[st.cablePf] : "");
+  }
+
+  function syncUI() {
+    var pr = PRESETS[st.preset];
+    $("rAlbl").textContent = NAME_A + " (kΩ)"; $("rBlbl").textContent = NAME_B + " (kΩ)";
+    $("keepA").textContent = NAME_A; $("keepB").textContent = NAME_B;
+    $("estNote").textContent = pr.est;
+    [].forEach.call(document.querySelectorAll("#method button"), function (b) { b.setAttribute("aria-pressed", b.dataset.m === st.method); });
+    [].forEach.call(document.querySelectorAll("#keep button"), function (b) { b.setAttribute("aria-pressed", b.dataset.k === st.keep); });
+    [].forEach.call(document.querySelectorAll("#height button"), function (b) { b.setAttribute("aria-pressed", b.dataset.h === st.h); });
+    [].forEach.call(document.querySelectorAll("#shieldSw button"), function (b) { b.setAttribute("aria-pressed", b.dataset.v === st.shield); });
+    [].forEach.call(document.querySelectorAll("#cableSw button"), function (b) { b.setAttribute("aria-pressed", +b.dataset.pf === st.cablePf); });
+    var ft = Math.max(0, +$("cable").value || 0); $("cableVal").textContent = ft + " ft · " + Math.round(ft * st.cablePf) + " pF";
+    var typeName = { paf: "Vintage", med: "Medium output", hot: "High output", hyb: "Hybrid", custom: "My pickup" }[st.preset];
+    $("sumPickup").textContent = typeName + ", " + (+el.rA.value) + "k + " + (+el.rB.value) + "k, " + (+el.lT.value) + " H";
+    $("sumGuitar").textContent = ($("pot").value === "1000" ? "1M" : $("pot").value + "k") + " pots, " + $("tcap").selectedOptions[0].text + ", " + ($("cable").value || 0) + " ft " + (st.cablePf === 30 ? "cable" : CABLE_NAME[st.cablePf]) + ", " + SHIELD_NAME[st.shield];
+    $("keepBox").classList.toggle("hidden", st.method === "off");
+    $("rBox").classList.toggle("hidden", ["r", "rc", "rpc"].indexOf(st.method) < 0);
+    $("cBox").classList.toggle("hidden", ["c", "rc", "rpc"].indexOf(st.method) < 0);
+    el.rSl.value = st.rIdx; el.cSl.value = st.cIdx;
+    $("rVal").textContent = fR(RES[st.rIdx]); $("cVal").textContent = fC(CAPS[st.cIdx]);
+    // Quick controls follow the same setting
+    $("qMethod").value = st.method; $("qR").value = st.rIdx; $("qC").value = st.cIdx;
+    $("qRVal").textContent = fR(RES[st.rIdx]); $("qCVal").textContent = fC(CAPS[st.cIdx]);
+    $("qRBox").classList.toggle("hidden", ["r", "rc", "rpc"].indexOf(st.method) < 0);
+    $("qCBox").classList.toggle("hidden", ["c", "rc", "rpc"].indexOf(st.method) < 0);
+    $("mTitle").textContent = TEXT[st.method][0];
+    $("mText").innerHTML = "<p style='max-width:65ch;margin:4px 0 0'>" + TEXT[st.method][1] + "</p>";
+  }
+
+  var last = null;
+  function update() {
+    syncUI();
+    var cfg = cfgNow();
+    var a = analyze(cfg);
+    var refOff = analyze(Object.assign({}, cfg, { method: "off", h: "mid" }));
+    var refShort = analyze(Object.assign({}, cfg, { method: "short", h: "mid" }));
+    last = { a: a, label: label() };
+    // A change to the controls only moves the live curve, so it selects Live again
+    if (st.method !== prevMethod) { st.pulled = st.method !== "off"; prevMethod = st.method; }
+    var sig = JSON.stringify(cfg);
+    if (st.listen && prevSig !== null && sig !== prevSig) st.listen = null;
+    prevSig = sig;
+    followRef(cfg);
+    // Phones and upright iPads have no live curve: with Setup closed, a saved row is always the one selected
+    if (noLive() && !setupOpen() && !st.listen && st.pins.length) st.listen = st.pins[st.pins.length - 1];
+    fillTiles(st.listen ? st.listen.a : a);
+    $("tilesNote").hidden = !st.listen;
+    if (st.listen) { var allL = st.pins.map(function (p) { return p.label; }).concat([last.label]); $("tilesNote").textContent = "Showing: " + shortLabel(st.listen.label, allL) + (noLive() ? "." : ". Tap Preview to see Setup" + Q + "s current setting."); }
+    if (st.shield === "none") $("shieldCost").textContent = "No added capacitance. Blocks no room buzz.";
+    else {
+      var gNo = Object.assign({}, cfg.g, { shield: 0 }), h = HEIGHT[cfg.h];
+      var at = function (gg) { return mag(vout(5000, cfg.pk, gg, cfg.method, cfg.R, cfg.Cv, h * cfg.pk.n1, h * cfg.pk.n2)); };
+      $("shieldCost").textContent = "Adds about " + Math.round(SHIELD[st.shield] * 1e12) + " pF (estimate). Tone cost: " + fdB(20 * Math.log10(at(cfg.g) / at(gNo))) + " at 5 kHz.";
+    }
+    $("matchNote").hidden = !st.match;
+    draw(a, refOff, refShort);
+    if (st.pins.length) renderLedger();
+    drawSwitch();
+    if (typeof audio !== "undefined" && !st.listen) audio.refresh();
+  }
+  var prevSig = null, prevMethod = null, Q = "'";
+  // Layout helpers (the media queries are set up further down)
+  function noLive() { return !!(typeof phoneMQ !== "undefined" && phoneMQ && phoneMQ.matches); }
+  function setupOpen() { var f = document.getElementById("setupFold"); return !!(f && f.open); }
+  function snapNow() { return { preset: st.preset, method: st.method, keep: st.keep, h: st.h, shield: st.shield, cablePf: st.cablePf, rIdx: st.rIdx, cIdx: st.cIdx }; }
+  // The starting Humbucker row: it follows Setup (pickup, height, guitar) until the first split is added, then stays put like any saved curve
+  function followRef(cfg) {
+    st.pins.forEach(function (p) {
+      if (!p.auto) return;
+      p.snap = Object.assign(snapNow(), { method: "off" }); p.cfg = Object.assign({}, cfg, { method: "off" });
+      p.a = analyze(p.cfg); p.label = relabel(p);
+    });
+  }
+  function addRef() {
+    st.pins.push({ auto: true, color: "--c1", snap: {}, cfg: {}, a: null, label: "" });
+    followRef(cfgNow());
+  }
+  // The tiles show the selected curve: Live, or a saved one
+  function fillTiles(a) {
+    $("tOut").textContent = fdB(a.out1k);
+    $("tPk").textContent = a.peakF ? fHz(a.peakF) : "none";
+    $("tPkN").textContent = a.peakF ? fdB(a.peakDb) + " vs. 1 kHz level" + (a.peak2F ? " · also " + fHz(a.peak2F) : "") : "curve rolls off smoothly";
+    var hc = humClass(a.heardDb);
+    $("tHum").innerHTML = fdB(a.heardDb) + " <span class='pill " + hc + "'>" + { good: "quiet", ok: "some hum", bad: "hum" }[hc] + "</span>";
+    $("tHumN").textContent = "as heard · at 60 Hz " + fdB(a.humDb);
+    $("tSnr").textContent = fdB(a.snr);
+  }
+
+  // Hum verdict vs. one coil alone: green below -15 dB, yellow -6 to -15 dB, red above -6 dB
+  function humClass(db) { return db <= -15 ? "good" : (db <= -6 ? "ok" : "bad"); }
+  st.humCurve = false;
+  // ---- graph ----
+  var cv = $("g"), ctx = cv.getContext("2d");
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  var sliderHeld = false, scale = { top: null, bot: null };
+  document.addEventListener("input", function (e) { if (e.target && e.target.type === "range") sliderHeld = true; }, true);
+  document.addEventListener("change", function (e) { if (e.target && e.target.type === "range") { sliderHeld = false; update(); } }, true);
+  function draw(a, rOff, rShort) {
+    var dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var padL = 44, padR = 10, padT = 10, padB = 26, x0 = padL, x1 = W - padR, y0 = padT, y1 = H - padB;
+    // With Match levels on, every curve is shifted by the same gain the sound gets, so the picture matches what you hear
+    var sh = function (c, an) { if (!st.match) return c; var d = an.matchDb; return c.map(function (v) { return v + d; }); };
+    var aC = sh(a.curve, a), offC = sh(rOff.curve, rOff), shC = sh(rShort.curve, rShort), humC = sh(a.humCurve, a);
+    var md = st.match ? a.matchDb : 0, hum60 = a.hum60 + md, sig60 = a.sig60 + md;
+    // A selected saved curve: the live curve steps aside, the others dim, and the hum dot is the selected one's
+    var S = st.listen, dimA = S ? 0.28 : 1;
+    if (S) { var smd = st.match ? S.a.matchDb : 0; hum60 = S.a.hum60 + smd; sig60 = S.a.sig60 + smd; }
+    var all = (S ? [] : aC).concat(offC, shC, [hum60]);
+    if (st.humCurve && !S) all = all.concat(humC);
+    st.pins.forEach(function (p) { all = all.concat(sh(p.a.curve, p.a)); });
+    var hiV = Math.max.apply(null, all), loV = Math.min.apply(null, all);
+    var top = Math.ceil(hiV / 6) * 6 + 0, bot = Math.max(-48, Math.floor(loV / 6) * 6);
+    if (top - bot < 24) bot = top - 24;
+    if (czOpen) { bot = -60; top = Math.max(12, top); }   // expanded view: a fixed scale, so curves never jump while you compare
+    // While a slider is dragged the scale holds still (same as the tone simulator); it refits when the slider is let go
+    if (sliderHeld && scale.top != null) {
+      if (hiV <= scale.top && loV >= scale.bot - 0.5) { top = scale.top; bot = scale.bot; }
+      else { top = Math.max(scale.top, top); bot = Math.min(scale.bot, bot); }
+    }
+    scale.top = top; scale.bot = bot;
+    var X = function (f) { return x0 + (x1 - x0) * Math.log(f / 20) / Math.log(1000); };
+    var Y = function (d) { return y0 + (y1 - y0) * (top - d) / (top - bot); };
+    ctx.font = "12px " + css("--body"); ctx.fillStyle = css("--ink2"); ctx.strokeStyle = css("--grid"); ctx.lineWidth = 1;
+    [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000].forEach(function (f) {
+      var x = X(f); ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke();
+      ctx.textAlign = f === 20 ? "left" : (f === 20000 ? "right" : "center"); ctx.fillText(f >= 1000 ? f / 1000 + "k" : f, x, H - 8);
+    });
+    ctx.textAlign = "right";
+    var gstep = (y1 - y0) / ((top - bot) / 6) < 18 ? 12 : 6;   // a short graph (pinned on a phone) labels every 12 dB
+    for (var d = bot; d <= top; d += gstep) { var y = Y(d); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.fillText(d + " dB", x0 - 5, y + 4); }
+    // 60 Hz marker
+    ctx.save(); ctx.strokeStyle = css("--warn"); ctx.setLineDash([2, 3]); var hx = X(60);
+    ctx.beginPath(); ctx.moveTo(hx, y0); ctx.lineTo(hx, y1); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = css("--warn"); ctx.textAlign = "left"; ctx.fillText("60 Hz hum", hx + 4, y0 + 12);
+    function line(c, color, w, dash, alpha) {
+      ctx.save(); ctx.globalAlpha = alpha == null ? 1 : alpha; ctx.strokeStyle = color; ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath();
+      c.forEach(function (v, i) { var x = X(FREQS[i]), y = Y(Math.max(bot, v)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      ctx.stroke(); ctx.restore();
+    }
+    var hbRow = st.pins.some(function (p) { return p.snap.method === "off"; });   // a Humbucker row replaces the dashed reference
+    if (!hbRow) line(offC, css("--ink3"), 1.5, [7, 4], dimA);
+    line(shC, css("--ink3"), 1.5, [1.5, 3], dimA);
+    st.pins.forEach(function (p) { if (p !== S) line(sh(p.a.curve, p.a), css(p.color), 2.5, pinDash(p), dimA); });
+    if (S) line(sh(S.a.curve, S.a), css(S.color), 3.5, pinDash(S));
+    var dotHeard = S ? S.a.heardDb : a.heardDb;
+    var hcol = css("--" + humClass(dotHeard));
+    if (st.humCurve && !S) line(humC, hcol, 1.5, [2, 3]);
+    if (!S) line(aC, css("--accent"), 3);
+    // 60 Hz hum dot: the gap down from the signal curve is the hum rejection
+    {
+    var dx = X(60), ds = Y(Math.max(bot, sig60)), dy = Y(Math.max(bot, hum60));
+    ctx.save(); ctx.strokeStyle = hcol; ctx.lineWidth = 1.5; ctx.setLineDash([]);
+    if (dy - ds > 8) { ctx.beginPath(); ctx.moveTo(dx, ds + 4); ctx.lineTo(dx, dy - 7); ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(dx, dy, 6, 0, 2 * Math.PI); ctx.fillStyle = hcol; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = css("--page"); ctx.stroke(); ctx.restore();
+    ctx.fillStyle = hcol; ctx.textAlign = "left"; ctx.font = "600 12px " + css("--body");
+    var ly = dy - ds < 14 ? dy - 12 : Math.min(y1 - 4, dy + 4);   // lift the label off the curve when the dot sits on it
+    if (ly < y0 + 28) ly = Math.min(y1 - 4, dy + 18);   // ...but not into the "60 Hz hum" label at the top
+    ctx.fillText("hum as heard " + fdB(dotHeard), dx + 10, ly);
+    }
+    var lg = (S ? "" : "<span style='--sw:" + css("--accent") + "'>" + (st.pins.length ? "Preview" : "Current") + "</span>") + "<span class='pt' style='--sw:" + hcol + "'>60 Hz hum</span>" + (st.humCurve && !S ? "<span class='dot' style='--sw:" + hcol + "'>Hum curve</span>" : "") + (hbRow ? "" : "<span class='dash' style='--sw:" + css("--ink3") + "'>Humbucker</span>") + "<span class='dot style='--sw:" + css("--ink3") + "'>Hard split</span>";
+    var allL = st.pins.map(function (p) { return p.label; }).concat([last ? last.label : ""]);
+    st.pins.forEach(function (p) { lg += "<span class='pin'>" + pinSwatch(p) + shortLabel(p.label, allL) + "</span>"; });
+    $("legend").innerHTML = lg;
+    // Directions on the graph until a split has been added
+    var hasSplit = st.pins.some(function (p) { return p.snap.method !== "off"; });
+    $("gHint").hidden = hasSplit; $("gHintTail").hidden = !hbRow;
+  }
+
+  // ---- comparison ledger ----
+  // Phones: once something is saved, the comparison table moves into the pinned block under the graph
+  var phoneMQ = window.matchMedia ? window.matchMedia("(max-width: 919px) and (min-height: 560px)") : null;   // pinned layout: phones and upright tablets
+  var ledgerEl = null, ledgerHome = null;
+  function placeLedger() {
+    if (typeof czOpen !== "undefined" && czOpen) return;
+    if (!ledgerEl) { ledgerEl = document.querySelector(".o-ledger"); ledgerHome = document.createComment("ledger"); ledgerEl.parentNode.insertBefore(ledgerHome, ledgerEl); }
+    var pinTop = document.getElementById("pinTop");
+    if (phoneMQ && phoneMQ.matches && st.pins.length) { if (ledgerEl.parentNode !== pinTop) pinTop.appendChild(ledgerEl); }
+    else if (ledgerEl.parentNode !== ledgerHome.parentNode) ledgerHome.parentNode.insertBefore(ledgerEl, ledgerHome.nextSibling);
+  }
+  if (phoneMQ) { var onMQ = function () { placeLedger(); }; if (phoneMQ.addEventListener) phoneMQ.addEventListener("change", onMQ); else if (phoneMQ.addListener) phoneMQ.addListener(onMQ); }
+  var PIN_COLORS = ["--c1", "--c2", "--c3", "--c4"];
+  // Each pin slot also has its own dash pattern (same as the main simulator), so overlapping curves stay readable.
+  var PIN_DASH = [[9, 4], [3, 3], [10, 3, 2, 3], [5, 2, 1.5, 2]];
+  function pinDash(p) { return PIN_DASH[PIN_COLORS.indexOf(p.color)]; }
+  function pinSwatch(p) { return "<svg class='sw' width='22' height='6' aria-hidden='true'><line x1='0' y1='3' x2='22' y2='3' stroke-width='2.5' stroke-dasharray='" + pinDash(p).join(" ") + "' stroke='" + css(p.color) + "'/></svg>"; }
+  // Short names for the legend and the pinned table: only the parts that differ between the saved settings and the live one
+  function labelParts(l) { var i = l.indexOf(": "); return [l.slice(0, i)].concat(l.slice(i + 2).split(", ")); }
+  // Short names name the type of split ("Series R + C"); the value is added only when two curves share a type
+  function splitKind(part) { var k = part.indexOf(" ("); return k < 0 ? part : part.slice(0, k); }
+  function shortLabel(l, all) {
+    var parts = labelParts(l);
+    // "Screw coil on" only matters when two splits keep different coils; a humbucker keeps both, so it doesn't count
+    var coilPart = function (pt) { return pt.slice(-8) === " coil on"; };
+    var keep = parts.filter(function (pt) { return all.some(function (o) { var op = labelParts(o); return op.indexOf(pt) < 0 && !(coilPart(pt) && op[1] === "Humbucker"); }); });
+    if (keep.indexOf(parts[1]) < 0) keep.unshift(parts[1]);   // always lead with the type of split
+    return keep.map(function (pt) {
+      if (pt !== parts[1]) return pt;
+      var kind = splitKind(pt);
+      var shared = all.some(function (o) { var op = labelParts(o)[1]; return o !== l && op !== pt && splitKind(op) === kind; });
+      return shared ? pt : kind;
+    }).join(", ");
+  }
+  function renderLedger() {
+    var tb = document.querySelector("#ledger tbody");
+    tb.innerHTML = "";
+    document.body.classList.toggle("comparing", st.pins.length > 0);
+    document.querySelector(".o-ledger").hidden = !st.pins.length;
+    $("clear").hidden = !st.pins.some(function (p) { return !p.auto; });   // nothing to clear while only the starting Humbucker row is there
+    document.body.classList.toggle("no-live", noLive());
+    placeLedger();
+    var allL = st.pins.map(function (p) { return p.label; }).concat([last ? last.label : ""]);
+    if (st.pins.length && last) {
+      var la = last.a, lr = document.createElement("tr"); lr.className = "live"; lr.dataset.sel = "live";
+      lr.innerHTML = "<td class='what'><svg class='sw' width='22' height='6' aria-hidden='true'><line x1='0' y1='3' x2='22' y2='3' stroke-width='3' stroke='" + css("--accent") + "'/></svg><span class='lab-full'>Preview (Setup now, not saved)</span><span class='lab-short'>Preview</span></td><td>" + fdB(la.out1k) + "</td><td>" + (la.peakF ? fHz(la.peakF) : "none") + "</td><td>" + fdB(la.heardDb) + "</td><td class='c60'>" + fdB(la.humDb) + "</td><td>" + fdB(la.snr) + "</td><td></td>";
+      tb.appendChild(lr);
+    }
+    st.pins.forEach(function (p, i) {
+      var tr = document.createElement("tr");
+      tr.dataset.p = i; tr.dataset.sel = i;
+      tr.innerHTML = "<td class='what'>" + pinSwatch(p) + "<span class='lab-full'>" + p.label + "</span><span class='lab-short'>" + shortLabel(p.label, allL) + "</span></td><td>" + fdB(p.a.out1k) + "</td><td>" + (p.a.peakF ? fHz(p.a.peakF) : "none") + "</td><td>" + fdB(p.a.heardDb) + "</td><td class='c60'>" + fdB(p.a.humDb) + "</td><td>" + fdB(p.a.snr) + "</td><td><button class='x' type='button' aria-label='Remove " + p.label + "' data-i='" + i + "'>×</button></td>";
+      tb.appendChild(tr);
+    });
+    if (typeof audio !== "undefined") syncListen();
+    $("pin").disabled = st.pins.length >= 4;
+    $("setupAdd").disabled = st.pins.length >= 4;
+    // "Added: ..." stays until you change something; then the note goes back to the directions
+    var stillAdded = justAdded && st.pins.indexOf(justAdded) >= 0 && last && last.label === justAdded.label;
+    if (stillAdded) $("setupAddNote").textContent = "Added: " + shortLabel(justAdded.label, st.pins.map(function (p) { return p.label; })) + " (" + st.pins.length + " of 4)." + (st.pins.length < 4 ? " Change something and add again." : "");
+    else $("setupAddNote").textContent = st.pins.length >= 4 ? "Four on the graph. Remove one to add another." : "Pick a split, add it, change something, add again. " + st.pins.length + " of 4 on the graph.";
+    $("pinHint").textContent = st.pins.length >= 4 ? "Four on the graph. Remove one to add another." : "Tap a row to see its numbers up top and hear it.";
+  }
+  var justAdded = null;   // the curve just added, for the note under Setup's Add button
+  $("pin").addEventListener("click", function () {
+    if (st.pins.length >= 4 || !last) return;
+    st.pins.forEach(function (p) { p.auto = false; });   // the starting Humbucker row stops following Setup once you compare
+    var used = st.pins.map(function (p) { return p.color; });
+    var color = PIN_COLORS.filter(function (c) { return used.indexOf(c) < 0; })[0];
+    var np = { a: last.a, label: last.label, color: color, cfg: cfgNow(), snap: snapNow() };
+    st.pins.push(np);
+    st.listen = null;
+    justAdded = np;   // say what went in, since on a phone the graph is hidden while Setup is open
+    renderLedger(); update(); syncListen();
+  });
+  // Clear starts over: back to the Humbucker row on its own
+  $("clear").addEventListener("click", function () { st.pins = []; st.listen = null; addRef(); renderLedger(); update(); syncListen(); });
+  document.querySelector("#ledger tbody").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-i]");
+    if (b) {
+      if (st.listen === st.pins[+b.dataset.i]) st.listen = null;
+      st.pins.splice(+b.dataset.i, 1); renderLedger(); update(); syncListen(); return;
+    }
+    // Tap a row to select it: the tiles show it, the other curves dim, and Play plays it
+    var r = e.target.closest("tr[data-sel]"); if (!r) return;
+    st.listen = r.dataset.sel === "live" ? null : st.pins[+r.dataset.sel];
+    update(); if (audio.isPlaying()) audio.refresh(); syncListen(); syncEdit();
+  });
+
+
+  // ---- push-pull switch drawings ----
+  var NS = "http://www.w3.org/2000/svg";
+  function mk(svg, tag, attrs, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    svg.appendChild(e); return e;
+  }
+  function gnd(svg, x, y, cls) {
+    mk(svg, "path", { d: "M" + x + " " + y + "v6 M" + (x - 10) + " " + (y + 6) + "h20 M" + (x - 6) + " " + (y + 10) + "h12 M" + (x - 2) + " " + (y + 14) + "h4", "class": "w " + (cls || "") });
+  }
+  // the split part drawn vertically from (x,y1) to (x,y2)
+  function partPath(m, x, y1, y2) {
+    var mid = (y1 + y2) / 2, d = "";
+    var zig = function (a) { var p = "M" + x + " " + a + "v6"; for (var i = 0; i < 6; i++) p += "l" + (i % 2 ? -8 : 8) + " 4"; return p + "l0 0 v6"; };
+    var cap = function (a) { return "M" + x + " " + a + "v8 M" + (x - 10) + " " + (a + 8) + "h20 M" + (x - 10) + " " + (a + 14) + "h20 M" + x + " " + (a + 14) + "v8"; };
+    if (m === "short") return "M" + x + " " + y1 + "V" + y2;
+    if (m === "r") return "M" + x + " " + y1 + "V" + (mid - 18) + zig(mid - 18).slice(("M" + x + " " + (mid - 18)).length) + "V" + y2;
+    if (m === "c") return "M" + x + " " + y1 + "V" + (mid - 11) + " " + cap(mid - 11) + " M" + x + " " + (mid + 11) + "V" + y2;
+    if (m === "rc") return "M" + x + " " + y1 + "V" + (mid - 30) + zig(mid - 30).slice(("M" + x + " " + (mid - 30)).length) + " " + cap(mid + 2) + " M" + x + " " + (mid + 24) + "V" + y2;
+    if (m === "rpc") { var a = mid - 18;
+      return "M" + x + " " + y1 + "V" + (a - 6) + " M" + (x - 16) + " " + (a - 6) + "h32 M" + (x - 16) + " " + (a - 6) + "v6" + zig(a).slice(("M" + x + " " + a).length) + "V" + (a + 42) + " M" + (x + 16) + " " + (a - 6) + "V" + (mid - 4) + " M" + (x + 6) + " " + (mid - 4) + "h20 M" + (x + 6) + " " + (mid + 2) + "h20 M" + (x + 16) + " " + (mid + 2) + "V" + (a + 42) + " M" + (x - 16) + " " + (a + 42) + "h32 M" + x + " " + (a + 42) + "V" + y2; }
+    return "M" + x + " " + y1 + "V" + y2;
+  }
+  function partShort(m) {
+    var r = fR(RES[st.rIdx]), c = fC(CAPS[st.cIdx]);
+    return { short: "plain jumper", r: r, c: c, rc: r + " + " + c + " (series)", rpc: r + " ∥ " + c + " (parallel)" }[m];
+  }
+  function partName(m) {
+    return { short: "a plain wire (hard short)", r: "a " + fR(RES[st.rIdx]) + " resistor", c: "a " + fC(CAPS[st.cIdx]) + " cap", rc: "a " + fR(RES[st.rIdx]) + " resistor and " + fC(CAPS[st.cIdx]) + " cap in series", rpc: "a " + fR(RES[st.rIdx]) + " resistor with a " + fC(CAPS[st.cIdx]) + " cap across it" }[m];
+  }
+  function coilPath(x, yTop, yBot) {
+    var n = 5, h = (yBot - yTop - 16) / n, d = "M" + x + " " + yTop + "v8";
+    for (var i = 0; i < n; i++) d += "a" + (h / 2) + " " + (h / 2) + " 0 0 1 0 " + h;
+    return d + "v8";
+  }
+
+  st.pulled = true; st.wires = "fn";
+  var WIRES = {
+    sd: { hot: "black", link: "red + white", gnd: "green + bare" },
+    dm: { hot: "red", link: "black + white", gnd: "green + bare" },
+    bk: { hot: "red", link: "white + green", gnd: "black + bare" }
+  };
+  function wl(kind) {
+    var name = { hot: "hot", link: "series link", gnd: "ground" }[kind];
+    return st.wires === "fn" ? name : name + " (" + WIRES[st.wires][kind] + ")";
+  }
+  // The schematic: humbucker, switch, split part and volume pot. Drawn in the push-pull section (knob position as set
+  // there), in the Wiring section beside the graph.
+  function drawSch(B, up, m, inSetup) {
+    B.innerHTML = "";
+    var X = 120, yHot = 50, yLink = 165, yBot = 285;
+    var c2cls = up ? (m === "short" ? " off" : " part") : " on";
+    mk(B, "path", { d: "M" + X + " " + yHot + "H330V70", "class": "w on" });
+    mk(B, "path", { d: coilPath(X, yHot + 12, yLink), "class": "w on" });
+    mk(B, "path", { d: "M" + X + " " + yHot + "v12", "class": "w on" });
+    mk(B, "path", { d: coilPath(X, yLink, yBot - 12), "class": "w" + (up ? (m === "short" ? " off" : "") : " on") });
+    mk(B, "path", { d: "M" + X + " " + (yBot - 12) + "V" + yBot, "class": "w" + (up ? (m === "short" ? " off" : "") : " on") });
+    gnd(B, X, yBot, up && m === "short" ? "" : "on");
+    mk(B, "circle", { cx: X, cy: yLink, r: 4, "class": "dot on" });
+    mk(B, "text", { x: X - 22, y: (yHot + yLink) / 2, "text-anchor": "end", "class": "t-strong" }, "Coil 1");
+    mk(B, "text", { x: X - 22, y: (yHot + yLink) / 2 + 15, "text-anchor": "end", "class": "t-small" }, "stays on");
+    mk(B, "text", { x: X - 22, y: (yLink + yBot) / 2, "text-anchor": "end", "class": "t-strong" }, "Coil 2");
+    mk(B, "text", { x: X - 22, y: (yLink + yBot) / 2 + 15, "text-anchor": "end", "class": "t-small" }, up ? (m === "short" ? "shorted out" : (m === "r" ? "partly shorted" : (m === "c" ? "shorted at highs" : "partly shorted"))) : "working");
+    mk(B, "text", { x: X + 8, y: yHot - 8, "class": "t-small" }, wl("hot"));
+    mk(B, "text", { x: X + 8, y: yLink - 8, "class": "t-small" }, wl("link"));
+    mk(B, "text", { x: X + 14, y: yBot + 4, "class": "t-small" }, wl("gnd"));
+    // switch: link wires -> C1 (the pivot); pad 1 -> split part -> ground; pad 2 empty
+    var c1 = { x: 200, y: yLink }, p1 = { x: 250, y: yLink + 30 }, p2 = { x: 250, y: yLink - 30 };
+    mk(B, "path", { d: "M" + X + " " + yLink + "H" + c1.x, "class": "w" + (up ? " on" : "") });
+    mk(B, "circle", { cx: p1.x, cy: p1.y, r: 4, "class": "dot" + (up ? " on" : "") });
+    mk(B, "circle", { cx: p2.x, cy: p2.y, r: 4, "class": "dot" });
+    mk(B, "circle", { cx: c1.x, cy: c1.y, r: 4, "class": "dot" + (up ? " on" : "") });
+    var tgt = up ? p1 : p2;
+    mk(B, "path", { d: "M" + c1.x + " " + c1.y + "L" + (tgt.x + 4) + " " + tgt.y, "class": "w" + (up ? " on" : "") });
+    mk(B, "text", { x: p1.x + 10, y: p1.y + 4, "class": "t-strong" }, "1");
+    mk(B, "text", { x: p2.x + 10, y: p2.y + 4, "class": "t-strong" }, "2");
+    mk(B, "text", { x: p2.x + 22, y: p2.y + 4, "class": "t-small" }, "(empty)");
+    mk(B, "text", { x: c1.x, y: c1.y + 20, "text-anchor": "middle", "class": "t-strong" }, "C1");
+    mk(B, "path", { d: partPath(m, p1.x, p1.y, yBot), "class": "w" + (up ? " on" : "") });
+    gnd(B, p1.x, yBot, up ? "on" : "");
+    // volume pot
+    var vx = 330;
+    mk(B, "path", { d: "M" + vx + " 70v10" + "l10 5l-20 10l20 10l-20 10l20 10l-20 10l20 10l-10 5v10", "class": "w on" });
+    mk(B, "path", { d: "M" + vx + " 160V" + yBot, "class": "w" }); gnd(B, vx, yBot);
+    mk(B, "path", { d: "M" + (vx + 40) + " 115H" + (vx + 14) + " M" + (vx + 22) + " 110l-8 5l8 5", "class": "w on" });
+    mk(B, "path", { d: "M" + (vx + 40) + " 115H420", "class": "w on" });
+    mk(B, "text", { x: vx + 18, y: 72, "class": "t-strong" }, "Volume pot");
+    mk(B, "text", { x: 420, y: 106, "text-anchor": "end", "class": "t-small" }, "to jack");
+    mk(B, "text", { x: p1.x - (m === "rpc" ? 24 : 14), y: yBot - 40, "text-anchor": "end", "class": "t-small" }, m === "short" ? "" : partShort(m).replace(/ \((series|parallel)\)$/, ""));
+    mk(B, "text", { x: 20, y: 316, "class": "t-small cap" }, inSetup ? (up ? "Highlighted: the signal path with the split on." : "Highlighted: the signal path as a full humbucker.") : (up ? "Highlighted: where the signal goes with the knob pulled up." : "Highlighted: where the signal goes with the knob pushed down."));
+
+  }
+  function drawSwitch() {
+    var up = st.pulled, m = st.method === "off" ? "short" : st.method;
+    // ---------- Panel A: the pot from the back ----------
+    var A = $("svgPot"); A.innerHTML = "";
+    mk(A, "circle", { cx: 110, cy: 105, r: 70, "class": "body" });
+    mk(A, "text", { x: 110, y: 100, "text-anchor": "middle", "class": "t-strong" }, "Pot");
+    mk(A, "text", { x: 110, y: 117, "text-anchor": "middle", "class": "t-small" }, "back view");
+    var lugX = [70, 110, 150], lugN = ["in", "out", "gnd"];
+    lugX.forEach(function (x, i) { mk(A, "rect", { x: x - 6, y: 180, width: 12, height: 22, rx: 2, "class": "pad on" }); mk(A, "text", { x: x, y: 218, "text-anchor": "middle", "class": "t-small" }, lugN[i]); });
+    mk(A, "path", { d: "M70 180V176", "class": "w on" });
+    mk(A, "text", { x: 70, y: 236, "text-anchor": "middle", "class": "t-small" }, st.wires === "fn" ? "hot" : WIRES[st.wires].hot);
+    mk(A, "text", { x: 110, y: 236, "text-anchor": "middle", "class": "t-small" }, "to jack");
+    mk(A, "path", { d: "M150 202v6h28V268", "class": "w" }); gnd(A, 178, 268);
+    mk(A, "text", { x: 110, y: 254, "text-anchor": "middle", "class": "t-small" }, "Pot lugs: a normal pot");
+    // PCB
+    mk(A, "rect", { x: 280, y: 30, width: 140, height: 230, rx: 6, "class": "pcb" });
+    mk(A, "text", { x: 350, y: 52, "text-anchor": "middle", "class": "t-strong" }, "Switch board");
+    var cols = [{ x: 315, pads: ["1", "C1", "2"], live: true }, { x: 385, pads: ["3", "C2", "4"], live: false }];
+    var ys = [90, 160, 230];
+    cols.forEach(function (c) {
+      var slY = up ? ys[0] - 12 : ys[1] - 12;
+      var sl = mk(A, "rect", { x: c.x - 9, y: ys[0] - 12, width: 18, height: 94, rx: 9, "class": "slider" + (c.live ? "" : " idle") });
+      sl.style.transform = "translateY(" + (slY - (ys[0] - 12)) + "px)";
+      c.pads.forEach(function (p, i) {
+        var on = c.live && ((up && i < 2) || (!up && i > 0));
+        mk(A, "circle", { cx: c.x, cy: ys[i], r: 9, "class": "pad" + (on ? " on" : "") });
+        mk(A, "text", { x: c.x + 15, y: ys[i] + 4, "text-anchor": "start", "class": on ? "t-strong" : "" }, p);
+      });
+    });
+    mk(A, "text", { x: 385, y: 252, "text-anchor": "middle", "class": "t-small" }, "unused");
+    // pole-1 wiring: link wires to C1; pad 1 jumpered to the pot casing (ground) through the split part
+    var onC = up ? " on" : "";
+    mk(A, "path", { d: "M306 160H232V300", "class": "w" + onC });
+    mk(A, "text", { x: 224, y: 300, "text-anchor": "end", "class": "t-small" }, wl("link"));
+    mk(A, "text", { x: 224, y: 313, "text-anchor": "end", "class": "t-small" }, "to C1");
+    mk(A, "path", { d: "M306 90H272", "class": "w" + onC });
+    var gp = mk(A, "g", { transform: "rotate(90 272 90)" });
+    mk(gp, "path", { d: partPath(m, 272, 90, 178), "class": "w" + onC });
+    mk(A, "circle", { cx: 182, cy: 90, r: 4, "class": "dot" + onC });
+    mk(A, "text", { x: 228, y: 56, "text-anchor": "middle", "class": "t-small" }, "pad 1 to casing (ground)");
+    mk(A, "text", { x: 228, y: 132, "text-anchor": "middle", "class": "t-small" }, partShort(m));
+    mk(A, "text", { x: 315, y: 286, "text-anchor": "middle", "class": "t-small" }, up ? "Pulled: C1 ↔ 1" : "Pushed: C1 ↔ 2");
+    mk(A, "text", { x: 385, y: 286, "text-anchor": "middle", "class": "t-small" }, up ? "C2 ↔ 3" : "C2 ↔ 4");
+    mk(A, "text", { x: 220, y: 340, "text-anchor": "middle", "class": "t-small cap" }, st.wires === "fn" ? "The pickup's ground wires go to ground; its hot wire goes to the pot's input lug." : "The " + WIRES[st.wires].gnd + " wires go to ground; " + WIRES[st.wires].hot + " goes to the pot's input lug.");
+
+    drawSch($("svgSch"), up, m, false);
+
+    // status line and controls
+    ["knobTog", "zKnob"].forEach(function (id) { $(id).textContent = up ? "Knob: pulled up ⇅" : "Knob: pushed down ⇅"; $(id).setAttribute("aria-pressed", up); });
+    var msg;
+    if (!up) msg = "Pushed down: C1 connects to pad 2, which goes nowhere. The series link wires on C1 are left floating, so both coils work in series as a normal humbucker.";
+    else if (m === "short") msg = "Pulled up: C1 connects to pad 1, which is jumpered to ground. The series link wires on C1 now go straight to ground, which shorts out coil 2. Only coil 1 is left: a single coil.";
+    else msg = "Pulled up: C1 connects to pad 1, which goes to ground through " + partName(m) + ". Coil 2 is only partly shorted; how much depends on the part, which is exactly what the graph above compares.";
+    $("zStatus").textContent = msg;
+    $("swStatus").textContent = "⤢ Tap the drawing to enlarge it: how it works, how to wire it, and how to check it.";
+    renderZoomInfo(up, m);
+  }
+  // Wire colors: tap a code in the table to show its colors on the drawings; tap it again for labels by job
+  function syncWires() { [].forEach.call(document.querySelectorAll("#wireTable tr[data-w]"), function (tr) { var on = tr.dataset.w === st.wires; tr.classList.toggle("listening", on); tr.setAttribute("aria-pressed", on); }); }
+  $("wireTable").addEventListener("click", function (e) { var tr = e.target.closest("tr[data-w]"); if (!tr) return; st.wires = st.wires === tr.dataset.w ? "fn" : tr.dataset.w; syncWires(); drawSwitch(); });
+  syncWires();
+  $("knobTog").addEventListener("click", function () { st.pulled = !st.pulled; drawSwitch(); });
+  $("zKnob").addEventListener("click", function () { st.pulled = !st.pulled; drawSwitch(); });
+  // ---- sheets: How it works and Reading the board open over the page ----
+  var sheetOpen = null;
+  function openSheet(which) {
+    var node = which === "how" ? $("howContent") : $("boardContent");
+    $("lsTitle").textContent = which === "how" ? "How it works: " + $("mTitle").textContent : "Reading the board";
+    $("lsBody").appendChild(node); sheetOpen = which;
+    $("labSheet").hidden = false; $("sheetBack").hidden = false; document.body.classList.add("no-scroll");
+    $("lsClose").focus();
+  }
+  function closeSheet() {
+    if (!sheetOpen) return;
+    var node = $("lsBody").firstElementChild; if (node) $("sheetHold").appendChild(node);
+    $("labSheet").hidden = true; $("sheetBack").hidden = true; document.body.classList.remove("no-scroll");
+    try { $(sheetOpen === "how" ? "whyBtn" : (zoomed ? "zBoard" : "boardBtn")).focus(); } catch (err) {} sheetOpen = null;
+  }
+  $("whyBtn").addEventListener("click", function () { openSheet("how"); });
+  $("boardBtn").addEventListener("click", function () { openSheet("board"); });
+  $("zBoard").addEventListener("click", function () { openSheet("board"); });
+  $("lsClose").addEventListener("click", closeSheet);
+  $("sheetBack").addEventListener("click", closeSheet);
+  // ---- expanded compare view: tap the graph or the table ----
+  var czOpen = false, gw = $("graphWrap"), gwHome = document.createComment("graph"), ldg = document.querySelector(".o-ledger"), qk = $("quick");
+  gw.parentNode.insertBefore(gwHome, gw);
+  // Editing a saved row in the expanded view: its slider changes that saved curve (and what Play plays)
+  $("eR").max = RES.length - 1; $("eC").max = CAPS.length - 1;
+  function relabel(p) {
+    var keepSt = { preset: st.preset, method: st.method, keep: st.keep, h: st.h, shield: st.shield, cablePf: st.cablePf, rIdx: st.rIdx, cIdx: st.cIdx };
+    Object.assign(st, p.snap); var l = label(); Object.assign(st, keepSt); return l;
+  }
+  function syncEdit() {
+    var p = czOpen && st.listen;
+    $("cz").classList.toggle("editing", !!p); $("czEdit").hidden = !p;
+    var lm = st.method, liveKind = { off: "Humbucker", short: "Hard short", r: "Resistor", c: "Capacitor", rc: "Series R + C", rpc: "Parallel R ∥ C" }[lm];
+    $("czLiveT").innerHTML = "Changing <b>Preview</b>: " + liveKind + ". To change its type, use Setup.";
+    $("czLiveNone").hidden = !(lm === "off" || lm === "short");
+    $("quick").classList.toggle("q-none", lm === "off" || lm === "short");
+    if (!p) return;
+    var m = p.snap.method, hasR = ["r", "rc", "rpc"].indexOf(m) >= 0, hasC = ["c", "rc", "rpc"].indexOf(m) >= 0;
+    var allL = st.pins.map(function (q) { return q.label; }).concat([last ? last.label : ""]);
+    $("czEditT").innerHTML = "Changing the saved curve: <b>" + shortLabel(p.label, allL) + "</b>." + (noLive() ? "" : " Tap Preview to go back to Setup" + Q + "s current setting.");
+    $("eRBox").classList.toggle("hidden", !hasR); $("eCBox").classList.toggle("hidden", !hasC); $("eNone").hidden = hasR || hasC;
+    $("eR").value = p.snap.rIdx; $("eC").value = p.snap.cIdx;
+    $("eRVal").textContent = fR(RES[p.snap.rIdx]); $("eCVal").textContent = fC(CAPS[p.snap.cIdx]);
+  }
+  function editPin(key, v) {
+    var p = st.listen; if (!p) return;
+    p.snap[key] = v;
+    p.cfg = Object.assign({}, p.cfg, { R: RES[p.snap.rIdx], Cv: CAPS[p.snap.cIdx] });
+    p.a = analyze(p.cfg); p.label = relabel(p);
+    update(); syncEdit(); if (audio.isPlaying()) audio.refresh();
+  }
+  $("eR").addEventListener("input", function () { editPin("rIdx", +this.value); });
+  $("eC").addEventListener("input", function () { editPin("cIdx", +this.value); });
+  $("czPlay").addEventListener("click", function () { $("play").click(); });
+  $("czSound").addEventListener("change", function () { st.sound = this.value; syncListen(); if (audio.isPlaying()) audio.refresh(); });
+  function openCz() {
+    if (czOpen) return; czOpen = true;
+    $("czGraph").appendChild(gw); $("czTable").appendChild(ldg); $("czCtl").appendChild(qk);
+    $("cz").hidden = false; document.body.classList.add("no-scroll"); update(); syncEdit(); syncListen();
+  }
+  function closeCz() {
+    if (!czOpen) return; czOpen = false;
+    gwHome.parentNode.insertBefore(gw, gwHome.nextSibling);
+    $("cz").hidden = true; document.body.classList.remove("no-scroll");
+    syncEdit(); placePinned(); update();
+  }
+  [].forEach.call(document.querySelectorAll(".cz-open"), function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); openCz(); }); });
+  cv.addEventListener("click", function () { if (czOpen) closeCz(); else openCz(); });
+  $("czClose").addEventListener("click", closeCz);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCz(); });
+  // ---- zoom: tap a drawing to fill the screen, tap again to go back ----
+  var zoomed = null, panels = { sch: document.querySelector(".p-sch"), pot: document.querySelector(".p-pot") }, panelHome = {};
+  Object.keys(panels).forEach(function (k) { panelHome[k] = document.createComment("panel-" + k); panels[k].parentNode.insertBefore(panelHome[k], panels[k]); });
+  function putBack(k) { panelHome[k].parentNode.insertBefore(panels[k], panelHome[k].nextSibling); }
+  function openZoom(k) {
+    if (zoomed) putBack(zoomed);
+    zoomed = k; $("zBody").appendChild(panels[k]);
+    $("zTitle").textContent = k === "sch" ? "What it means electrically" : "What you see in the cavity";
+    $("zSwap").textContent = k === "sch" ? "Pot ›" : "‹ Schematic";
+    $("zDots").dataset.at = k; $("zoom").dataset.at = k;
+    $("zoom").hidden = false; document.body.classList.add("no-scroll");
+  }
+  function closeZoom() {
+    if (!zoomed) return;
+    var k = zoomed; putBack(k); zoomed = null; setDv(k);   // the page shows the drawing you were last on
+    $("zoom").hidden = true; document.body.classList.remove("no-scroll");
+    try { panels[k].focus({ preventScroll: true }); } catch (err) {}
+  }
+  Object.keys(panels).forEach(function (k) {
+    panels[k].addEventListener("click", function () { if (swiped) { swiped = false; return; } if (zoomed === k) closeZoom(); else openZoom(k); });
+    panels[k].addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (zoomed === k) closeZoom(); else openZoom(k); } });
+  });
+  $("zClose").addEventListener("click", closeZoom);
+  // Swap drawings: the button, a sideways swipe on the drawing, or the arrow keys. Schematic is "left", pot is "right".
+  function swapZoom(to) {
+    if (!zoomed || to === zoomed) return;
+    var zb = $("zBody"); zb.classList.remove("in-l", "in-r"); void zb.offsetWidth;
+    openZoom(to); zb.classList.add(to === "pot" ? "in-r" : "in-l");
+  }
+  $("zSwap").addEventListener("click", function () { swapZoom(zoomed === "sch" ? "pot" : "sch"); });
+  $("zDots").addEventListener("click", function (e) { var b = e.target.closest("button[data-dv]"); if (b) swapZoom(b.dataset.dv); });
+  [].forEach.call(document.querySelectorAll(".z-arrow"), function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); swapZoom(b.classList.contains("z-next") ? "pot" : "sch"); }); });
+  var swiped = false, tx = null, ty = 0;
+  $("zBody").addEventListener("touchstart", function (e) { if (e.touches.length !== 1) { tx = null; return; } tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  $("zBody").addEventListener("touchend", function (e) {
+    if (tx === null || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && (!window.visualViewport || window.visualViewport.scale <= 1.05)) {
+      swiped = true; setTimeout(function () { swiped = false; }, 450);   // the swipe isn't also a tap that closes
+      swapZoom(dx < 0 ? (zoomed === "sch" ? "pot" : "sch") : (zoomed === "pot" ? "sch" : "pot"));
+    }
+  }, { passive: true });
+  document.addEventListener("keydown", function (e) {
+    if (!zoomed || sheetOpen) return;
+    if (e.key === "ArrowRight") swapZoom("pot"); else if (e.key === "ArrowLeft") swapZoom("sch");
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { if (sheetOpen) closeSheet(); else closeZoom(); } });
+
+
+  // ---- enlarged view: the four tabs ----
+  var zTab = "how";
+  function setZTab(k) {
+    zTab = k;
+    [].forEach.call($("zTabs").children, function (b) { b.setAttribute("aria-selected", b.dataset.zt === k ? "true" : "false"); });
+    [].forEach.call(document.querySelectorAll(".z-pan"), function (pn) { pn.hidden = pn.dataset.zp !== k; });
+  }
+  $("zTabs").addEventListener("click", function (e) { var b = e.target.closest("button[data-zt]"); if (b) setZTab(b.dataset.zt); });
+  $("zWire").addEventListener("click", function (e) { var b = e.target.closest("[data-goto-zt]"); if (b) setZTab(b.dataset.gotoZt); });
+  $("swStatus").addEventListener("click", function () { openZoom(isWide() ? dvNow : "sch"); });
+  // Wire it: a checklist for the split you picked; the ticks reset when the split changes
+  var wireTicks = {}, wireSig = "";
+  $("zWire").addEventListener("change", function (e) { if (e.target.dataset.i != null) wireTicks[e.target.dataset.i] = e.target.checked; });
+  function renderZoomInfo(up, m) {
+    var col = function (k) { return st.wires === "fn" ? "" : " (" + WIRES[st.wires][k] + ")"; };
+    var r = fR(RES[st.rIdx]), c = fC(CAPS[st.cIdx]);
+    var sig = m + "|" + st.rIdx + "|" + st.cIdx; if (sig !== wireSig) { wireTicks = {}; wireSig = sig; }
+    if (m === "off") $("zWire").innerHTML = "<p class='zw-note'>The Humbucker setting has nothing to wire. Pick a split in Setup and the steps for it show here.</p>";
+    else {
+      var part = { short: "A short <b>jumper wire</b> from pad <b>1</b> to the pot casing.",
+        r: "A <b>" + r + " resistor</b> from pad <b>1</b> to the pot casing.",
+        c: "A <b>" + c + " cap</b> from pad <b>1</b> to the pot casing.",
+        rc: "A <b>" + r + " resistor</b> and a <b>" + c + " cap</b> in a chain (either order), from pad <b>1</b> to the pot casing.",
+        rpc: "A <b>" + r + " resistor</b> and a <b>" + c + " cap</b> side by side, both from pad <b>1</b> to the pot casing." }[m];
+      var steps = ["Hot wire" + col("hot") + " to the pot's <b>input lug</b>.",
+        "Ground wires" + col("gnd") + " to the <b>pot casing</b>.",
+        "Series link wires" + col("link") + ": twist them together and solder them to switch pad <b>C1</b>.",
+        part,
+        "Leave pads <b>2</b>, <b>3</b>, <b>4</b> and <b>C2</b> empty. C2's side is free for another mod.",
+        "Then <button type='button' class='z-link' data-goto-zt='check'>check it with a meter</button> before you close the cavity."];
+      $("zWire").innerHTML = "<p class='zw-note'>For a " + { short: "hard short", r: r + " resistor split", c: c + " cap split", rc: "series R + C split", rpc: "parallel R ∥ C split" }[m] + ". Tick each step as you go.</p><ol>" +
+        steps.map(function (t, i) { return "<li><label><input type='checkbox' data-i='" + i + "'" + (wireTicks[i] ? " checked" : "") + "><span>" + t + "</span></label></li>"; }).join("") + "</ol>";
+    }
+    // Check it: DC resistance at the jack, worked out from the coil values and the volume pot (the tone cap blocks DC)
+    var d = PRESETS[st.preset], rA = +el.rA.value || d.rA, rB = +el.rB.value || d.rB;
+    var kept = st.keep === "A" ? rA : rB, other = st.keep === "A" ? rB : rA, pot = +$("pot").value, Rk = RES[st.rIdx] / 1000;
+    var par = function (a, b) { return a * b / (a + b); }, fk = function (v) { return v.toFixed(1) + " kΩ"; };
+    var upR = { off: rA + rB, short: kept, r: kept + par(other, Rk), c: rA + rB, rc: rA + rB, rpc: kept + par(other, Rk) }[m];
+    var splitName = { off: "no split picked", short: "hard short", r: r + " resistor", c: c + " cap", rc: "R + C in series", rpc: "R ∥ C" }[m];
+    var h = "<p class='zc-t'>Meter on ohms, probes on the jack's tip and sleeve, guitar unplugged, volume on 10.</p>" +
+      "<table class='zc'><tr" + (up ? "" : " class='on'") + "><td>Knob pushed down (humbucker)</td><td>" + fk(par(rA + rB, pot)) + "</td></tr>" +
+      "<tr" + (up ? " class='on'" : "") + "><td>Knob pulled up (" + splitName + ")</td><td>" + fk(par(upR, pot)) + "</td></tr></table>";
+    if (m === "c" || m === "rc") h += "<p class='zc-ok'>The same both ways is right for this split: the cap blocks DC, so a meter can't see it. Listen instead: pulled up should sound thinner on top, like a single coil.</p>";
+    else if (m === "off") h += "<p class='zc-ok'>Pick a split in Setup to see what knob up should read.</p>";
+    else h += "<p class='zc-ok'>Knob up should read lower. The same both ways? The jumper from pad 1 isn't reaching the casing, or the link wires aren't on C1.</p>";
+    h += "<ul class='zc-list'><li><b>Near 0 Ω:</b> hot is shorted to ground. Check the input lug and for stray solder.</li>" +
+      "<li><b>Open (OL):</b> a broken hot or ground connection, or a broken pickup lead.</li>" +
+      "<li><b>Before you solder:</b> knob up, the link wires read the split part to ground (0 Ω for a hard short, open for a cap); knob down, open. Ground on pad 3 is a common mistake: it belongs to C2, so it never splits.</li>" +
+      "<li>Worked out from the coil values and the " + (pot === 1000 ? "1M" : pot + "k") + " pot in Setup. Real coils vary a few hundred ohms from spec.</li></ul>";
+    $("zCheck").innerHTML = h;
+  }
+
+  // ---- one drawing at a time on wide screens: switch, dots, swipe ----
+  var dvNow = "sch";
+  try { if (localStorage.getItem("csl-dv") === "pot") dvNow = "pot"; } catch (err) {}
+  function setDv(k, anim) {
+    var g = $("schGrid");
+    if (anim && k !== dvNow) { g.classList.remove("in-l", "in-r"); void g.offsetWidth; g.classList.add(k === "pot" ? "in-r" : "in-l"); }
+    dvNow = k; $("schWrap").dataset.dv = k; $("dvDots").dataset.at = k;
+    [].forEach.call($("dvSeg").children, function (b) { b.setAttribute("aria-pressed", b.dataset.dv === k ? "true" : "false"); });
+    try { localStorage.setItem("csl-dv", k); } catch (err) {}
+  }
+  $("dvSeg").addEventListener("click", function (e) { var b = e.target.closest("button[data-dv]"); if (b) setDv(b.dataset.dv, true); });
+  $("dvDots").addEventListener("click", function (e) { var b = e.target.closest("button[data-dv]"); if (b) setDv(b.dataset.dv, true); });
+  var dx0 = null, dy0 = 0;
+  $("schGrid").addEventListener("touchstart", function (e) { if (!isWide() || e.touches.length !== 1) { dx0 = null; return; } dx0 = e.touches[0].clientX; dy0 = e.touches[0].clientY; }, { passive: true });
+  $("schGrid").addEventListener("touchend", function (e) {
+    if (dx0 === null || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - dx0, dy = e.changedTouches[0].clientY - dy0; dx0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+      swiped = true; setTimeout(function () { swiped = false; }, 450);   // the swipe isn't also a tap that enlarges
+      setDv(dvNow === "sch" ? "pot" : "sch", true);
+    }
+  }, { passive: true });
+  setDv(dvNow);
+
+  // ---- sound: plucked string through the pickup curve, plus modeled hum ----
+  st.room = "room"; st.mute = false; st.buzz = false; st.sound = "note"; st.hum = true; st.match = false; st.listen = null; // null = current setting, else a pin
+  var SOUNDS = {
+    note:  { notes: [110.0], period: 2.4, spread: 0, sustain: 20, level: 0.35 },
+    power: { notes: [82.41, 123.47, 164.81], period: 3.6, spread: 0.012, sustain: 20, level: 0.6 },
+    chord: { notes: [82.41, 123.47, 164.81, 207.65, 246.94, 329.63], period: 4.0, spread: 0.018, sustain: 18, level: 0.35 }
+  };
+  // Calibrated against recordings of a real single coil (high-output neck humbucker split with a clip lead, Nov 2026), as heard
+  // (A-weighted, loudest half-second of a strummed chord against the muted-string hum): 3 ft from the amp the hum sat about
+  // 51 dB below the chord, next to the amp about 33 dB below. Room = 50 dB, Next to the amp = 17.5 dB louder (32.5 dB).
+  var HUM_LEVEL = 0.000933, ROOM = { room: 1, amp: 7.5 };
+  var HUM_PH = [];
+  (function () { var seed = 7; for (var k = 1; k <= HUM_HARM; k++) { seed = (seed * 9301 + 49297) % 233280; HUM_PH[k] = 2 * Math.PI * seed / 233280; } })();
+
+  // Transfer functions for sound, normalized to the full humbucker at 100 Hz (same as the graph)
+  function audioXfer(cfg) {
+    var pk = cfg.pk, g = cfg.g, h = HEIGHT[cfg.h];
+    var ref = mag(vout(100, pk, g, "off", 0, 0, pk.n1, pk.n2));
+    var sig = function (f) { return vout(f, pk, g, cfg.method, cfg.R, cfg.Cv, h * pk.n1, h * pk.n2); };
+    var match = 1;
+    if (st.match) match = matchGain(cfg);
+    return {
+      match: match,
+      sig: function (f) { var v = sig(f); return C(v.re / ref * match, v.im / ref * match); },
+      hum: function (f) { var v = vout(f, pk, g, cfg.method, cfg.R, cfg.Cv, pk.n1, -HUM_BAL * pk.n2); return C(v.re / ref * match, v.im / ref * match); }
+    };
+  }
+  // Hum level of each harmonic (used by the page and by checks)
+  function humSpectrum(cfg) {
+    var x = audioXfer(cfg), out = [];
+    for (var k = 1; k <= HUM_HARM; k++) { var H = x.hum(60 * k); out.push({ f: 60 * k, a: HUM_LEVEL * ROOM[st.room] * HUM_AMP[k] * mag(H), ph: HUM_PH[k] + Math.atan2(H.im, H.re) }); }
+    return out;
+  }
+  // Room buzz (electrostatic): illustrative level, bright buzz rich in harmonics, reduced by shielding, not by the split
+  // Unshielded room buzz in a typical room: about 35 dB below a played note (illustrative; it depends on the room)
+  var BUZZ_LEVEL = 0.000318, BUZZ_SHIELD = { none: 1, foil: 0.1, wire: 0.05 };
+  function buzzSpectrum(cfg) {
+    var x = audioXfer(cfg), att = BUZZ_SHIELD[cfg.g.shieldKey || "none"], out = [], seed = 11;
+    for (var k = 1; k <= 60; k++) { seed = (seed * 9301 + 49297) % 233280; out.push({ f: 60 * k, a: BUZZ_LEVEL * ROOM[st.room] * att * x.match * (k === 1 ? 0.3 : 1) / Math.pow(k, 0.35), ph: 2 * Math.PI * seed / 233280 }); }
+    return out;
+  }
+  window.__coilModel.buzzSpectrum = buzzSpectrum;
+  window.__coilModel.humSpectrum = humSpectrum;
+  window.__coilModel.audioXfer = audioXfer;
+
+  var audio = (function () {
+    var ctx = null, playing = false, timer = null, nextTime = 0, strumCount = 0;
+    var bus = null, strGain = null, conv = null, convGain = null, out = null, buffers = {}, humSrc = null, humGain = null;
+    var pending = false, lastUpd = 0;
+
+    function pluck(data, start, freq, sr, amp, sustain) {
+      var n = Math.max(2, Math.round(sr / freq)), buf = new Float32Array(n), prev = 0, i;
+      for (i = 0; i < n; i++) { var r = Math.random() * 2 - 1; prev = 0.6 * r + 0.4 * prev; buf[i] = prev; }
+      var decay = Math.pow(10, -3 / (sustain * freq)), idx = 0;
+      for (i = start; i < data.length; i++) {
+        var nx = (idx + 1) % n, v = buf[idx];
+        data[i] += v * amp;
+        buf[idx] = decay * (0.85 * v + 0.15 * buf[nx]);
+        idx = nx;
+      }
+    }
+    function renderStrum(sound, up) {
+      var s = SOUNDS[sound], sr = ctx.sampleRate, xf = 0.3, len = Math.round(sr * (s.period + xf));
+      var b = ctx.createBuffer(1, len, sr), d = b.getChannelData(0), notes = s.notes.slice(), i, j;
+      if (up) notes.reverse();
+      notes.forEach(function (f, k) { pluck(d, Math.round(k * s.spread * sr), f, sr, 1, s.sustain); });
+      var win = Math.round(sr * 0.05), hop = Math.round(win / 2), env = [];
+      for (j = 0; j + win <= len; j += hop) { var e = 0; for (i = j; i < j + win; i++) e += d[i] * d[i]; env.push(Math.sqrt(e / win)); }
+      var holdFrom = Math.round(0.25 * sr / hop), target = env[Math.min(holdFrom, env.length - 1)] || 1e-9;
+      var gains = env.map(function (v, k) { return k < holdFrom ? 1 : Math.min(6, target / Math.max(v, 1e-9)); });
+      for (i = 0; i < len; i++) {
+        var pos = i / hop, k0 = Math.min(gains.length - 1, Math.floor(pos)), k1 = Math.min(gains.length - 1, k0 + 1), t = Math.min(1, pos - k0);
+        d[i] *= gains[k0] * (1 - t) + gains[k1] * t;
+      }
+      var peak = 0; for (i = 0; i < len; i++) peak = Math.max(peak, Math.abs(d[i]));
+      for (i = 0; i < len; i++) d[i] *= s.level / peak;
+      var fade = Math.round(sr * xf); for (i = 0; i < fade; i++) d[len - 1 - i] *= i / fade;
+      return b;
+    }
+    function fft(re, im, inverse) {
+      var n = re.length, i, j, k, len;
+      for (i = 1, j = 0; i < n; i++) { var bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit;
+        if (i < j) { var t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+      for (len = 2; len <= n; len <<= 1) {
+        var ang = 2 * Math.PI / len * (inverse ? 1 : -1), wr = Math.cos(ang), wi = Math.sin(ang);
+        for (i = 0; i < n; i += len) { var cr = 1, ci = 0;
+          for (k = 0; k < len / 2; k++) {
+            var ar = re[i + k], ai = im[i + k];
+            var br = re[i + k + len / 2] * cr - im[i + k + len / 2] * ci, bi = re[i + k + len / 2] * ci + im[i + k + len / 2] * cr;
+            re[i + k] = ar + br; im[i + k] = ai + bi; re[i + k + len / 2] = ar - br; im[i + k + len / 2] = ai - bi;
+            var ncr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = ncr; } } }
+    }
+    function makeIR(x, sr) {
+      var N = 8192, re = new Float64Array(N), im = new Float64Array(N), k;
+      for (k = 0; k <= N / 2; k++) {
+        var H = x.sig(Math.max(1, k * sr / N)); re[k] = H.re; im[k] = H.im;
+        if (k > 0 && k < N / 2) { re[N - k] = H.re; im[N - k] = -H.im; }
+      }
+      im[N / 2] = 0; fft(re, im, true);
+      var M = 4096, b = ctx.createBuffer(1, M, sr), d = b.getChannelData(0), fade = 1024;
+      for (k = 0; k < M; k++) { var w = k < M - fade ? 1 : 0.5 * (1 + Math.cos(Math.PI * (k - (M - fade)) / fade)); d[k] = re[k] / N * w; }
+      return b;
+    }
+    function makeHum(cfg, sr) {
+      var spec = (st.hum ? humSpectrum(cfg) : []).concat(st.buzz ? buzzSpectrum(cfg) : []), len = sr, b = ctx.createBuffer(1, len, sr), d = b.getChannelData(0);   // 1 s = exactly 60 cycles, loops cleanly
+      spec.forEach(function (h) { if (h.f > sr / 2) return; var w = 2 * Math.PI * h.f / sr; for (var i = 0; i < len; i++) d[i] += h.a * Math.cos(w * i + h.ph); });
+      return b;
+    }
+    function apply() {
+      pending = false; lastUpd = Date.now();
+      if (!ctx) return;
+      var cfg = st.listen ? st.listen.cfg : cfgNow(), x = audioXfer(cfg), t = ctx.currentTime;
+      var nc = ctx.createConvolver(), ng = ctx.createGain();
+      nc.normalize = false; nc.buffer = makeIR(x, ctx.sampleRate);
+      ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(1, t + 0.05);
+      bus.connect(nc); nc.connect(ng); ng.connect(out.input);
+      if (conv) { var oc = conv, og = convGain; og.gain.setValueAtTime(og.gain.value, t); og.gain.linearRampToValueAtTime(0, t + 0.05);
+        setTimeout(function () { try { bus.disconnect(oc); oc.disconnect(); og.disconnect(); } catch (e) {} }, 150); }
+      conv = nc; convGain = ng;
+      // hum: a looped buffer, crossfaded on every change
+      if (humSrc) { var os = humSrc, hg = humGain; hg.gain.setValueAtTime(hg.gain.value, t); hg.gain.linearRampToValueAtTime(0, t + 0.06); setTimeout(function () { try { os.stop(); os.disconnect(); hg.disconnect(); } catch (e) {} }, 150); humSrc = null; }
+      if (st.hum || st.buzz) {
+        var hs = ctx.createBufferSource(), hgn = ctx.createGain();
+        hs.buffer = makeHum(cfg, ctx.sampleRate); hs.loop = true;
+        hgn.gain.setValueAtTime(0, t); hgn.gain.linearRampToValueAtTime(1, t + 0.06);
+        hs.connect(hgn); hgn.connect(out.input); hs.start(t);
+        humSrc = hs; humGain = hgn;
+      }
+    }
+    function refresh() { if (!ctx || !playing || pending) return; pending = true; setTimeout(apply, Math.max(0, 50 - (Date.now() - lastUpd))); }
+    function buildOutput() {
+      var drive = ctx.createWaveShaper(), n = 2048, curve = new Float32Array(n), K = 2;
+      for (var i = 0; i < n; i++) { var x = i / (n - 1) * 2 - 1; curve[i] = Math.tanh(K * (x + 0.08 * x * x)) / Math.tanh(K); }
+      drive.curve = curve; drive.oversample = "4x";
+      var hp = ctx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 40; hp.Q.value = 0.7;
+      var cab = ctx.createBiquadFilter(); cab.type = "lowpass"; cab.frequency.value = 7000; cab.Q.value = 0.6;
+      var master = ctx.createGain(); master.gain.value = 0.6;
+      drive.connect(hp); hp.connect(cab); cab.connect(master);
+      return { input: drive, master: master };
+    }
+    function schedule() {
+      var s = SOUNDS[st.sound];
+      while (nextTime < ctx.currentTime + 0.3) {
+        var key = st.sound + (st.sound === "chord" && strumCount % 2 === 1 ? "u" : "d");
+        if (!buffers[key]) buffers[key] = renderStrum(st.sound, key.slice(-1) === "u");
+        var src = ctx.createBufferSource(); src.buffer = buffers[key]; src.connect(strGain); src.start(nextTime);
+        strumCount++; nextTime += s.period;
+      }
+    }
+    function start() {
+      if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+        ctx = new AC(); bus = ctx.createGain(); strGain = ctx.createGain(); strGain.gain.value = st.mute ? 0 : 1; strGain.connect(bus); out = buildOutput(); out.master.connect(ctx.destination); }
+      if (ctx.resume) ctx.resume();
+      playing = true; apply();
+      out.master.gain.cancelScheduledValues(ctx.currentTime); out.master.gain.setValueAtTime(0.6, ctx.currentTime);
+      nextTime = ctx.currentTime + 0.05; strumCount = 0; schedule(); timer = setInterval(schedule, 100);
+      return true;
+    }
+    function stop() {
+      if (!playing) return; clearInterval(timer); timer = null; playing = false;
+      var t = ctx.currentTime; out.master.gain.setValueAtTime(out.master.gain.value, t); out.master.gain.linearRampToValueAtTime(0, t + 0.15);
+      setTimeout(function () { if (!playing) { if (humSrc) { try { humSrc.stop(); } catch (e) {} humSrc = null; } if (ctx.suspend) ctx.suspend(); } }, 250);
+    }
+    function setMute(m) { if (!strGain) return; var t = ctx.currentTime; strGain.gain.cancelScheduledValues(t); strGain.gain.setValueAtTime(strGain.gain.value, t); strGain.gain.linearRampToValueAtTime(m ? 0 : 1, t + 0.08); }
+    return { start: start, stop: stop, refresh: refresh, setMute: setMute, isPlaying: function () { return playing; } };
+  })();
+
+  function syncListen() {
+    $("play").textContent = audio.isPlaying() ? "Stop" : "Play";
+    $("czPlay").textContent = audio.isPlaying() ? "Stop" : "Play"; $("czPlay").setAttribute("aria-pressed", audio.isPlaying());
+    $("czWhat").textContent = st.listen ? "Plays the selected row" : "Plays Live";
+    $("czSound").value = st.sound;
+    if (typeof syncEdit === "function" && typeof czOpen !== "undefined") syncEdit();
+    $("play").setAttribute("aria-pressed", audio.isPlaying());
+    [].forEach.call(document.querySelectorAll("#sound button"), function (b) { b.setAttribute("aria-pressed", b.dataset.s === st.sound); });
+    [].forEach.call(document.querySelectorAll("#humSw button"), function (b) { b.setAttribute("aria-pressed", (b.dataset.v === "1") === st.hum); });
+    [].forEach.call(document.querySelectorAll("#roomSw button"), function (b) { b.setAttribute("aria-pressed", b.dataset.v === st.room); });
+    [].forEach.call(document.querySelectorAll("#muteSw button"), function (b) { b.setAttribute("aria-pressed", (b.dataset.v === "1") === st.mute); });
+    [].forEach.call(document.querySelectorAll("#matchSw button"), function (b) { b.setAttribute("aria-pressed", (b.dataset.v === "1") === st.match); });
+    $("listenWhat").textContent = st.listen ? "Listening to: " + st.listen.label + "." : "Listening to: Setup" + Q + "s current setting.";
+    [].forEach.call(document.querySelectorAll("#ledger tbody tr"), function (tr) { var on = tr.dataset.sel === "live" ? !st.listen : (st.listen && tr.dataset.p != null && st.pins[+tr.dataset.p] === st.listen); tr.classList.toggle("listening", !!on); });
+  }
+  $("play").addEventListener("click", function () {
+    if (audio.isPlaying()) audio.stop(); else if (!audio.start()) { $("listenWhat").textContent = "This browser can't play sound."; return; }
+    syncListen();
+  });
+  $("sound").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.sound = b.dataset.s; syncListen(); } });
+  $("humSw").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.hum = b.dataset.v === "1"; syncListen(); audio.refresh(); } });
+  $("roomSw").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.room = b.dataset.v; syncListen(); audio.refresh(); } });
+  $("muteSw").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.mute = b.dataset.v === "1"; syncListen(); audio.setMute(st.mute); } });
+  $("matchSw").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.match = b.dataset.v === "1"; syncListen(); update(); audio.refresh(); } });
+
+  // ---- wiring up controls ----
+  function loadPreset() { if (st.preset === "custom") return; var p = PRESETS[st.preset]; el.rA.value = p.rA; el.rB.value = p.rB; el.lT.value = p.L; }
+  $("preset").addEventListener("change", function () { st.preset = this.value; loadPreset(); update(); });
+  // Typing your own numbers switches the type to "My pickup's values"
+  [el.rA, el.rB, el.lT].forEach(function (i) { i.addEventListener("input", function () { if (st.preset !== "custom") { st.preset = "custom"; $("preset").value = "custom"; } update(); }); });
+  $("cable").addEventListener("input", update);
+  [$("pot"), $("tcap")].forEach(function (i) { i.addEventListener("change", update); });
+  document.getElementById("method").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.method = b.dataset.m; update(); } });
+  document.getElementById("keep").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.keep = b.dataset.k; update(); } });
+  $("humCurveTog").addEventListener("change", function () { st.humCurve = this.checked; update(); });
+  $("cableSw").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.cablePf = +b.dataset.pf; update(); } });
+  $("shieldSw").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.shield = b.dataset.v; update(); } });
+  document.getElementById("height").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.h = b.dataset.h; update(); } });
+  el.rSl.addEventListener("input", function () { st.rIdx = +this.value; update(); });
+  el.cSl.addEventListener("input", function () { st.cIdx = +this.value; update(); });
+  window.addEventListener("resize", update);
+  if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", function () { renderLedger(); update(); }); }
+
+  // ---- How to use ----
+  $("helpBtn").addEventListener("click", function () {
+    var open = $("helpPanel").hidden; $("helpPanel").hidden = !open; this.setAttribute("aria-expanded", open);
+  });
+  // ---- layout like the tone simulator ----
+  // Quick controls: method and value
+  $("qMethod").addEventListener("change", function () { st.method = this.value; update(); });
+  $("qR").addEventListener("input", function () { st.rIdx = +this.value; update(); });
+  $("qC").addEventListener("input", function () { st.cIdx = +this.value; update(); });
+  // Setup tabs
+  var setupFold = $("setupFold");
+  function showTab(t) {
+    [].forEach.call(setupFold.querySelectorAll(".tab-bar button"), function (b) { b.setAttribute("aria-selected", b.dataset.tab === t); });
+    [].forEach.call(setupFold.querySelectorAll(".tab-panel"), function (pn) { pn.hidden = pn.dataset.panel !== t; });
+  }
+  setupFold.querySelector(".tab-bar").addEventListener("click", function (e) { var b = e.target.closest("button[data-tab]"); if (b) showTab(b.dataset.tab); });
+  // Wide screens: Setup stays open on the left. Phones: open Setup and the schematic takes the graph's place up top
+  var wideMQ = window.matchMedia ? window.matchMedia("(min-width: 920px)") : null;
+  var isWide = function () { return !!(wideMQ && wideMQ.matches); };
+  setupFold.querySelector("summary").addEventListener("click", function (e) { if (isWide()) e.preventDefault(); });
+  $("setupDone").addEventListener("click", function () { setupFold.open = false; });
+  $("gHint").addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (!setupFold.open) setupFold.open = true;
+    else try { setupFold.scrollIntoView({ block: "start", behavior: "smooth" }); } catch (err) {}
+    var sp = setupFold.querySelector('[data-tab="split"]'); if (sp) sp.click();
+  });
+  $("setupAdd").addEventListener("click", function () { $("pin").click(); });
+  var schWrap = $("schWrap"), schHome = document.createComment("schematic"); schWrap.parentNode.insertBefore(schHome, schWrap);
+  var quickEl = $("quick"), quickHome = document.createComment("quick"); quickEl.parentNode.insertBefore(quickHome, quickEl);
+  var actEl = document.querySelector(".o-actions"), actHome = document.createComment("actions"); actEl.parentNode.insertBefore(actHome, actEl);
+  function placePinned() {
+    var pinTop = $("pinTop"), phone = !!(phoneMQ && phoneMQ.matches);
+    if (phone) pinTop.appendChild(actEl);
+    else actHome.parentNode.insertBefore(actEl, actHome.nextSibling);
+    if (phone && setupFold.open) pinTop.appendChild(schWrap);
+    else if (schWrap.parentNode !== schHome.parentNode) schHome.parentNode.insertBefore(schWrap, schHome.nextSibling);
+    document.body.classList.toggle("setup-mode", setupFold.open && !isWide());
+    placeLedger();
+  }
+  setupFold.addEventListener("toggle", function () {
+    if (isWide() && !setupFold.open) { setupFold.open = true; return; }
+    placePinned(); update();
+    if (setupFold.open && phoneMQ && phoneMQ.matches) {
+      setupFold.style.scrollMarginTop = ($("pinTop").offsetHeight + 6) + "px";
+      try { setupFold.scrollIntoView({ block: "start" }); } catch (err) {}
+    }
+  });
+  function onLayout() { if (isWide()) setupFold.open = true; placePinned(); update(); }
+  [phoneMQ, wideMQ].forEach(function (mq) { if (mq) { if (mq.addEventListener) mq.addEventListener("change", onLayout); else if (mq.addListener) mq.addListener(onLayout); } });
+  setupFold.open = isWide();
+  if (phoneMQ && phoneMQ.matches) $("schFold").open = false;   // on phones the schematic shows up top while Setup is open
+  placePinned();
+  loadPreset(); addRef(); renderLedger(); update(); syncListen();
+})();
 </script>
 </body>
 </html>
