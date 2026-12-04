@@ -332,6 +332,10 @@ button.zoom-mark { background: transparent; border: none; padding: 2px 4px; font
 .cz-edit-t b { color: var(--ink); }
 .cz.editing #czCtl { display: none; }
 .cz-play select { flex: 1; min-width: 0; width: auto; }
+.cz-opts { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; margin: 8px 0 4px; }
+.cz-opts .grp { display: contents; }
+.cz-opts .lbl { font-size: 0.8rem; color: var(--ink2); margin: 0; line-height: 1.2; align-self: center; }
+.cz-opts .seg button { padding: 5px 10px; font-size: 0.8rem; }
 .cz-what { margin: 4px 0 0; }
 #czCtl { margin-top: 8px; }
 #czCtl .cz-edit-t { margin: 0 0 4px; }
@@ -622,13 +626,6 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
       <div><label for="lT">Series L (H)</label><input type="number" id="lT" step="0.1" min="0.5" max="20"></div>
     </div>
     <div class="est" id="estNote"></div>
-    <div class="sub" id="keepBox">
-      <span class="lbl">Coil that stays on</span>
-      <div class="seg" id="keep" role="group" aria-label="Coil that stays on">
-        <button type="button" data-k="A" id="keepA">Coil 1</button>
-        <button type="button" data-k="B" id="keepB">Coil 2</button>
-      </div>
-    </div>
       <p class="hint" style="margin:8px 0 0" id="sumPickup"></p>
     </div>
     <div class="tab-panel" data-panel="height" role="tabpanel" hidden>
@@ -731,26 +728,27 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
       </div></div>
     <span id="listenWhat">Listening to: the current setting.</span>
   </div>
-  <details class="sound-opts o-about"><summary>Sound options</summary>
+  <details class="sound-opts o-about" id="soundOpts"><summary>Sound options</summary>
     <div class="listen opts-body">
     <div class="grp"><span class="lbl">Magnetic hum</span>
-      <div class="seg" id="humSw" role="group" aria-label="Hum">
+      <div class="seg" id="humSw" data-sw="hum" role="group" aria-label="Hum">
         <button type="button" data-v="0">Off</button><button type="button" data-v="1">On</button>
       </div></div>
     <div class="grp"><span class="lbl">Where</span>
-      <div class="seg" id="roomSw" role="group" aria-label="Where you're playing">
+      <div class="seg" id="roomSw" data-sw="room" role="group" aria-label="Where you're playing">
         <button type="button" data-v="room">Room</button><button type="button" data-v="amp">Next to the amp</button>
       </div></div>
     <div class="grp"><span class="lbl">Strings</span>
-      <div class="seg" id="muteSw" role="group" aria-label="Strings">
+      <div class="seg" id="muteSw" data-sw="mute" role="group" aria-label="Strings">
         <button type="button" data-v="0">Playing</button><button type="button" data-v="1">Muted</button>
       </div></div>
     <div class="grp"><span class="lbl">Match levels</span>
-      <div class="seg" id="matchSw" role="group" aria-label="Match levels">
+      <div class="seg" id="matchSw" data-sw="match" role="group" aria-label="Match levels">
         <button type="button" data-v="0">Off</button><button type="button" data-v="1">On</button>
       </div></div>
     </div>
-    <p class="hint" style="margin:6px 0 0">Use headphones or a small Bluetooth speaker. A phone's own speaker can't play 60 Hz, so the hum and much of the bass are lost on it. The hum levels come from recordings of a real guitar. In a room (3 ft from the amp), a single coil's hum sits about 50 dB below a played note: faint, and plain only when you mute the strings and listen closely. Next to the amp it's about 33 dB below, so you hear it between notes, and the difference between splits is clear. Each harmonic of the hum is cancelled (or not) as the model predicts for the split. Match levels sets every setting to the same overall loudness (averaged from 80 Hz to 5 kHz) so you hear tone, not volume; the graph shifts to match, and the hum rises too, as it would on your amp. On phone and tablet speakers the hum can sound louder than on headphones or an amp: they can't play 60 Hz itself, but its buzzy upper harmonics land right where those speakers are loudest.</p></details>
+    <details class="about-sound"><summary>About the sound</summary>
+    <p class="hint" style="margin:6px 0 0">Use headphones or a small Bluetooth speaker. A phone's own speaker can't play 60 Hz, so the hum and much of the bass are lost on it. The hum levels come from recordings of a real guitar. In a room (3 ft from the amp), a single coil's hum sits about 50 dB below a played note: faint, and plain only when you mute the strings and listen closely. Next to the amp it's about 33 dB below, so you hear it between notes, and the difference between splits is clear. Each harmonic of the hum is cancelled (or not) as the model predicts for the split. Match levels sets every setting to the same overall loudness (averaged from 80 Hz to 5 kHz) so you hear tone, not volume; the graph shifts to match, and the hum rises too, as it would on your amp. On phone and tablet speakers the hum can sound louder than on headphones or an amp: they can't play 60 Hz itself, but its buzzy upper harmonics land right where those speakers are loudest.</p></details></details>
 
 </div>
 
@@ -783,6 +781,12 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     <div class="cz-side"><div id="czTable"></div>
       <div class="cz-play"><button class="btn play" id="czPlay" type="button" aria-pressed="false">Play</button><select id="czSound" aria-label="Sound"><option value="note">Single note</option><option value="power">Power chord</option><option value="chord">Open chord</option></select></div>
       <p class="hint cz-what" id="czWhat">Plays Live</p>
+      <div class="cz-opts" role="group" aria-label="Sound options">
+        <div class="grp"><span class="lbl">Hum</span><div class="seg" data-sw="hum" role="group" aria-label="Hum"><button type="button" data-v="0">Off</button><button type="button" data-v="1">On</button></div></div>
+        <div class="grp"><span class="lbl">Where</span><div class="seg" data-sw="room" role="group" aria-label="Where you're playing"><button type="button" data-v="room">Room</button><button type="button" data-v="amp">At the amp</button></div></div>
+        <div class="grp"><span class="lbl">Strings</span><div class="seg" data-sw="mute" role="group" aria-label="Strings"><button type="button" data-v="0">Playing</button><button type="button" data-v="1">Muted</button></div></div>
+        <div class="grp"><span class="lbl">Match levels</span><div class="seg" data-sw="match" role="group" aria-label="Match levels"><button type="button" data-v="0">Off</button><button type="button" data-v="1">On</button></div></div>
+      </div>
       <!-- The selected row decides which sliders show: Live uses the live controls, a saved row its own -->
       <div id="czCtl"><p class="cz-edit-t" id="czLiveT"></p><p class="hint" id="czLiveNone" style="margin:0">Nothing to adjust on this one.</p></div>
       <!-- A saved row is selected: its own controls, which change that saved curve -->
@@ -830,7 +834,7 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
   <p class="hint z-hint">Switch drawings with the dots, the arrows or the Pot button, or swipe. Tap the drawing to go back. Pinch to see it bigger.</p>
   </div>
 </div>
-<footer>© 2026 G$ Luthier Services. All rights reserved. · Coil Split Lab preview, build 2026.12.03-1</footer>
+<footer>© 2026 G$ Luthier Services. All rights reserved. · Coil Split Lab preview, build 2026.12.04-1</footer>
 </div>
 
 <script>
@@ -849,8 +853,8 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     paf: { rA: 4.1, rB: 4.1, L: 4.5, est: "Typical values for this type. For your own pickup, type in its spec sheet or measured values." },
     med: { rA: 6.5, rB: 6.5, L: 6.0, est: "Typical values for this type. For your own pickup, type in its spec sheet or measured values." },
     hot: { rA: 8.3, rB: 8.3, L: 8.0, est: "Typical values for this type. For your own pickup, type in its spec sheet or measured values." },
-    hyb: { rA: 4.1, rB: 7.1, L: 5.0, est: "Typical values for a hybrid with one vintage coil and one hotter coil. For your own pickup, type in its values." },
-    custom: { rA: 4.1, rB: 4.1, L: 4.5, est: "Spec sheets usually list total resistance only: split it evenly unless the coils differ. Measured inductance is best; if you don't have it, keep the typical value." }
+    hyb: { rA: 4.1, rB: 7.1, L: 5.0, est: "Typical values for a hybrid with one vintage coil and one hotter coil; the vintage coil stays on when split. To keep the hotter one, choose My pickup's values and enter it as the coil that stays on." },
+    custom: { rA: 4.1, rB: 4.1, L: 4.5, est: "Spec sheets usually list total resistance only: split it evenly unless the coils differ. If they do, the coil that stays on is the one your wiring leaves on when split. Measured inductance is best; if you don't have it, keep the typical value." }
   };
   var RES = [100, 150, 220, 330, 470, 680, 1000, 1500, 2200, 3300, 4700, 6800, 10000, 15000, 22000];
   var CAPS = [1e-9, 1.5e-9, 2.2e-9, 3.3e-9, 4.7e-9, 6.8e-9, 10e-9, 15e-9, 22e-9, 33e-9, 47e-9, 68e-9, 100e-9, 150e-9, 220e-9, 330e-9, 470e-9];
@@ -872,7 +876,9 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
   function eddy(f) { var x = f / EDDY_F, d = 1 + x * x; return C(1 - EDDY_K * x * x / d, -EDDY_K * x / d); }   // 1 - k*jx/(1+jx)
   var FREQS = []; for (var i = 0; i < 240; i++) FREQS.push(20 * Math.pow(1000, i / 239));
 
-  var NAME_A = "Screw coil", NAME_B = "Slug coil";
+  // The coil that stays on is always coil 1: on a real pickup that's set by the wiring, so for mismatched coils
+  // the user enters the one that stays on as coil 1 (decided Dec 4, 2026; the screw/slug choice was removed)
+  var NAME_A = "Coil that stays on", NAME_B = "Coil switched off";
   var st = { cablePf: 30, shield: "foil", preset: "hot", method: "r", keep: "A", h: "mid", rIdx: 8, cIdx: 8, pins: [] };
 
   // ---- the model ----
@@ -1004,10 +1010,9 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     return { pk: pickup(p), g: g, method: st.method, h: st.h, R: RES[st.rIdx], Cv: CAPS[st.cIdx] };
   }
   function label() {
-    var kept = st.keep === "A" ? NAME_A : NAME_B;
     // The type of split first, its value in brackets: "Series R + C (2.2k + 22 nF)"
     var m = st.method, s = { off: "Humbucker", short: "Hard short", r: "Resistor (" + fR(RES[st.rIdx]) + ")", c: "Capacitor (" + fC(CAPS[st.cIdx]) + ")", rc: "Series R + C (" + fR(RES[st.rIdx]) + " + " + fC(CAPS[st.cIdx]) + ")", rpc: "Parallel R ∥ C (" + fR(RES[st.rIdx]) + " ∥ " + fC(CAPS[st.cIdx]) + ")" }[m];
-    var tail = m === "off" ? "" : ", " + kept + " on";
+    var tail = "";
     var type = { paf: "Vintage", med: "Medium", hot: "High output", hyb: "Hybrid", custom: "My pickup" }[st.preset];
     return type + ": " + s + tail + (st.h !== "mid" ? ", " + st.h + " height" : "") + (st.shield !== "foil" ? ", " + SHIELD_NAME[st.shield] : "") + (st.cablePf !== 30 ? ", " + CABLE_NAME[st.cablePf] : "");
   }
@@ -1015,10 +1020,8 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
   function syncUI() {
     var pr = PRESETS[st.preset];
     $("rAlbl").textContent = NAME_A + " (kΩ)"; $("rBlbl").textContent = NAME_B + " (kΩ)";
-    $("keepA").textContent = NAME_A; $("keepB").textContent = NAME_B;
     $("estNote").textContent = pr.est;
     [].forEach.call(document.querySelectorAll("#method button"), function (b) { b.setAttribute("aria-pressed", b.dataset.m === st.method); });
-    [].forEach.call(document.querySelectorAll("#keep button"), function (b) { b.setAttribute("aria-pressed", b.dataset.k === st.keep); });
     [].forEach.call(document.querySelectorAll("#height button"), function (b) { b.setAttribute("aria-pressed", b.dataset.h === st.h); });
     [].forEach.call(document.querySelectorAll("#shieldSw button"), function (b) { b.setAttribute("aria-pressed", b.dataset.v === st.shield); });
     [].forEach.call(document.querySelectorAll("#cableSw button"), function (b) { b.setAttribute("aria-pressed", +b.dataset.pf === st.cablePf); });
@@ -1026,7 +1029,6 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     var typeName = { paf: "Vintage", med: "Medium output", hot: "High output", hyb: "Hybrid", custom: "My pickup" }[st.preset];
     $("sumPickup").textContent = typeName + ", " + (+el.rA.value) + "k + " + (+el.rB.value) + "k, " + (+el.lT.value) + " H";
     $("sumGuitar").textContent = ($("pot").value === "1000" ? "1M" : $("pot").value + "k") + " pots, " + $("tcap").selectedOptions[0].text + ", " + ($("cable").value || 0) + " ft " + (st.cablePf === 30 ? "cable" : CABLE_NAME[st.cablePf]) + ", " + SHIELD_NAME[st.shield];
-    $("keepBox").classList.toggle("hidden", st.method === "off");
     $("rBox").classList.toggle("hidden", ["r", "rc", "rpc"].indexOf(st.method) < 0);
     $("cBox").classList.toggle("hidden", ["c", "rc", "rpc"].indexOf(st.method) < 0);
     el.rSl.value = st.rIdx; el.cSl.value = st.cIdx;
@@ -1205,9 +1207,7 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
   function splitKind(part) { var k = part.indexOf(" ("); return k < 0 ? part : part.slice(0, k); }
   function shortLabel(l, all) {
     var parts = labelParts(l);
-    // "Screw coil on" only matters when two splits keep different coils; a humbucker keeps both, so it doesn't count
-    var coilPart = function (pt) { return pt.slice(-8) === " coil on"; };
-    var keep = parts.filter(function (pt) { return all.some(function (o) { var op = labelParts(o); return op.indexOf(pt) < 0 && !(coilPart(pt) && op[1] === "Humbucker"); }); });
+    var keep = parts.filter(function (pt) { return all.some(function (o) { return labelParts(o).indexOf(pt) < 0; }); });
     if (keep.indexOf(parts[1]) < 0) keep.unshift(parts[1]);   // always lead with the type of split
     return keep.map(function (pt) {
       if (pt !== parts[1]) return pt;
@@ -1798,10 +1798,11 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     if (typeof syncEdit === "function" && typeof czOpen !== "undefined") syncEdit();
     $("play").setAttribute("aria-pressed", audio.isPlaying());
     [].forEach.call(document.querySelectorAll("#sound button"), function (b) { b.setAttribute("aria-pressed", b.dataset.s === st.sound); });
-    [].forEach.call(document.querySelectorAll("#humSw button"), function (b) { b.setAttribute("aria-pressed", (b.dataset.v === "1") === st.hum); });
-    [].forEach.call(document.querySelectorAll("#roomSw button"), function (b) { b.setAttribute("aria-pressed", b.dataset.v === st.room); });
-    [].forEach.call(document.querySelectorAll("#muteSw button"), function (b) { b.setAttribute("aria-pressed", (b.dataset.v === "1") === st.mute); });
-    [].forEach.call(document.querySelectorAll("#matchSw button"), function (b) { b.setAttribute("aria-pressed", (b.dataset.v === "1") === st.match); });
+    // The same four switches sit under Sound options and in the enlarged view: both copies show the same state
+    [].forEach.call(document.querySelectorAll('[data-sw="hum"] button'), function (b) { b.setAttribute("aria-pressed", (b.dataset.v === "1") === st.hum); });
+    [].forEach.call(document.querySelectorAll('[data-sw="room"] button'), function (b) { b.setAttribute("aria-pressed", b.dataset.v === st.room); });
+    [].forEach.call(document.querySelectorAll('[data-sw="mute"] button'), function (b) { b.setAttribute("aria-pressed", (b.dataset.v === "1") === st.mute); });
+    [].forEach.call(document.querySelectorAll('[data-sw="match"] button'), function (b) { b.setAttribute("aria-pressed", (b.dataset.v === "1") === st.match); });
     $("listenWhat").textContent = st.listen ? "Listening to: " + st.listen.label + "." : "Listening to: Setup" + Q + "s current setting.";
     [].forEach.call(document.querySelectorAll("#ledger tbody tr"), function (tr) { var on = tr.dataset.sel === "live" ? !st.listen : (st.listen && tr.dataset.p != null && st.pins[+tr.dataset.p] === st.listen); tr.classList.toggle("listening", !!on); });
   }
@@ -1810,10 +1811,13 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
     syncListen();
   });
   $("sound").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.sound = b.dataset.s; syncListen(); } });
-  $("humSw").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.hum = b.dataset.v === "1"; syncListen(); audio.refresh(); } });
-  $("roomSw").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.room = b.dataset.v; syncListen(); audio.refresh(); } });
-  $("muteSw").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.mute = b.dataset.v === "1"; syncListen(); audio.setMute(st.mute); } });
-  $("matchSw").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.match = b.dataset.v === "1"; syncListen(); update(); audio.refresh(); } });
+  function onSw(name, fn) { [].forEach.call(document.querySelectorAll('[data-sw="' + name + '"]'), function (g) { g.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) fn(b.dataset.v); }); }); }
+  onSw("hum", function (v) { st.hum = v === "1"; syncListen(); audio.refresh(); });
+  onSw("room", function (v) { st.room = v; syncListen(); audio.refresh(); });
+  onSw("mute", function (v) { st.mute = v === "1"; syncListen(); audio.setMute(st.mute); });
+  onSw("match", function (v) { st.match = v === "1"; syncListen(); update(); audio.refresh(); });
+  // Sound options start open on tablets and computers, closed on phones (where the enlarged view carries them)
+  if (window.matchMedia("(min-width: 700px)").matches) $("soundOpts").open = true;
 
   // ---- wiring up controls ----
   function loadPreset() { if (st.preset === "custom") return; var p = PRESETS[st.preset]; el.rA.value = p.rA; el.rB.value = p.rB; el.lT.value = p.L; }
@@ -1823,7 +1827,6 @@ body { background-color: var(--bg); background-image: radial-gradient(ellipse at
   $("cable").addEventListener("input", update);
   [$("pot"), $("tcap")].forEach(function (i) { i.addEventListener("change", update); });
   document.getElementById("method").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.method = b.dataset.m; update(); } });
-  document.getElementById("keep").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.keep = b.dataset.k; update(); } });
   $("humCurveTog").addEventListener("change", function () { st.humCurve = this.checked; update(); });
   $("cableSw").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.cablePf = +b.dataset.pf; update(); } });
   $("shieldSw").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { st.shield = b.dataset.v; update(); } });
